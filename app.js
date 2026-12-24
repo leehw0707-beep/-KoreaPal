@@ -1933,6 +1933,7 @@ function renderTools() {
     applyStatic();
     var hash = (location.hash || '').replace('#', '');
     switchTab(genuiShared.shared ? 'home' : (TABS.indexOf(hash) >= 0 ? hash : 'home'));
+    if (genuiShared.shared && (G.q || '').trim()) setTimeout(function () { try { genuiRevealResults(); } catch (e) {} }, 160);
     if (!S.fxCache || (Date.now() - S.fxCache.ts) > 6 * 3600 * 1000) loadFx();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
