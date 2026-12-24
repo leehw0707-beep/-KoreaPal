@@ -9,3 +9,4 @@ _og.html
 # local QA verification artifacts (not deployed)
 live-verify-*.png
 cf-koreapal-*.png
+live-v4-*.png

@@ -3,6 +3,7 @@
   'use strict';
 
   var I18N = window.KP_I18N, D = window.KP_DATA, C = window.KP_CARDS;
+  var QASEED = window.KP_QA_SEED || { items: [], verified: '' };
   var LANGS = ['en', 'zh', 'vi', 'ko'];
   var STORE = 'kp3.v1';
   var LOCALE = { en: 'en-US', zh: 'zh-CN', vi: 'vi-VN', ko: 'ko-KR' };
@@ -332,6 +333,9 @@ function renderHome() {
 
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('home.news')) + '</h2><button type="button" class="sec-link" data-act="open-notices">' + esc(t('common.more')) + chev + '</button></div>';
   h += '<div class="card news-card">' + D.notices.slice(0, 3).map(noticeRow).join('') + '</div>';
+  h += '<button type="button" class="qa-home-link" data-act="open-qa">' + iconDisc('chat', 'teal', 38, 'qa-home-ic')
+    + '<span class="qa-home-main"><span class="qa-home-t">' + esc(t('qa.entryHome')) + '</span><span class="qa-home-s">' + esc(t('qa.entryHomeSub')) + '</span></span>'
+    + '<span class="chev">' + chev + '</span></button>';
 
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('home.guide')) + '</h2><button type="button" class="sec-link" data-act="go-tab" data-tab="guides">' + esc(t('common.more')) + chev + '</button></div>';
   var rows = D.homeGuides.slice();
@@ -461,6 +465,9 @@ function renderTools() {
       return '<button type="button" class="gchip' + (id === S.guideCat && !S.guideQuery ? ' on' : '') + '" data-act="guide-cat" data-cat="' + id + '">' + esc(t(c.k)) + '</button>';
     }).join('') + '</div>';
     h += '<div class="gsearch">' + searchSvgSm + '<input id="guideSearch" type="search" autocomplete="off" placeholder="' + esc(t('guides.searchPh')) + '" value="' + esc(S.guideQuery) + '" aria-label="' + esc(t('guides.searchPh')) + '"></div>';
+    h += '<div class="qa-banner">' + iconDisc('chat', 'teal', 40, 'qa-b-ic')
+      + '<button type="button" class="qa-b-main" data-act="open-qa"><span class="qa-b-title">' + esc(t('qa.title')) + '</span><span class="qa-b-sub">' + esc(t('qa.bannerSub')) + '</span></button>'
+      + '<button type="button" class="qa-b-ask" data-act="qa-ask">' + esc(t('qa.askShort')) + '</button></div>';
     h += '<div id="guideResults">' + guideResultsHtml() + '</div>';
     s.innerHTML = h;
   }
@@ -981,6 +988,187 @@ function renderTools() {
     showSheet('call', t('sos.confirm', { name: name }), body);
   }
 
+  /* ---------------- Q&A board (Cloudflare D1 + Pages Functions) ---------------- */
+  var QA_CATS = ['all', 'nophone', 'arrival', 'visa', 'hospital', 'work'];
+  var QA_TONE = { nophone: 'amber', arrival: 'teal', visa: 'blue', hospital: 'rose', work: 'violet', other: 'slate' };
+  var QA = { cat: 'all', query: '', open: null, items: null, live: false, loading: false, failed: false };
+
+  function qaNorm(x, seed) {
+    return {
+      key: (seed ? 's' : 'u') + x.id, id: x.id, cat: x.category || 'other', lang: x.lang || 'en',
+      nickname: x.nickname || 'Anonymous', q: x.question || '', a: x.answer || '',
+      seed: !!seed, verified: x.verified_date || ''
+    };
+  }
+  function qaSeedRows(lang) {
+    var all = QASEED.items || [], out = [], i, x;
+    for (i = 0; i < all.length; i++) { x = all[i]; if (x.lang === lang) out.push(qaNorm(x, true)); }
+    if (!out.length) for (i = 0; i < all.length; i++) { x = all[i]; if (x.lang === 'en') out.push(qaNorm(x, true)); }
+    return out;
+  }
+  function qaRows() {
+    if (QA.items) {
+      var out = [], i, x;
+      for (i = 0; i < QA.items.length; i++) {
+        x = QA.items[i];
+        if (x.is_seed) { if (x.lang === S.lang) out.push(qaNorm(x, true)); }
+        else out.push(qaNorm(x, false));
+      }
+      if (out.length) return out;
+    }
+    return qaSeedRows(S.lang);
+  }
+  function qaFiltered() {
+    var q = QA.query.trim().toLowerCase();
+    return qaRows().filter(function (r) {
+      if (QA.cat !== 'all' && r.cat !== QA.cat) return false;
+      if (q && (r.q + ' ' + r.a + ' ' + (r.nickname || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function qaCardHtml(r) {
+    var open = QA.open === r.key;
+    var cat = t('qa.cat.' + r.cat);
+    var h = '<div class="qa-card' + (open ? ' open' : '') + '">';
+    h += '<button type="button" class="qa-q" data-act="qa-toggle" data-key="' + esc(r.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+      + '<span class="qa-q-top"><span class="qa-cat tone-' + (QA_TONE[r.cat] || 'slate') + '">' + esc(cat) + '</span>'
+      + (r.verified ? '<span class="qa-ver">' + iconSvg('check', 11) + '<span>' + esc(t('qa.verifiedLbl', { d: r.verified })) + '</span></span>' : (r.a ? '<span class="qa-ver">' + iconSvg('check', 11) + '<span>' + esc(t('qa.answered')) + '</span></span>' : ''))
+      + '</span>'
+      + '<span class="qa-qtext">' + esc(r.q) + '</span>'
+      + '<span class="qa-q-foot"><span class="qa-by">' + esc(t('qa.by', { n: r.nickname })) + '</span><span class="chev qa-chev' + (open ? ' open' : '') + '">' + chev + '</span></span>'
+      + '</button>';
+    if (open) {
+      h += '<div class="qa-a">';
+      if (r.a) {
+        h += '<p class="qa-atext">' + esc(r.a) + '</p>'
+          + '<div class="qa-a-foot">' + iconSvg('check', 11) + '<span>' + esc(t('qa.verifiedLbl', { d: r.verified || QASEED.verified || '' })) + '</span><span class="qa-dot">·</span><span>' + esc(t('qa.by', { n: r.nickname })) + '</span></div>';
+      } else {
+        h += '<p class="qa-atext qa-pending">' + esc(t('qa.noAnswer')) + '</p>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function qaListHtml() {
+    var rows = qaFiltered();
+    if (!rows.length) return '<div class="empty-msg">' + esc(t('qa.empty')) + '</div>';
+    return rows.map(qaCardHtml).join('');
+  }
+  function qaOfflineHtml() {
+    return QA.failed ? '<div class="qa-offline">' + iconSvg('bulb', 14) + '<span>' + esc(t('qa.offlineNote')) + '</span></div>' : '';
+  }
+  function qaSheetHtml() {
+    var h = '<div class="sheet-sub qa-intro">' + esc(t('qa.bannerSub')) + '</div>';
+    h += '<div class="gsearch qa-search">' + searchSvgSm + '<input id="qaSearch" type="search" autocomplete="off" placeholder="' + esc(t('qa.searchPh')) + '" value="' + esc(QA.query) + '" aria-label="' + esc(t('qa.searchPh')) + '"></div>';
+    h += '<div class="chipbar qa-chips">' + QA_CATS.map(function (c) {
+      return '<button type="button" class="gchip' + (QA.cat === c ? ' on' : '') + '" data-act="qa-cat" data-cat="' + c + '">' + esc(t('qa.cat.' + c)) + '</button>';
+    }).join('') + '</div>';
+    h += '<button type="button" class="btn btn-pri btn-block qa-ask-btn" data-act="qa-ask">' + iconSvg('chat', 16) + '<span>' + esc(t('qa.askBtn')) + '</span></button>';
+    h += '<div id="qaOffline">' + qaOfflineHtml() + '</div>';
+    h += '<div id="qaList" class="qa-list">' + qaListHtml() + '</div>';
+    h += '<div class="foot-note qa-foot">' + esc(t('qa.footNote')) + '</div>';
+    return h;
+  }
+  function refreshQAList() {
+    var l = el('qaList'); if (l) l.innerHTML = qaListHtml();
+    var o = el('qaOffline'); if (o) o.innerHTML = qaOfflineHtml();
+  }
+  function openQASheet() {
+    QA.open = null; QA.query = '';
+    showSheet('qa', t('qa.title'), qaSheetHtml());
+    loadQA();
+  }
+  function loadQA() {
+    if (QA.items || QA.loading) return;
+    if (typeof fetch !== 'function') { QA.failed = true; return; }
+    QA.loading = true;
+    fetch('/api/qa?limit=100', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.items)) throw new Error('bad payload');
+        QA.items = j.items; QA.live = true; QA.failed = false; QA.loading = false;
+        if (sheetType === 'qa') refreshQAList();
+      })
+      .catch(function () {
+        QA.loading = false;
+        if (!QA.items) QA.failed = true;
+        if (sheetType === 'qa') refreshQAList();
+      });
+  }
+  function askCatOptions(sel) {
+    return ['nophone', 'arrival', 'visa', 'hospital', 'work', 'other'].map(function (c) {
+      return '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + esc(t('qa.cat.' + c)) + '</option>';
+    }).join('');
+  }
+  function askSheetHtml(preset) {
+    var h = '<div class="sheet-sub qa-intro">' + esc(t('qa.askSub')) + '</div>';
+    h += '<label class="sheet-label" for="qaCat">' + esc(t('qa.f.category')) + '</label>'
+      + '<select id="qaCat" class="field">' + askCatOptions(preset) + '</select>';
+    h += '<label class="sheet-label" for="qaNickname">' + esc(t('qa.f.nickname')) + '</label>'
+      + '<input id="qaNickname" class="field" type="text" maxlength="24" autocomplete="off" placeholder="' + esc(t('qa.f.nicknamePh')) + '">';
+    h += '<div class="qa-warn">' + iconSvg('alert', 15) + '<span>' + esc(t('qa.warn')) + '</span></div>';
+    h += '<label class="sheet-label" for="qaQuestion">' + esc(t('qa.f.question')) + '</label>'
+      + '<textarea id="qaQuestion" class="field qa-textarea" maxlength="500" placeholder="' + esc(t('qa.f.questionPh')) + '"></textarea>'
+      + '<div class="qa-count" id="qaCount">0 / 500</div>';
+    h += '<div class="qa-hp" aria-hidden="true"><label for="qaWebsite">Website</label><input id="qaWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>';
+    h += '<div id="qaErr" class="qa-err" role="alert" hidden></div>';
+    h += '<div class="sheet-foot"><button type="button" class="btn btn-out" data-act="close-sheet">' + esc(t('common.cancel')) + '</button><button type="button" id="qaSubmit" class="btn btn-pri" data-act="qa-submit">' + esc(t('qa.submit')) + '</button></div>';
+    return h;
+  }
+  function openAskSheet(preset) {
+    var p = preset || (QA.cat !== 'all' ? QA.cat : 'nophone');
+    if (p === 'all' || ['nophone', 'arrival', 'visa', 'hospital', 'work', 'other'].indexOf(p) < 0) p = 'nophone';
+    showSheet('qaask', t('qa.askTitle'), askSheetHtml(p));
+  }
+  function qaErr(msg) {
+    var e = el('qaErr'); if (!e) return;
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.textContent = msg; e.hidden = false;
+  }
+  var QA_PII = [/(?:\+?82[-\s.]?)?0?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/, /\+\d{1,3}[-\s.]?\d{2,4}[-\s.]?\d{3,4}[-\s.]?\d{3,4}/, /\b\d{2,3}[-\s.]\d{3,4}[-\s.]\d{4}\b/, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, /\b[A-Z]{1,2}[-\s]?\d{7,8}\b/, /\b\d{6}[-\s]?[1-8]\d{6}\b/];
+  function submitAsk() {
+    var qEl = el('qaQuestion'); if (!qEl) return;
+    var q = (qEl.value || '').replace(/\s+/g, ' ').trim();
+    var nick = ((el('qaNickname') && el('qaNickname').value) || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+    var cat = (el('qaCat') && el('qaCat').value) || 'other';
+    var hp = (el('qaWebsite') && el('qaWebsite').value) || '';
+    if (q.length < 8) { qaErr(t('qa.err.short')); return; }
+    if (q.length > 500) { qaErr(t('qa.err.long')); return; }
+    for (var i = 0; i < QA_PII.length; i++) { if (QA_PII[i].test(q) || QA_PII[i].test(nick)) { qaErr(t('qa.err.pii')); return; } }
+    qaErr('');
+    var btn = el('qaSubmit'); if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
+    fetch('/api/qa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: cat, nickname: nick, question: q, lang: S.lang, website: hp }) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j || {} }; });
+      })
+      .then(function (res) {
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        if (res.ok && res.j && res.j.ok) {
+          QA.items = null; QA.live = false; QA.failed = false;
+          if (sheetType === 'qaask') showAskThanks();
+          return;
+        }
+        var code = res.j && res.j.error;
+        if (code === 'personal_info') qaErr(t('qa.err.pii'));
+        else if (code === 'question_length') qaErr(t('qa.err.short'));
+        else if (res.status === 429 || code === 'rate_limited') qaErr(t('qa.err.rate'));
+        else qaErr(t('qa.err.generic'));
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+        qaErr(t('qa.err.network'));
+      });
+  }
+  function showAskThanks() {
+    var body = '<div class="qa-thanks">' + iconDisc('check', 'teal', 64)
+      + '<div class="qa-thanks-t">' + esc(t('qa.thanks')) + '</div>'
+      + '<div class="qa-thanks-s">' + esc(t('qa.thanksSub')) + '</div></div>'
+      + '<div class="stack"><button type="button" class="btn btn-pri btn-block" data-act="open-qa">' + iconSvg('chat', 16) + '<span>' + esc(t('qa.thanksBtn')) + '</span></button>'
+      + '<button type="button" class="btn btn-out btn-block" data-act="close-sheet">' + esc(t('common.close')) + '</button></div>';
+    showSheet('qaask', t('qa.askTitle'), body);
+  }
+
   /* ---------------- full-screen show card ---------------- */
   var curCard = null;
   function syncScrollLock() {
@@ -1064,6 +1252,16 @@ function renderTools() {
       case 'open-sizes': openSizeSheet(); break;
       case 'open-wage': openWageSheet(); break;
       case 'close-sheet': closeSheet(); break;
+      case 'open-qa': openQASheet(); break;
+      case 'qa-ask': openAskSheet(); break;
+      case 'qa-cat': {
+        QA.cat = lt.getAttribute('data-cat') || 'all'; QA.open = null;
+        var qc = document.querySelectorAll('#sheetRoot .qa-chips .gchip');
+        for (var qi = 0; qi < qc.length; qi++) qc[qi].classList.toggle('on', qc[qi].getAttribute('data-cat') === QA.cat);
+        refreshQAList(); break;
+      }
+      case 'qa-toggle': { var qk = lt.getAttribute('data-key'); QA.open = (QA.open === qk ? null : qk); refreshQAList(); break; }
+      case 'qa-submit': submitAsk(); break;
       case 'fx-swap': { var tmp = fxFrom; fxFrom = fxTo; fxTo = tmp; if (el('fxFrom')) { el('fxFrom').value = fxFrom; el('fxTo').value = fxTo; updateFx(); } break; }
       case 'fx-quick': { fxAmt = lt.getAttribute('data-v'); if (el('fxAmt')) { el('fxAmt').value = fxAmt; updateFx(); } break; }
       case 'subway-city': subwayCity = lt.getAttribute('data-city'); renderSubwaySheet(); break;
@@ -1093,7 +1291,13 @@ function renderTools() {
   function onField(e) {
     var id = e.target && e.target.id;
     if (!id) return;
-    if ((id === 'guideSearch' || id === 'kcSearch') && e.type !== 'input') return;
+    if ((id === 'guideSearch' || id === 'kcSearch' || id === 'qaSearch' || id === 'qaQuestion') && e.type !== 'input') return;
+    if (id === 'qaSearch') {
+      QA.query = e.target.value || ''; QA.open = null;
+      var ql = el('qaList'); if (ql) ql.innerHTML = qaListHtml();
+    } else if (id === 'qaQuestion') {
+      var qcnt = el('qaCount'); if (qcnt) qcnt.textContent = (e.target.value || '').length + ' / 500';
+    }
     if (id === 'guideSearch') {
       S.guideQuery = e.target.value; save();
       var g = el('guideResults'); if (g) g.innerHTML = guideResultsHtml();
