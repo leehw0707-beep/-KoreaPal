@@ -1,0 +1,7 @@
+.DS_Store
+*.pyc
+__pycache__/
+shots/
+qa_v3.py
+_patch_v3.py
+_og.html

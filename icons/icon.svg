@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="KoreaPal">
+  <rect width="512" height="512" rx="118" fill="#0C7A70"/>
+  <path d="M256 112c-72 0-130 52-130 118 0 22 7 42 19 60-8 26-22 48-40 62-6 5-3 14 4 13 32-5 62-18 84-34 19 6 40 9 63 9 72 0 130-52 130-118s-58-110-130-110z" fill="#ffffff" opacity="0"/>
+  <circle cx="256" cy="232" r="86" fill="#ffffff"/>
+  <path d="M182 282 L256 424 L330 282 Z" fill="#ffffff"/>
+  <circle cx="256" cy="232" r="36" fill="#0C7A70"/>
+</svg>
