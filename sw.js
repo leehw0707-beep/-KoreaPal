@@ -1,5 +1,5 @@
-/* KoreaPal v5 — service worker (network-first, offline fallback) */
-const CACHE = 'koreapal-v5.0.0';
+/* KoreaPal v6 — service worker (network-first, offline fallback) */
+const CACHE = 'koreapal-v6.0.0';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js',
   './data/i18n.js', './data/cards.js', './data/cards.json', './data/qa-seed.js', './data/genui.js',

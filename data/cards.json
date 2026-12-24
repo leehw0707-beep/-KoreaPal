@@ -144,7 +144,7 @@
     "en": "From a visa-waiver country? Apply online before you fly — only on the official site. Some nationalities are temporarily exempt: check the site.",
     "zh": "来自免签国家？出发前请在线申请——只在官方网站申请。部分国家目前暂时免签，请在官网确认。",
     "vi": "Đến từ quốc gia được miễn thị thực? Hãy xin trực tuyến trước khi bay — chỉ trên trang chính thức. Một số quốc tịch hiện được tạm miễn: kiểm tra trên trang.",
-    "ko": "무비자 입국 국가라면 출국 전에 온라인으로 신청하세요. 공식 사이트에서만 신청하세요. 일부 국가는 한시 면제 — 사이트에서 확인하세요."
+    "ko": "무비자 입국 국가라면 출국 전에 온라인으로 신청하세요. 안내된 신청 사이트에서만 하세요. 일부 국가는 한시 면제 — 사이트에서 확인하세요."
    },
    "guideCats": [
     "first",
@@ -174,7 +174,7 @@
     "en": "Official guide — terminals, arrivals, trains & buses",
     "zh": "官方指南 — 航站楼、到达、机场铁路与巴士",
     "vi": "Hướng dẫn chính thức — nhà ga, giờ đến, tàu & xe buýt",
-    "ko": "공식 안내 — 터미널, 도착, 공항철도·버스"
+    "ko": "이용 안내 — 터미널, 도착, 공항철도·버스"
    },
    "desc": {
     "en": "Check your terminal, arrivals and transport options: AREX airport train, airport limousine buses and taxis.",
@@ -315,7 +315,7 @@
     "en": "Book KTX and regular trains across Korea. Use the English booking page; the official site accepts international cards.",
     "zh": "预订全国KTX及普通列车。请使用英文订票页面，官网可用境外卡支付。",
     "vi": "Đặt vé tàu KTX và tàu hỏa đi khắp Hàn Quốc. Dùng trang đặt vé tiếng Anh; trang chính thức nhận thẻ quốc tế.",
-    "ko": "전국 KTX와 일반 열차 예매. 영문 예매 페이지를 이용하세요. 공식 사이트에서 해외 카드 결제가 돼요."
+    "ko": "전국 KTX와 일반 열차 예매. 영문 예매 페이지를 이용하세요. 예매 사이트에서 해외 카드 결제가 돼요."
    },
    "guideCats": [
     "transport"
@@ -349,7 +349,7 @@
     "en": "Official Seoul subway site with line maps and station guides. Tip: a T-money card works on every bus and subway — buy one at any convenience store.",
     "zh": "首尔地铁官方网站，提供线路图和车站指南。小贴士：T-money卡可乘坐所有公交和地铁，在便利店即可购买。",
     "vi": "Trang chính thức tàu điện Seoul: sơ đồ tuyến và hướng dẫn nhà ga. Mẹo: thẻ T-money dùng được trên mọi xe buýt và tàu điện — mua ở cửa hàng tiện lợi.",
-    "ko": "서울 지하철 공식 사이트 — 노선도와 역 안내. 팁: T-money 카드는 모든 버스·지하철에서 쓸 수 있고 편의점에서 살 수 있어요."
+    "ko": "서울 지하철 운영기관 사이트 — 노선도와 역 안내. 팁: T-money 카드는 모든 버스·지하철에서 쓸 수 있고 편의점에서 살 수 있어요."
    },
    "guideCats": [
     "transport"
@@ -624,7 +624,7 @@
     "en": "Official emergency medical portal. See which nearby emergency rooms are open right now and find pharmacies — use it together with 119 and 1330.",
     "zh": "官方急救医疗门户。查看附近哪家急诊现在可以接诊，并查找药房。配合119和1330使用。",
     "vi": "Cổng thông tin cấp cứu chính thức. Xem phòng cấp cứu gần đây nào đang tiếp nhận và tìm nhà thuốc — dùng cùng 119 và 1330.",
-    "ko": "공식 응급의료 포털. 지금 진료 가능한 가까운 응급실과 약국을 찾아보세요. 119·1330과 함께 이용하세요."
+    "ko": "응급의료 포털 E-Gen. 지금 진료 가능한 가까운 응급실과 약국을 찾아보세요. 119·1330과 함께 이용하세요."
    },
    "guideCats": [
     "health"
@@ -827,7 +827,7 @@
     "en": "Official English site of the National Tax Service. Read about year-end tax settlement (연말정산), tax refunds and foreign-worker income tax. Filing is done on Hometax (hometax.go.kr).",
     "zh": "国税厅官方英文网站。了解年末结算、退税及外籍员工所得税。申报在Hometax（hometax.go.kr）办理。",
     "vi": "Trang tiếng Anh chính thức của Cục Thuế Quốc gia. Tìm hiểu quyết toán thuế cuối năm, hoàn thuế và thuế thu nhập cho lao động nước ngoài. Khai thuế trên Hometax (hometax.go.kr).",
-    "ko": "국세청 공식 영문 사이트. 연말정산, 세금 환급, 외국인 근로자 소득세를 확인하세요. 신고는 홈택스(hometax.go.kr)에서 해요."
+    "ko": "국세청 영문 사이트. 연말정산, 세금 환급, 외국인 근로자 소득세를 확인하세요. 신고는 홈택스(hometax.go.kr)에서 해요."
    },
    "guideCats": [
     "money",
@@ -1069,7 +1069,7 @@
     "en": "Official TOPIK site: test dates, levels and registration. A higher level helps with university admission and residency visa points.",
     "zh": "TOPIK官方站点：考试日程、等级和报名。等级越高，大学录取和居留签证加分越有利。",
     "vi": "Trang chính thức TOPIK: lịch thi, cấp độ và đăng ký. Điểm cao giúp xin vào đại học và cộng điểm thị thực cư trú.",
-    "ko": "TOPIK 공식 사이트 — 시험 일정, 등급, 접수. 등급이 높을수록 대학 입학과 체류 비자 점수에 유리해요."
+    "ko": "TOPIK 시험 사이트 — 시험 일정, 등급, 접수. 등급이 높을수록 대학 입학과 체류 비자 점수에 유리해요."
    },
    "guideCats": [
     "jobs"

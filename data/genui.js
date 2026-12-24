@@ -1,9 +1,9 @@
-/* KoreaPal v5 — Generative UI situation matrix (44 items, en / zh / vi / ko, verified 2026-12-24).
+/* KoreaPal v6 — Generative UI situation matrix (44 items, en / zh / vi / ko, verified 2026-12-24).
    Loaded before app.js. UI strings + 72h plan templates live here so the 4-language v4 i18n stays untouched. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "verified": "2026-12-24",
   "languages": [
    "en",
@@ -74,6 +74,12 @@ window.KP_GENUI = {
    "vi": "Lao động E-9/E-7",
    "ko": "E-9/E-7 직장인"
   },
+  "v.h1": {
+   "en": "H-1 working holiday",
+   "zh": "H-1 打工度假",
+   "vi": "H-1 kỳ nghỉ làm việc",
+   "ko": "H-1 워킹홀리데이"
+  },
   "v.tour": {
    "en": "Visa-free / tourist",
    "zh": "免签 / 旅游",
@@ -85,6 +91,36 @@ window.KP_GENUI = {
    "zh": "其他长期居留",
    "vi": "Lưu trú dài hạn khác",
    "ko": "기타 장기체류"
+  },
+  "vs.d4": {
+   "en": "D-2/D-4",
+   "zh": "D-2/D-4",
+   "vi": "D-2/D-4",
+   "ko": "D-2/D-4"
+  },
+  "vs.e9": {
+   "en": "E-9/E-7",
+   "zh": "E-9/E-7",
+   "vi": "E-9/E-7",
+   "ko": "E-9/E-7"
+  },
+  "vs.h1": {
+   "en": "H-1",
+   "zh": "H-1",
+   "vi": "H-1",
+   "ko": "H-1"
+  },
+  "vs.tour": {
+   "en": "Tourist",
+   "zh": "旅游",
+   "vi": "Du lịch",
+   "ko": "여행"
+  },
+  "vs.other": {
+   "en": "Long stay",
+   "zh": "长期居留",
+   "vi": "Dài hạn",
+   "ko": "장기체류"
   },
   "d.0": {
    "en": "Day 0–3",

@@ -3,22 +3,40 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
-**v5 — Generative UI live situation assembler.** Tap your status (visa · arrival stage · Korean number / ARC / bank),
-type one word in any of the 4 languages (synonyms, partial words and typos accepted) and the screen reassembles:
-what works right now, what is still blocked (why + when it opens), the workaround, and a 72-hour plan for that exact state.
-Share button puts the state in the URL (`?v=d4&d=1&p=0&a=0&b=0&q=delivery&lang=en`) — nothing is stored on a server.
-Powered by `document.startViewTransition` (CSS fade fallback), a 44-item verified matrix (`data/genui.js`) and custom SVG icons.
-Home top flagship + full-screen sheet from Tools or the expand button.
+**v6 — one My Status, a 3-block Home, one search box and a visa-aware 14-day checklist.**
+1. **My Status** (`S.status`) — one object (`visa · day · phone · arc · bank · modeOverride`) drives the
+   GenUI cards, guide order, Q&A default chip and the checklist. `living` / `visit` follows the visa
+   (tourist → visit) with a 1-tap override. Same `localStorage` key `kp3.v1` as v5 — saved D-days,
+   addresses, memos and checklist ticks (1..8) migrate automatically.
+2. **Home in 3 blocks** — My Status 1-line bar + unified search + “Works right now” cards (2 by default,
+   “See all N”); My Pocket wallet (D-day + First 14 Days pill + 6 instant chips); Q&A + News compact card.
+   Each card ends with a quiet hairline footer row holding the right-aligned `Outdated? Report` action.
+3. **Unified 1-box search** — one query across Action cards (44 GenUI), Guides (30) and Q&A (seeds/D1);
+   every result opens its real detail / show-card / TTS view.
+4. **Visa-aware First 14 Days checklist** — per visa (D-2/D-4, E-9/E-7, H-1, tourist, other) + auto ticks
+   from phone / ARC / bank; progress bar, next #1 step highlight, saved per item.
+5. **Outdated? / 정보 바뀜 신고** — 1-tap on GenUI cards and detail sheets, saved to `localStorage`
+   (`kp_reports_v6`) with a toast. `REPORT_API_ENDPOINT` stays empty in v6.0.0 → nothing is posted;
+   reports remain on this device until a `/api/reports` Pages Function + D1 table is added.
+6. Korean wording cleanup — the Korean word for “official” was removed from UI copy and replaced with
+   neutral phrasing (0 occurrences in the shipped files, including `data/cards.json` and the seed SQL).
+
+**v5 — Generative UI live situation assembler** (kept in v6). Tap your status (visa · arrival stage ·
+Korean number / ARC / bank), type one word in any of the 4 languages (synonyms, partial words and typos
+accepted) and the screen reassembles: what works right now, what is still blocked (why + when it opens),
+the workaround, and a 72-hour plan for that exact state. Share button puts the state in the URL
+(`?v=d4&d=1&p=0&a=0&b=0&q=delivery&lang=en`) — nothing is stored on a server. Powered by
+`document.startViewTransition` (CSS fade fallback), a 44-item verified matrix (`data/genui.js`) and
+custom SVG icons.
 
 Live: https://koreapal.pages.dev/
 
 ## What's inside
 
-- **Home** — v5 Generative UI assembler at the top, My Pocket wallet card (D-day), quick actions, Korean show & notice cards, Q&A entry
-- **Tools** — v5 Situation assembler entry + everyday tools (exchange rate, subway, holidays, and more)
-- **Tools** — everyday tools (exchange rate, subway, holidays, and more)
+- **Home** — My Status bar, unified search, Works right now cards, My Pocket wallet card, Q&A + News compact card
+- **Tools** — Situation assembler entry + everyday tools (exchange rate, subway, holidays, and more)
 - **Guides** — guides and show cards, official links, medical & embassy links, Q&A board banner
-- **My Pocket** — D-day items, saved cards, Living / Visit mode
+- **My Pocket** — D-day items, First 14 Days checklist, saved cards, Living / Visit mode
 - **SOS** — 112 · 119 · 1330 · 1345 and emergency contacts
 - **Q&A board (v4)** — public, no-sign-up questions & answers in 4 languages, served from
   Cloudflare D1 through Pages Functions. New questions are stored as `pending` and appear only
@@ -48,11 +66,12 @@ python3 -m http.server 8099
 ## Files
 
 - `index.html`, `styles.css`, `app.js`
-- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (v5 matrix: 44 items × 4 languages, UI strings, 72h plan templates)
+- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (44-item matrix × 4 languages, UI strings, 72h plan templates, short visa labels `vs.*` + `v.h1`)
 - `functions/api/qa.js`, `functions/api/admin/qa.js` (Pages Functions)
 - `migrations/0001_qa.sql`
-- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback)
+- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v6.0.0`)
 - `icons/`, `fonts/` (Inter / Inter Tight, self-hosted)
 - `og-koreapal-1200x630.png` — Open Graph share thumbnail
 
 Static site + Pages Functions, no build step. Hosted on Cloudflare Pages (auto-deploy on `main`).
+Cloudflare Web Analytics is injected by Cloudflare Pages at the edge; no beacon code lives in this repo.

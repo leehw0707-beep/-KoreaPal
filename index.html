@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>KoreaPal — Korea life, in your pocket</title>
-  <!-- KoreaPal v5 — Generative UI situation assembler + v4 Q&A board -->
+  <!-- KoreaPal v6 — unified My Status, 3-block Home, 1-box search, visa-aware checklist, Outdated? report -->
   <meta name="description" content="KoreaPal is a free pocket app for living, studying, working and visiting Korea: D-day pocket, everyday tools, official links, Korean show cards and emergency contacts in English, 中文, Tiếng Việt and 한국어.">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
@@ -101,6 +101,7 @@
   </nav>
 
   <!-- ============ SHEET + FULL-SCREEN CARD OVERLAYS ============ -->
+  <div id="searchRoot" class="v6-search-root" aria-live="polite"></div>
   <div id="sheetRoot" aria-live="polite"></div>
   <div id="cardRoot" role="dialog" aria-modal="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
