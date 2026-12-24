@@ -142,6 +142,7 @@ window.KP_I18N = {
     "big.cat.daily": "Daily",
     "big.cat.food": "Food",
     "big.cat.health": "Health",
+    "big.cat.transport": "Transport",
     "big.customTitle": "Write your own",
     "big.customKo": "Sentence in Korean",
     "big.customKoPh": "Type the Korean sentence to show",
@@ -596,6 +597,7 @@ window.KP_I18N = {
     "big.cat.daily": "日常",
     "big.cat.food": "饮食",
     "big.cat.health": "医疗",
+    "big.cat.transport": "交通",
     "big.customTitle": "自己写一句",
     "big.customKo": "韩语句子",
     "big.customKoPh": "输入要出示的韩语句子",
@@ -1050,6 +1052,7 @@ window.KP_I18N = {
     "big.cat.daily": "Hằng ngày",
     "big.cat.food": "Ẩm thực",
     "big.cat.health": "Y tế",
+    "big.cat.transport": "Đi lại",
     "big.customTitle": "Tự viết câu",
     "big.customKo": "Câu tiếng Hàn",
     "big.customKoPh": "Nhập câu tiếng Hàn muốn đưa xem",
@@ -1504,6 +1507,7 @@ window.KP_I18N = {
     "big.cat.daily": "일상",
     "big.cat.food": "음식",
     "big.cat.health": "병원",
+    "big.cat.transport": "교통",
     "big.customTitle": "직접 쓰기",
     "big.customKo": "한국어 문장",
     "big.customKoPh": "보여줄 한국어 문장을 입력하세요",
@@ -1930,7 +1934,7 @@ window.KP_DATA = {
     { id: "uz", code: "UZ", name: { en: "Embassy of Uzbekistan", zh: "乌兹别克斯坦驻韩大使馆", vi: "Đại sứ quán Uzbekistan", ko: "주한 우즈베키스탄 대사관" },
       phone: "02-574-6554", phoneIntl: "+82-2-574-6554", urgent: "02-577-3660", urgentLabel: { en: "Consular section", zh: "领事处", vi: "Phòng lãnh sự", ko: "영사과" },
       hours: { en: "Mon–Fri 09:00–18:00", zh: "周一至周五 09:00–18:00", vi: "T2–T6 09:00–18:00", ko: "월~금 09:00~18:00" },
-      addr: "99 Donhwamun-ro 11ga-gil, Jongno-gu, Seoul", addrKo: "서울 종로구 돈화문로11가길 99", q: "Uzbekistan Embassy Seoul", web: "https://www.uzbekembassy.kr/" }
+      addr: "99 Donhwamun-ro 11ga-gil, Jongno-gu, Seoul", addrKo: "서울 종로구 돈화문로11가길 99", q: "Uzbekistan Embassy Seoul", web: "https://korea.mfa.uz" }
   ],
   consular: { phone: "02-3210-0404", phoneIntl: "+82-2-3210-0404" },
 

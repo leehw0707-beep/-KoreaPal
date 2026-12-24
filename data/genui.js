@@ -1471,12 +1471,12 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.cupost.co.kr/",
-     "CU Post"
-    ],
-    [
      "https://www.gspostbox.com/",
      "GS Postbox"
+    ],
+    [
+     "https://www.epost.go.kr",
+     "Korea Post"
     ]
    ]
   },
@@ -2067,7 +2067,7 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.medicalkorea.or.kr/korp/agencyState.do",
+     "https://www.medicalkorea.or.kr/korp/institutions/registered",
      "Medical Korea"
     ]
    ]

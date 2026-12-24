@@ -20,6 +20,16 @@ Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiến
    reports remain on this device until a `/api/reports` Pages Function + D1 table is added.
 6. Korean wording cleanup — the Korean word for “official” was removed from UI copy and replaced with
    neutral phrasing (0 occurrences in the shipped files, including `data/cards.json` and the seed SQL).
+7. **Korean show-cards expanded to 30** — the 11 original phrases (ids unchanged) plus 19 everyday phrases:
+   food & café (less spicy, pork check, takeout, receipt, more water), transport & convenience store
+   (T-money top-up, next stop, lost on the subway), health & pharmacy (cold, stomach, headache,
+   receipt + doctor's note for insurance) and everyday life & work (restroom, leave at the door,
+   boiler, payslip, haircut, international parcel, lost card). New **Transport** group; every card has
+   Korean text, EN/ZH/VI translation, a 4-language tip and plays its Korean aloud (ko-KR TTS).
+8. **External link fixes (verified 2026-12-24)** — Gov24 `https://www.gov.kr` (the old `/main` path
+   showed an error screen), Uzbekistan Embassy `https://korea.mfa.uz` (the old domain no longer resolves),
+   Medical Korea `…/korp/institutions/registered` (final URL), Toss `https://toss.im/`, and the
+   convenience-store parcel card now links to GS Postbox and Korea Post (the old CU Post host did not respond).
 
 **v5 — Generative UI live situation assembler** (kept in v6). Tap your status (visa · arrival stage ·
 Korean number / ARC / bank), type one word in any of the 4 languages (synonyms, partial words and typos

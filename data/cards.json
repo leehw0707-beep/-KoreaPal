@@ -567,7 +567,7 @@
    "cat": "health",
    "icon": "hospital",
    "name": "Medical Korea",
-   "url": "https://www.medicalkorea.or.kr/korp/agencyState.do",
+   "url": "https://www.medicalkorea.or.kr/korp/institutions/registered",
    "phoneBadge": "none",
    "cardBadge": "na",
    "langs": [
@@ -703,7 +703,7 @@
    "cat": "money",
    "icon": "building",
    "name": "Gov24",
-   "url": "https://www.gov.kr/main",
+   "url": "https://www.gov.kr",
    "phoneBadge": "helpful",
    "cardBadge": "na",
    "langs": [
@@ -772,7 +772,7 @@
    "cat": "money",
    "icon": "bank",
    "name": "Toss",
-   "url": "https://www.toss.im",
+   "url": "https://toss.im/",
    "phoneBadge": "needed",
    "cardBadge": "kr_only",
    "langs": [
@@ -1082,6 +1082,10 @@
    "icon": "idCard"
   },
   {
+   "id": "transport",
+   "icon": "subway"
+  },
+  {
    "id": "food",
    "icon": "dining"
   },
@@ -1321,6 +1325,405 @@
     "visit": 11
    },
    "icon": "moon"
+  },
+  {
+   "id": "mild",
+   "group": "food",
+   "icon": "chili",
+   "ko": "덜 맵게 해 주세요.",
+   "tr": {
+    "en": "Please make it less spicy.",
+    "zh": "请做得不要那么辣。",
+    "vi": "Xin làm ít cay hơn."
+   },
+   "tip": {
+    "en": "For no spice at all: “아주 안 맵게 해 주세요” (please make it not spicy at all).",
+    "zh": "完全不能吃辣时说“아주 안 맵게 해 주세요”（请做得完全不辣）。",
+    "vi": "Nếu không ăn cay được chút nào, nói “아주 안 맵게 해 주세요” (làm hoàn toàn không cay).",
+    "ko": "전혀 못 먹으면 “아주 안 맵게 해 주세요”라고 말하세요."
+   },
+   "top": {
+    "living": 13,
+    "visit": 12
+   }
+  },
+  {
+   "id": "nopork",
+   "group": "food",
+   "icon": "bowl",
+   "ko": "돼지고기가 들어갔나요? 돼지고기는 안 먹어요.",
+   "tr": {
+    "en": "Does this have pork in it? I don't eat pork.",
+    "zh": "这里面有猪肉吗？我不吃猪肉。",
+    "vi": "Món này có thịt lợn không? Tôi không ăn thịt lợn."
+   },
+   "tip": {
+    "en": "Also check the broth and sauces — pork is often hidden there.",
+    "zh": "汤底和酱料里也可能有猪肉，记得一起确认。",
+    "vi": "Nước dùng và nước sốt cũng hay có thịt lợn — hãy hỏi luôn.",
+    "ko": "국물·소스에도 돼지고기가 들어가는 경우가 많아요. 함께 확인하세요."
+   },
+   "top": {
+    "living": 14,
+    "visit": 13
+   }
+  },
+  {
+   "id": "takeout",
+   "group": "food",
+   "icon": "bag",
+   "ko": "포장해 주세요.",
+   "tr": {
+    "en": "Takeout, please.",
+    "zh": "请打包带走。",
+    "vi": "Cho tôi mang đi (đóng gói)."
+   },
+   "tip": {
+    "en": "Cafés and bakeries use the same word: 포장 (po-jang) = to go.",
+    "zh": "咖啡店和面包店也用“포장”（打包带走）这个词。",
+    "vi": "Quán cà phê, tiệm bánh cũng dùng từ 포장 (mang đi).",
+    "ko": "카페·베이커리에서도 “포장”이라고 하면 돼요."
+   },
+   "top": {
+    "living": 15,
+    "visit": 14
+   }
+  },
+  {
+   "id": "bill",
+   "group": "food",
+   "icon": "receipt",
+   "ko": "영수증 주세요.",
+   "tr": {
+    "en": "Could I have the receipt, please?",
+    "zh": "请给我收据。",
+    "vi": "Cho tôi xin hóa đơn."
+   },
+   "tip": {
+    "en": "For tax or insurance, ask for a “현금영수증” (cash receipt) and give your phone number.",
+    "zh": "要退税或报销时，请说“현금영수증”（现金收据）并报手机号。",
+    "vi": "Cần hoàn thuế hoặc bảo hiểm, hãy xin “현금영수증” (hóa đơn tiền mặt) kèm số điện thoại.",
+    "ko": "연말정산·보험 청구용이면 “현금영수증”을 요청하고 번호를 알려 주세요."
+   },
+   "top": {
+    "living": 16,
+    "visit": 15
+   }
+  },
+  {
+   "id": "water",
+   "group": "food",
+   "icon": "drop",
+   "ko": "물 좀 더 주세요.",
+   "tr": {
+    "en": "Could I get more water, please?",
+    "zh": "请再给我一点水。",
+    "vi": "Cho tôi xin thêm nước."
+   },
+   "tip": {
+    "en": "In Korean restaurants, water and most side dishes (반찬) are free refills.",
+    "zh": "在韩国餐厅，水和大部分小菜（반찬）通常可以免费续。",
+    "vi": "Ở nhà hàng Hàn Quốc, nước và phần lớn món phụ (반찬) thường được thêm miễn phí.",
+    "ko": "한국 식당은 물·반찬 리필이 보통 무료예요."
+   },
+   "top": {
+    "living": 17,
+    "visit": 16
+   }
+  },
+  {
+   "id": "tmoney",
+   "group": "transport",
+   "icon": "card",
+   "ko": "T-money 카드 충전해 주세요.",
+   "tr": {
+    "en": "Please top up my T-money card.",
+    "zh": "请帮我给 T-money 卡充值。",
+    "vi": "Xin nạp tiền vào thẻ T-money giúp tôi."
+   },
+   "tip": {
+    "en": "Top up at convenience stores, subway ticket machines or kiosks — most stores take cash only.",
+    "zh": "便利店、地铁售票机和自助机都能充值，多数便利店只收现金。",
+    "vi": "Nạp ở cửa hàng tiện lợi, máy bán vé tàu điện hoặc máy tự động — phần lớn chỉ nhận tiền mặt.",
+    "ko": "편의점·지하철 발매기·무인기에서 충전하고, 대부분 현금만 받아요."
+   },
+   "top": {
+    "living": 18,
+    "visit": 17
+   }
+  },
+  {
+   "id": "stop",
+   "group": "transport",
+   "icon": "car",
+   "ko": "다음 정류장에서 세워 주세요.",
+   "tr": {
+    "en": "Please let me off at the next stop.",
+    "zh": "请在下一站让我下车。",
+    "vi": "Xin cho tôi xuống ở trạm dừng tiếp theo."
+   },
+   "tip": {
+    "en": "On a bus, press the red stop button (하차) first — taxi drivers understand this sentence too.",
+    "zh": "坐公交要先按红色下车铃（하차），出租车司机也听得懂这句话。",
+    "vi": "Trên xe buýt, hãy bấm nút dừng màu đỏ (하차) trước — tài xế taxi cũng hiểu câu này.",
+    "ko": "버스에서는 빨간 하차 버튼을 먼저 누르세요. 택시에서도 통해요."
+   },
+   "top": {
+    "living": 19,
+    "visit": 18
+   }
+  },
+  {
+   "id": "lost",
+   "group": "transport",
+   "icon": "search",
+   "ko": "지하철에서 물건을 두고 내렸어요.",
+   "tr": {
+    "en": "I left my belongings on the subway.",
+    "zh": "我把东西忘在地铁上了。",
+    "vi": "Tôi để quên đồ trên tàu điện ngầm."
+   },
+   "tip": {
+    "en": "Ask at the station office where you got off — found items stay there before moving to the lost-and-found.",
+    "zh": "到下车车站的办公室问一下——失物通常先放在车站，再转到失物招领中心。",
+    "vi": "Hỏi phòng nhân viên ở ga nơi bạn xuống — đồ thất lạc thường được giữ ở ga trước khi chuyển về kho đồ thất lạc.",
+    "ko": "내린 역 사무실에 문의하세요. 역에 맡겨진 물건은 보관소로 옮겨요."
+   },
+   "top": {
+    "living": 20,
+    "visit": 19
+   }
+  },
+  {
+   "id": "cold",
+   "group": "health",
+   "icon": "thermometer",
+   "ko": "감기약 주세요. 열도 나고 목도 아파요.",
+   "tr": {
+    "en": "I need cold medicine. I have a fever and a sore throat.",
+    "zh": "请给我感冒药，我发烧还嗓子疼。",
+    "vi": "Cho tôi xin thuốc cảm. Tôi bị sốt và đau họng."
+   },
+   "tip": {
+    "en": "Show your symptoms in Papago if needed; pharmacies ask about allergies and other medicines.",
+    "zh": "需要时用 Papago 给对方看症状；药房会问过敏和正在吃的药。",
+    "vi": "Cần thì mở Papago cho xem triệu chứng; nhà thuốc sẽ hỏi dị ứng và thuốc đang dùng.",
+    "ko": "필요하면 Papago에 증상을 띄워 보여 주세요. 약국에서 알레르기·복용 중인 약을 물어요."
+   },
+   "top": {
+    "living": 21,
+    "visit": 20
+   }
+  },
+  {
+   "id": "stomach",
+   "group": "health",
+   "icon": "stomach",
+   "ko": "배가 아프고 소화가 안 돼요. 소화제 주세요.",
+   "tr": {
+    "en": "My stomach hurts and I can't digest well. Please give me indigestion medicine.",
+    "zh": "肚子疼、消化不良，请给我消化药。",
+    "vi": "Tôi đau bụng và khó tiêu. Xin cho tôi thuốc tiêu hóa."
+   },
+   "tip": {
+    "en": "If you also have diarrhea say “설사”, vomiting say “구토”.",
+    "zh": "如果拉肚子说“설사”，呕吐说“구토”。",
+    "vi": "Nếu tiêu chảy nói “설사”, nôn nói “구토”.",
+    "ko": "설사하면 “설사”, 토하면 “구토”라고 덧붙이세요."
+   },
+   "top": {
+    "living": 22,
+    "visit": 21
+   }
+  },
+  {
+   "id": "headache",
+   "group": "health",
+   "icon": "headache",
+   "ko": "머리가 아파요. 진통제 주세요.",
+   "tr": {
+    "en": "I have a headache. Please give me a pain reliever.",
+    "zh": "我头疼，请给我止痛药。",
+    "vi": "Tôi bị đau đầu. Xin cho tôi thuốc giảm đau."
+   },
+   "tip": {
+    "en": "Add “열도 있어요” (I also have a fever) if you have a fever.",
+    "zh": "如果还发烧，加一句“열도 있어요”。",
+    "vi": "Nếu bị sốt, nói thêm “열도 있어요” (tôi cũng bị sốt).",
+    "ko": "열도 있으면 “열도 있어요”라고 말하세요."
+   },
+   "top": {
+    "living": 23,
+    "visit": 22
+   }
+  },
+  {
+   "id": "medreceipt",
+   "group": "health",
+   "icon": "clipboard",
+   "ko": "보험 청구용 영수증과 진단서가 필요해요.",
+   "tr": {
+    "en": "I need a medical receipt and a doctor's note for my insurance claim.",
+    "zh": "我需要用于保险理赔的医疗收据和诊断书。",
+    "vi": "Tôi cần hóa đơn khám bệnh và giấy chẩn đoán để làm bảo hiểm."
+   },
+   "tip": {
+    "en": "Ask for each one: “진료비 영수증” (receipt), “진단서” (doctor's note), “진료비 세부내역서” (itemized bill).",
+    "zh": "分别说“진료비 영수증”（收据）、“진단서”（诊断书）、“진료비 세부내역서”（明细单）。",
+    "vi": "Hỏi từng loại: “진료비 영수증” (hóa đơn), “진단서” (giấy chẩn đoán), “진료비 세부내역서” (bảng kê chi tiết).",
+    "ko": "“진료비 영수증”, “진단서”, “진료비 세부내역서”를 각각 요청하세요."
+   },
+   "top": {
+    "living": 24,
+    "visit": 23
+   }
+  },
+  {
+   "id": "toilet",
+   "group": "daily",
+   "icon": "pin",
+   "ko": "화장실이 어디예요?",
+   "tr": {
+    "en": "Where is the restroom?",
+    "zh": "洗手间在哪里？",
+    "vi": "Nhà vệ sinh ở đâu?"
+   },
+   "tip": {
+    "en": "In a café or shop, ask “화장실 좀 쓸 수 있을까요?” (May I use the restroom?).",
+    "zh": "在咖啡店或商店可以问“화장실 좀 쓸 수 있을까요?”（我可以用一下洗手间吗？）。",
+    "vi": "Ở quán cà phê hay cửa hàng, hỏi “화장실 좀 쓸 수 있을까요?” (Tôi dùng nhà vệ sinh được không?).",
+    "ko": "카페·매장에서는 “화장실 좀 쓸 수 있을까요?”라고 물어보세요."
+   },
+   "top": {
+    "living": 25,
+    "visit": 24
+   }
+  },
+  {
+   "id": "door",
+   "group": "daily",
+   "icon": "house",
+   "ko": "문 앞에 놓아 주세요.",
+   "tr": {
+    "en": "Please leave it at my door.",
+    "zh": "请放在门口。",
+    "vi": "Xin để trước cửa nhà."
+   },
+   "tip": {
+    "en": "To leave it at the building's guard office say “경비실에 맡겨 주세요”.",
+    "zh": "要放保安室就说“경비실에 맡겨 주세요”。",
+    "vi": "Muốn gửi ở phòng bảo vệ, nói “경비실에 맡겨 주세요”.",
+    "ko": "경비실에 맡기려면 “경비실에 맡겨 주세요”라고 하세요."
+   },
+   "top": {
+    "living": 26,
+    "visit": 25
+   }
+  },
+  {
+   "id": "boiler",
+   "group": "daily",
+   "icon": "flame",
+   "ko": "온수가 안 나와요. 보일러가 고장 났어요.",
+   "tr": {
+    "en": "There is no hot water. The boiler is broken.",
+    "zh": "没有热水，锅炉坏了。",
+    "vi": "Không có nước nóng. Nồi hơi (boiler) bị hỏng rồi."
+   },
+   "tip": {
+    "en": "First check the boiler's power and water pressure, then call your landlord or building manager.",
+    "zh": "先看锅炉电源和水压，再联系房东或物业。",
+    "vi": "Trước tiên kiểm tra nguồn điện và áp lực nước của lò hơi, rồi gọi chủ nhà hoặc ban quản lý.",
+    "ko": "보일러 전원과 수압을 먼저 확인한 뒤 집주인·관리실에 연락하세요."
+   },
+   "top": {
+    "living": 27,
+    "visit": 26
+   }
+  },
+  {
+   "id": "payslip",
+   "group": "daily",
+   "icon": "briefcase",
+   "ko": "급여명세서 주세요.",
+   "tr": {
+    "en": "Could I get my payslip, please?",
+    "zh": "请给我工资明细单。",
+    "vi": "Cho tôi xin bảng lương chi tiết."
+   },
+   "tip": {
+    "en": "It shows your hourly pay and deductions — you also need it for the year-end tax settlement.",
+    "zh": "上面写有时薪和扣除明细，年末结算时也要用。",
+    "vi": "Bảng này ghi lương theo giờ và các khoản khấu trừ — cần cả khi quyết toán thuế cuối năm.",
+    "ko": "시급·공제 내역이 적힌 종이예요. 연말정산 때도 필요해요."
+   },
+   "top": {
+    "living": 28,
+    "visit": 27
+   }
+  },
+  {
+   "id": "haircut",
+   "group": "daily",
+   "icon": "scissors",
+   "ko": "조금만 다듬어 주세요. 너무 짧게 자르지 마세요.",
+   "tr": {
+    "en": "Just a little trim, please. Don't cut it too short.",
+    "zh": "请只稍微修一下，不要剪太短。",
+    "vi": "Chỉ tỉa bớt một chút thôi, đừng cắt quá ngắn."
+   },
+   "tip": {
+    "en": "Show a photo of the style you want — it works better than words.",
+    "zh": "直接给理发师看你想要发型的照片，比说更管用。",
+    "vi": "Đưa ảnh kiểu tóc bạn muốn cho thợ xem — hiệu quả hơn lời nói.",
+    "ko": "원하는 스타일 사진을 함께 보여 주면 더 정확해요."
+   },
+   "top": {
+    "living": 29,
+    "visit": 28
+   }
+  },
+  {
+   "id": "postal",
+   "group": "daily",
+   "icon": "send",
+   "ko": "해외로 소포를 보내고 싶어요.",
+   "tr": {
+    "en": "I'd like to send a parcel abroad.",
+    "zh": "我想往国外寄包裹。",
+    "vi": "Tôi muốn gửi bưu kiện đi nước ngoài."
+   },
+   "tip": {
+    "en": "Bring your passport; Korea Post EMS is the easiest way for international parcels.",
+    "zh": "带上护照；国际包裹用韩国邮政 EMS 最方便。",
+    "vi": "Mang theo hộ chiếu; EMS của Bưu điện Hàn Quốc là cách dễ nhất cho bưu kiện quốc tế.",
+    "ko": "여권을 가지고 우체국 EMS를 이용하세요."
+   },
+   "top": {
+    "living": 30,
+    "visit": 29
+   }
+  },
+  {
+   "id": "lostcard",
+   "group": "daily",
+   "icon": "card",
+   "ko": "카드를 잃어버렸어요. 정지해 주세요.",
+   "tr": {
+    "en": "I lost my card. Please block it.",
+    "zh": "我的卡丢了，请帮我挂失停用。",
+    "vi": "Tôi bị mất thẻ. Xin khóa thẻ giúp tôi."
+   },
+   "tip": {
+    "en": "Call your card's 24-hour help desk — the number is on the back of the card or in the app.",
+    "zh": "拨打银行卡 24 小时客服电话——号码在卡背面或 App 里。",
+    "vi": "Gọi tổng đài 24/7 của thẻ — số ở mặt sau thẻ hoặc trong ứng dụng.",
+    "ko": "카드 뒷면이나 앱에 있는 24시간 고객센터에 전화하세요."
+   },
+   "top": {
+    "living": 31,
+    "visit": 30
+   }
   }
  ]
 }

@@ -234,7 +234,8 @@ var ICONS = {
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
   reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/>',
   store: '<path d="M4 9.6L5.3 5h13.4L20 9.6"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9.5 21v-6h5v6"/>',
-  wifi: '<path d="M3.5 9.2a12.5 12.5 0 0 1 17 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a3.6 3.6 0 0 1 4.8 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/>'
+  wifi: '<path d="M3.5 9.2a12.5 12.5 0 0 1 17 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a3.6 3.6 0 0 1 4.8 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/>',
+  scissors: '<circle cx="6" cy="18.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8 16.6L18.2 4M16 16.6L5.8 4"/>',
 };
 
 var TONES = {
@@ -247,7 +248,7 @@ var TONES = {
   headset: 'sky', translate: 'teal', heart: 'rose', chat: 'teal', siren: 'rose', police: 'rose', flame: 'rose',
   calendar: 'blue', clock: 'amber', holiday: 'rose', lock: 'teal', school: 'amber', house: 'teal', home: 'teal',
   drawer: 'violet', wallet: 'teal', big: 'amber', ruler: 'green', hospital2: 'rose',
-  expand: 'slate', share: 'teal', reset: 'slate', store: 'green', wifi: 'sky'
+  expand: 'slate', share: 'teal', reset: 'slate', store: 'green', wifi: 'sky', scissors: 'violet'
 };
 
 function toneOf(name) { return TONES[name] || 'teal'; }
@@ -930,7 +931,7 @@ function renderTools() {
     var body = '<div class="sheet-sub">' + esc(t('big.sub')) + '</div>'
       + '<div class="gsearch" style="margin-top:0">' + searchSvgSm + '<input id="kcSearch" type="search" autocomplete="off" placeholder="' + esc(t('tools.kcardsPh')) + '" value="' + esc(kcQuery) + '"></div>'
       + '<div class="chipbar" style="margin:10px 0 2px;padding:0;flex-wrap:wrap;overflow:visible">'
-      + ['all', 'daily', 'food', 'health'].map(function (g) { return '<button type="button" class="gchip' + (kcCat === g ? ' on' : '') + '" data-act="kc-cat" data-cat="' + g + '">' + esc(t('big.cat.' + g)) + '</button>'; }).join('') + '</div>'
+      + ['all'].concat((C.showgroups || []).map(function (g) { return g.id; })).map(function (g) { return '<button type="button" class="gchip' + (kcCat === g ? ' on' : '') + '" data-act="kc-cat" data-cat="' + g + '">' + esc(t('big.cat.' + g)) + '</button>'; }).join('') + '</div>'
       + '<div id="kcList" style="margin-top:8px">' + kcListHtml() + '</div>'
       + '<div class="d2-box" style="margin-top:6px"><div class="d2-title">' + esc(t('big.customTitle')) + '</div>'
       + '<label class="sheet-label" for="kcCustomKo">' + esc(t('big.customKo')) + '</label><textarea id="kcCustomKo" class="field" placeholder="' + esc(t('big.customKoPh')) + '" maxlength="180">' + esc(S.custom ? S.custom.ko : '') + '</textarea>'
