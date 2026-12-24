@@ -1,10 +1,11 @@
-/* KoreaPal v6 — unified My Status, 3-block home, 1-box search,
-   visa-aware First 14 Days checklist, 1-tap Outdated? report. No build step. */
+/* KoreaPal v7 local preview — v6 core + e-Arrival Card 3-minute pack,
+   Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step. */
 (function () {
   'use strict';
 
   var I18N = window.KP_I18N, D = window.KP_DATA, C = window.KP_CARDS;
   var QASEED = window.KP_QA_SEED || { items: [], verified: '' };
+  var V7 = window.KP_V7 || { ea: { fields: [], mistakes: [], checkKeys: [], checks: [], url: '' }, forms: [], search: [] };
   var LANGS = ['en', 'zh', 'vi', 'ko'];
   var STORE = 'kp3.v1';            /* same key as v5 → existing D-days / addresses / memos / checks survive */
   var REPORTS_KEY = 'kp_reports_v6';
@@ -49,12 +50,36 @@
     if (n.indexOf('vi') === 0) return 'vi';
     return 'en';
   }
+  function defaultV7() {
+    return {
+      eaDate: '', eaExempt: null, eaChecks: {}, pdChecks: {},
+      radar: { arcExpiry: '', moveIn: '', travel: '', addressDone: false, nhisDone: '' }
+    };
+  }
+  function isISO(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')); }
+  function mergeV7(o) {
+    var d = defaultV7();
+    if (!o || typeof o !== 'object') return d;
+    d.eaDate = isISO(o.eaDate) ? o.eaDate : '';
+    d.eaExempt = (o.eaExempt === 'arc' || o.eaExempt === 'keta' || o.eaExempt === 'crew' || o.eaExempt === 'none') ? o.eaExempt : null;
+    d.eaChecks = (o.eaChecks && typeof o.eaChecks === 'object') ? o.eaChecks : {};
+    d.pdChecks = (o.pdChecks && typeof o.pdChecks === 'object') ? o.pdChecks : {};
+    var r = (o.radar && typeof o.radar === 'object') ? o.radar : {};
+    d.radar.arcExpiry = isISO(r.arcExpiry) ? r.arcExpiry : '';
+    d.radar.moveIn = isISO(r.moveIn) ? r.moveIn : '';
+    d.radar.travel = isISO(r.travel) ? r.travel : '';
+    d.radar.addressDone = !!r.addressDone;
+    d.radar.nhisDone = typeof r.nhisDone === 'string' ? r.nhisDone : '';
+    return d;
+  }
+  function v7State() { if (!S.v7) S.v7 = defaultV7(); return S.v7; }
   function defaults() {
     return {
       lang: detectLang(), mode: 'living', tab: 'home', guideCat: 'first', guideCatUser: false, guideQuery: '',
       status: defaultStatus(),
       ddays: [{ id: 'seed-arc', k: 'seed.arc', noteK: 'seed.arcNote', date: '2027-01-05' }],
-      addresses: { home: null, work: null }, memos: [], checks: {}, custom: null, fxCache: null
+      addresses: { home: null, work: null }, memos: [], checks: {}, custom: null, fxCache: null,
+      v7: defaultV7()
     };
   }
   function load() {
@@ -80,6 +105,7 @@
           d.status = st;
         }
         d.checks = migrateChecks(o.checks);
+        d.v7 = mergeV7(o.v7);
         d.guideCatUser = !!o.guideCatUser;
         return d;
       }
@@ -368,9 +394,11 @@ function renderHome() {
   /* ---- BLOCK 1: My Status 1-line bar + Unified Search + Works right now ---- */
   h += '<section class="v6-block v6-b1">';
   h += '<button type="button" class="v6-statusbar" id="v6StatusBar" data-act="open-status" aria-label="' + esc(t('v6.status.title') + ' — ' + t('v6.status.tap')) + '">' + statusChipsInner() + '</button>';
+  h += '<div id="v7HomeRadar" class="v7-hr">' + radarHomeHtml() + '</div>';
   h += '<button type="button" class="v6-searchbar" id="v6HomeSearch" data-act="search-open" aria-label="' + esc(t('v6.search.bar')) + '">' + iconSvg('search', 18)
     + '<span class="' + (G.q ? 'v6-searchbar-q' : 'v6-searchbar-ph') + '">' + esc(G.q || t('v6.search.bar')) + '</span>'
     + (G.q ? '<span class="v6-searchbar-go">' + iconSvg('x', 14) + '</span>' : '') + '</button>';
+  h += '<div id="v7HomeEa">' + earrivalHomeHtml() + '</div>';
   h += '<div id="homeWorks" class="v6-works">' + homeWorksHtml() + '</div>';
   h += '</section>';
   /* ---- BLOCK 2: My Pocket wallet ---- */
@@ -600,6 +628,7 @@ function renderTools() {
     h += '<div class="qa-banner">' + iconDisc('chat', 'teal', 40, 'qa-b-ic')
       + '<button type="button" class="qa-b-main" data-act="open-qa"><span class="qa-b-title">' + esc(t('qa.title')) + '</span><span class="qa-b-sub">' + esc(t('qa.bannerSub')) + '</span></button>'
       + '<button type="button" class="qa-b-ask" data-act="qa-ask">' + esc(t('qa.askShort')) + '</button></div>';
+    h += v7GuidesHtml();
     h += '<div id="guideResults">' + guideResultsHtml() + '</div>';
     s.innerHTML = h;
   }
@@ -610,6 +639,9 @@ function renderTools() {
     var h = '';
     h += '<div class="sec-head first"><h2 class="sec-title" style="font-size:18px;font-weight:800;letter-spacing:-.02em">' + esc(t('pocket.title')) + '</h2></div>';
     h += '<span class="privacy-pill">' + iconSvg('lock', 13) + '<span>' + esc(t('pocket.private')) + '</span></span>';
+
+    // v7 — Deadline Radar · Paper Decoder · e-Arrival Card (all local, offline)
+    h += pocketV7Html();
 
     // D-day list
     h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.dday')) + '</h2></div>';
@@ -1594,6 +1626,8 @@ function renderTools() {
       out += '</div>';
     } else out += empt;
     out += '</section>';
+    var v7hits = searchV7(q);
+    if (v7hits.length) out += v7SearchGroupHtml(v7hits);
     out += '<section class="v6-sr-group" data-group="guides"><div class="v6-sr-head"><span class="v6-sr-dot g-guides"></span><h3>' + esc(t('v6.search.gGuides')) + '</h3><span class="v6-sr-n">' + guides.length + '</span></div>';
     if (guides.length) {
       out += '<div class="v6-sr-list">';
@@ -1825,7 +1859,7 @@ function renderTools() {
     var gv = gVisaGroup(g.v);
     if (gv === 'tour' && !ev.blocked) {
       /* tourists: demote long-stay admin, promote travel/daily items */
-      if (it.id === 'arc' || it.id === 'hikorea-booking' || it.id === 'nhis' || it.id === 'bank-account' || it.id === 'debit-card' || it.id === 'address-change' || it.id === 'pass-identity' || it.id === 'lease' || it.id === 'deposit' || it.id === 'garbage' || it.id === 'phone-number' || it.id === 'minwage' || it.id === 'weekly-allowance' || it.id === 'labor-counsel' || it.id === 'part-time' || it.id === 'time-work-permit' || it.id === 'activity-permit') s -= 80;
+      if (it.id === 'arc' || it.id === 'hikorea-booking' || it.id === 'nhis' || it.id === 'bank-account' || it.id === 'debit-card' || it.id === 'address-change' || it.id === 're-entry-permit' || it.id === 'pass-identity' || it.id === 'lease' || it.id === 'deposit' || it.id === 'garbage' || it.id === 'phone-number' || it.id === 'minwage' || it.id === 'weekly-allowance' || it.id === 'labor-counsel' || it.id === 'part-time' || it.id === 'time-work-permit' || it.id === 'activity-permit') s -= 80;
       if (it.id === 'tmoney' || it.id === 'wowpass' || it.id === 'exchange' || it.id === 'delivery' || it.id === 'shuttle-delivery' || it.id === 'cvs' || it.id === 'foreign-card' || it.id === 'atm-cash' || it.id === 'kride' || it.id === 'uber' || it.id === 'naver-map' || it.id === 'kakao-map' || it.id === 'roaming-esim' || it.id === 'call-1330' || it.id === 'subway-bus' || it.id === 'cvs-parcel' || it.id === 'daiso') s += 25;
     }
     if (ev.blocked) {
@@ -2127,6 +2161,8 @@ function renderTools() {
       if (el('v6StatusBar')) el('v6StatusBar').innerHTML = statusChipsInner();
       var ws = el('homeWorks'); if (ws) ws.innerHTML = homeWorksHtml();
       var qn = el('homeQaNews'); if (qn) qn.innerHTML = homeQaNewsHtml();
+      var hr = el('v7HomeRadar'); if (hr) hr.innerHTML = radarHomeHtml();
+      var hea = el('v7HomeEa'); if (hea) hea.innerHTML = earrivalHomeHtml();
       var pill = el('walletCheckPill');
       if (pill) { var mm = chkModel(); pill.innerHTML = walletCheckPillHtml(); pill.setAttribute('aria-label', t('v6.wallet.chkAria', { done: mm.done, total: mm.total })); }
       if (SEARCH.open) renderSearchBody();
@@ -2206,9 +2242,446 @@ function renderTools() {
         + iconSvg(tel ? 'phone' : 'arrowUpRight', 15) + '<span>' + esc(lab) + '</span></a>';
     }
     if (it.card) body += '<button type="button" class="btn btn-soft btn-block" data-act="g-card" data-id="' + esc(it.id) + '">' + iconSvg('speaker', 15) + '<span>' + esc(gt('cardBtn')) + '</span></button>';
+    if (PD_BY_GENUI[it.id]) body += '<button type="button" class="btn btn-soft btn-block" data-act="v7-pd-open" data-id="' + esc(PD_BY_GENUI[it.id]) + '">' + iconSvg('clipboard', 15) + '<span>' + esc(t('v7.pd.open')) + '</span></button>';
     body += '</div>';
     body += '<div class="v6-dt-foot">' + reportBtnHtml(it.id, 'genui-report-sheet') + '</div>';
     showSheet('genitem', gL(it.title), body);
+  }
+
+  /* ---------------- v7: e-Arrival Card · Paper Decoder · Deadline Radar ---------------- */
+  var V7UI = { eaExempt: null, eaDate: '', pdForm: 'arc', radarEdit: '' };
+  var PD_BY_GENUI = { 'arc': 'arc', 'hikorea-booking': 'booking', 'address-change': 'address', 're-entry-permit': 'reentry' };
+  function pdForm(id) { for (var i = 0; i < (V7.forms || []).length; i++) if (V7.forms[i].id === id) return V7.forms[i]; return null; }
+  function v7SheetRefresh(bodyHtml) {
+    var p = document.querySelector('#sheetRoot .sheet-panel');
+    var sc = p ? p.scrollTop : 0;
+    setSheetBody(bodyHtml);
+    p = document.querySelector('#sheetRoot .sheet-panel');
+    if (p) p.scrollTop = sc;
+  }
+
+  /* ---- Deadline Radar model ---- */
+  function nhisThisMonth() { var n = new Date(); return n.getFullYear() + '-' + pad(n.getMonth() + 1); }
+  function nhisNextDue() {
+    var r = v7State().radar, n = todayStart(), y = n.getFullYear(), m = n.getMonth();
+    var due = new Date(y, m, 25);
+    if (r.nhisDone === (y + '-' + pad(m + 1)) || n > due) due = new Date(y, m + 1, 25);
+    return due;
+  }
+  function arcOpenISO(expISO) {
+    var e = parseISO(expISO);
+    return ymd(new Date(e.getFullYear(), e.getMonth() - 4, e.getDate()));
+  }
+  function radarItems() {
+    var r = v7State().radar, out = [];
+    if (isISO(r.arcExpiry)) {
+      var dn = daysTo(r.arcExpiry), openIso = arcOpenISO(r.arcExpiry), isOpen = daysTo(openIso) <= 0;
+      var atone = dn < 0 ? 'bad' : (dn <= 30 ? 'urgent' : (isOpen ? 'warn' : 'ok'));
+      out.push({ key: 'arc', icon: 'idCard', title: t('v7.radar.arc.title'), date: r.arcExpiry, dday: dday(r.arcExpiry), tone: atone,
+        sub: isOpen ? t('v7.radar.arc.open') : t('v7.radar.arc.soon', { d: fmtDate(openIso) }), sort: dn, active: dn >= -3650 });
+    }
+    if (isISO(r.moveIn)) {
+      var dl = ymd(addDays(parseISO(r.moveIn), 15)), mn = daysTo(dl);
+      if (!r.addressDone) {
+        var mtone = mn < 0 ? 'bad' : (mn <= 3 ? 'urgent' : (mn <= 7 ? 'warn' : 'ok'));
+        out.push({ key: 'address', icon: 'house', title: t('v7.radar.move.title'), date: dl, dday: dday(dl), tone: mtone,
+          sub: t('v7.radar.move.deadline', { d: fmtDate(dl) }), sort: mn, active: true });
+      } else {
+        out.push({ key: 'address', icon: 'house', title: t('v7.radar.move.title'), date: dl, dday: dday(dl), tone: 'done',
+          sub: t('v7.radar.move.done'), sort: 9999, active: false, done: true });
+      }
+    }
+    if (isISO(r.travel)) {
+      var tn = daysTo(r.travel), dep = parseISO(r.travel);
+      var back = new Date(dep.getFullYear() + 1, dep.getMonth(), dep.getDate());
+      if (isISO(r.arcExpiry)) { var ex = parseISO(r.arcExpiry); if (ex < back) back = ex; }
+      var ttone = tn < 0 ? 'done' : (tn <= 7 ? 'warn' : 'ok');
+      out.push({ key: 'travel', icon: 'plane', title: t('v7.radar.travel.title'), date: r.travel, dday: dday(r.travel), tone: ttone,
+        sub: tn < 0 ? t('v7.radar.travel.past') : t('v7.radar.travel.by', { d: fmtDate(ymd(back)) }),
+        sort: tn < 0 ? 9999 : (tn + 400), active: tn >= 0 });
+    }
+    var nIso = ymd(nhisNextDue()), nn = daysTo(nIso);
+    out.push({ key: 'nhis', icon: 'stethoscope', title: t('v7.radar.nhis.title'), date: nIso, dday: dday(nIso),
+      tone: nn <= 3 ? 'urgent' : (nn <= 7 ? 'warn' : 'ok'),
+      sub: t('v7.radar.nhis.due', { d: fmtDate(nIso) }), sort: nn, active: true });
+    return out;
+  }
+  function radarTop() {
+    var arr = radarItems().filter(function (x) { return x.active && x.sort < 9999; });
+    arr.sort(function (a, b) { return a.sort - b.sort; });
+    return arr.length ? arr[0] : null;
+  }
+  function radarHomeHtml() {
+    var it = radarTop();
+    if (!it) {
+      return '<button type="button" class="v7-rs is-empty" id="v7RadarStrip" data-act="v7-radar-open">'
+        + '<span class="v7-rs-dot"></span><span class="v7-rs-lbl">' + esc(t('v7.radar.label')) + '</span>'
+        + '<span class="v7-rs-main">' + esc(t('v7.radar.homeEmpty')) + '</span>' + iconSvg('chev', 14) + '</button>';
+    }
+    return '<button type="button" class="v7-rs t-' + it.tone + '" id="v7RadarStrip" data-act="v7-radar-open" aria-label="' + esc(t('v7.radar.title') + ' — ' + it.title + ' ' + it.dday) + '">'
+      + '<span class="v7-rs-dot"></span><span class="v7-rs-lbl">' + esc(t('v7.radar.label')) + '</span>'
+      + '<span class="v7-rs-main"><b>' + esc(it.title) + '</b><span class="v7-rs-sub">' + esc(it.sub) + '</span></span>'
+      + '<span class="v7-rs-dday">' + esc(it.dday === 'D-day' ? t('v7.radar.today') : it.dday) + '</span>' + iconSvg('chev', 14) + '</button>';
+  }
+  function earrivalHomeHtml() {
+    var st = S.status;
+    var show = statusMode() === 'visit' || (st.arc === 0 && (st.day === 0 || st.day === 1));
+    if (!show) return '';
+    return '<button type="button" class="v7-ea-home" id="v7EaCard" data-act="v7-ea-open">'
+      + '<span class="v7-ea-ic">' + iconDisc('planeLanding', 'teal', 40, '') + '</span>'
+      + '<span class="v7-ea-main">'
+      + '<span class="v7-ea-tags"><span class="v7-tag-mand">' + esc(t('v7.ea.badge.mandatory')) + '</span><span class="v7-tag-free">' + esc(t('v7.ea.badge.free')) + '</span></span>'
+      + '<span class="v7-ea-t">' + esc(t('v7.ea.homeTitle')) + '</span>'
+      + '<span class="v7-ea-s">' + esc(t('v7.ea.homeSub')) + '</span>'
+      + '<span class="v7-ea-maint">' + iconSvg('alertCircle', 12) + '<span>' + esc(t('v7.ea.maint.short')) + '</span></span></span>'
+      + '<span class="v7-ea-cta">' + esc(t('v7.ea.homeCta')) + chev + '</span></button>';
+  }
+
+  /* ---- e-Arrival Card 3-minute pack ---- */
+  function eaWindowHtml(iso) {
+    if (!isISO(iso)) return '<div class="v7-win-empty">' + esc(t('v7.ea.date.need')) + '</div>';
+    var arr = parseISO(iso), openIso = ymd(addDays(arr, -2));
+    return '<div class="v7-win-row"><span class="v7-win-k">' + esc(t('v7.ea.date.open')) + '</span><b>' + esc(fmtDateLong(openIso)) + '</b></div>'
+      + '<div class="v7-win-row"><span class="v7-win-k">' + esc(t('v7.ea.date.by')) + '</span><b>' + esc(fmtDateLong(iso)) + '</b></div>'
+      + '<p class="v7-win-note">' + iconSvg('clock', 13) + '<span>' + esc(t('v7.ea.date.valid')) + '</span></p>';
+  }
+  function earrivalBodyHtml() {
+    var ea = V7.ea || { fields: [], mistakes: [], checkKeys: [], checks: [] };
+    var h = '';
+    h += '<div class="v7-ea-hero"><div class="v7-ea-hero-ic">' + iconSvg('planeLanding', 26) + '</div>'
+      + '<div class="v7-ea-hero-main"><div class="v7-ea-hero-t">' + esc(t('v7.ea.homeTitle')) + '</div>'
+      + '<div class="v7-ea-tags"><span class="v7-tag-mand">' + esc(t('v7.ea.badge.mandatory')) + '</span><span class="v7-tag-free">' + esc(t('v7.ea.badge.free')) + '</span></div></div></div>';
+    h += '<div class="v7-scam" role="alert">' + iconSvg('alert', 18) + '<span>' + esc(t('v7.ea.scam.banner')) + '</span></div>';
+    h += '<div class="v7-maint" role="note"><div class="v7-maint-h">' + iconSvg('alertCircle', 16) + '<span>' + esc(t('v7.ea.maint.title')) + '</span></div><p class="v7-maint-p">' + esc(t('v7.ea.maint.body')) + '</p></div>';
+    /* 1 — exemption checker */
+    var opts = [['arc', 'v7.ea.opt.arc', 'v7.ea.why.arc'], ['keta', 'v7.ea.opt.keta', 'v7.ea.why.keta'], ['crew', 'v7.ea.opt.crew', 'v7.ea.why.crew'], ['none', 'v7.ea.opt.none', 'v7.ea.why.none']];
+    h += '<section class="v7-sec"><div class="v7-h">' + esc(t('v7.ea.step1')) + '</div><p class="v7-p">' + esc(t('v7.ea.q')) + '</p><div class="v7-opts">';
+    for (var i = 0; i < opts.length; i++) {
+      var on = V7UI.eaExempt === opts[i][0];
+      h += '<button type="button" class="v7-opt' + (on ? ' on' : '') + '" data-act="v7-ea-exempt" data-v="' + opts[i][0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span class="v7-opt-box">' + checkSvg + '</span><span class="v7-opt-tx">' + esc(t(opts[i][1])) + '</span></button>';
+    }
+    h += '</div>';
+    if (V7UI.eaExempt) {
+      var isEx = V7UI.eaExempt !== 'none';
+      var whyKey = 'v7.ea.why.none';
+      for (var j = 0; j < opts.length; j++) if (opts[j][0] === V7UI.eaExempt) whyKey = opts[j][2];
+      h += '<div class="v7-res ' + (isEx ? 'is-exempt' : 'is-req') + '"><div class="v7-res-t">' + iconSvg(isEx ? 'check' : 'alert', 15) + '<span>' + esc(t(isEx ? 'v7.ea.res.exempt' : 'v7.ea.res.required')) + '</span></div>'
+        + '<div class="v7-res-s">' + esc(t(whyKey)) + '</div></div>';
+    } else {
+      h += '<div class="v7-hint">' + esc(t('v7.ea.opt.hint')) + '</div>';
+    }
+    h += '</section>';
+    /* 2 — D-3 window helper */
+    h += '<section class="v7-sec"><div class="v7-h">' + esc(t('v7.ea.step2')) + '</div>'
+      + '<label class="sheet-label" for="v7EaDate">' + esc(t('v7.ea.date.label')) + '</label>'
+      + '<input id="v7EaDate" class="field" type="date" value="' + esc(V7UI.eaDate || '') + '">'
+      + '<div id="v7EaWindow" class="v7-ea-win">' + eaWindowHtml(V7UI.eaDate) + '</div>'
+      + '<button type="button" class="btn btn-pri btn-block v7-mt8" data-act="v7-ea-save">' + iconSvg('wallet', 15) + '<span>' + esc(t('v7.ea.date.save')) + '</span></button></section>';
+    /* 3 — offline prep checklist */
+    var ch = v7State().eaChecks, done = 0;
+    for (var c = 0; c < ea.checkKeys.length; c++) if (ch[ea.checkKeys[c]]) done++;
+    h += '<section class="v7-sec"><div class="v7-h v7-h-row"><span>' + esc(t('v7.ea.step3')) + '</span><span class="v7-prog">' + esc(t('v7.ea.chk.progress', { done: done, total: ea.checkKeys.length })) + '</span></div>'
+      + '<p class="v7-p">' + esc(t('v7.ea.chk.intro')) + '</p><div class="v7-chks">';
+    for (var d = 0; d < ea.checkKeys.length; d++) {
+      var key = ea.checkKeys[d], con = !!ch[key];
+      h += '<button type="button" class="v7-chk' + (con ? ' on' : '') + '" data-act="v7-ea-chk" data-i="' + d + '" aria-pressed="' + (con ? 'true' : 'false') + '"><span class="v7-chk-box">' + checkSvg + '</span><span class="v7-chk-tx">' + esc(L(ea.checks[d])) + '</span></button>';
+    }
+    h += '</div><div class="v7-hint">' + esc(t('v7.ea.chk.note')) + '</div></section>';
+    /* 4 — field guide */
+    h += '<section class="v7-sec"><div class="v7-h">' + esc(t('v7.ea.step4')) + '</div><div class="v7-fields">';
+    for (var f = 0; f < ea.fields.length; f++) {
+      var fl = ea.fields[f];
+      h += '<div class="v7-field"><div class="v7-field-ko">' + esc(fl.ko) + '</div><div class="v7-field-mean">' + esc(L(fl.mean)) + '</div>'
+        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(fl.ex) + '</div></div>';
+    }
+    h += '</div></section>';
+    /* 5 — mistakes */
+    h += '<section class="v7-sec"><div class="v7-h">' + esc(t('v7.ea.step5')) + '</div><ul class="v7-mist">';
+    for (var m = 0; m < ea.mistakes.length; m++) h += '<li>' + iconSvg('alertCircle', 14) + '<span>' + esc(L(ea.mistakes[m])) + '</span></li>';
+    h += '</ul></section>';
+    /* 6 — free government link at the very bottom */
+    h += '<div class="v7-foot"><div class="v7-foot-warn">' + iconSvg('alertCircle', 14) + '<span>' + esc(t('v7.ea.scam.short')) + '</span></div>'
+      + '<div class="v7-maint v7-maint-sm" role="note">' + iconSvg('clock', 13) + '<span>' + esc(t('v7.ea.maint.again')) + '</span></div>'
+      + '<a class="btn btn-pri btn-block" href="' + esc(ea.url || 'https://www.e-arrivalcard.go.kr/') + '" target="_blank" rel="noopener">' + iconSvg('arrowUpRight', 15) + '<span>' + esc(t('v7.ea.bottom.link')) + '</span></a>'
+      + '<div class="v7-foot-note">' + esc(t('v7.ea.bottom.note')) + '</div></div>';
+    return h;
+  }
+  function openEArrivalSheet() {
+    V7UI.eaExempt = v7State().eaExempt || null;
+    V7UI.eaDate = v7State().eaDate || '';
+    showSheet('v7ea', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), earrivalBodyHtml());
+  }
+  function toggleEaCheck(i) {
+    var ea = V7.ea || { checkKeys: [] }, key = ea.checkKeys[i];
+    if (!key) return;
+    var st = v7State();
+    if (st.eaChecks[key]) delete st.eaChecks[key]; else st.eaChecks[key] = true;
+    save();
+    v7SheetRefresh(earrivalBodyHtml());
+  }
+  function saveEaDate() {
+    var inp = el('v7EaDate'), v = inp ? inp.value : '';
+    if (!isISO(v)) { toast(t('v7.ea.date.need')); return; }
+    var st = v7State(); st.eaDate = v;
+    S.ddays = S.ddays.filter(function (x) { return x.id !== 'v7-earrival'; });
+    S.ddays.push({ id: 'v7-earrival', k: 'v7.ea.pocketTitle', noteK: 'v7.ea.date.note', date: v });
+    save();
+    var w = el('v7EaWindow'); if (w) w.innerHTML = eaWindowHtml(v);
+    toast(t('v7.ea.date.saved'));
+    rerender();
+  }
+
+  /* ---- Paper Decoder (4 forms, 6 blocks each) ---- */
+  function paperFormHtml(f) {
+    if (!f) return '';
+    var ch = (v7State().pdChecks[f.id] || {}), done = 0, i;
+    for (i = 0; i < f.bring.length; i++) if (ch[i]) done++;
+    var h = '<div class="v7-pd-form" data-form="' + esc(f.id) + '">';
+    h += '<div class="v7-pd-head">' + iconDisc(f.icon, toneOf(f.icon), 46, '')
+      + '<div class="v7-pd-head-main"><div class="v7-pd-title">' + esc(L(f.title)) + '</div><div class="v7-pd-one">' + esc(L(f.oneline)) + '</div></div></div>';
+    h += '<div class="v7-deadline"><span class="v7-dl-lbl">' + iconSvg('clock', 13) + esc(t('v7.pd.deadline')) + '</span><span class="v7-dl-v">' + esc(L(f.deadline)) + '</span></div>';
+    /* 1 — what to bring */
+    h += '<section class="v7-blk"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block1')) + '</h4><span class="v7-prog">' + esc(t('v7.pd.progress', { done: done, total: f.bring.length })) + '</span></div><div class="v7-chks">';
+    for (i = 0; i < f.bring.length; i++) {
+      var on = !!ch[i];
+      h += '<button type="button" class="v7-chk' + (on ? ' on' : '') + '" data-act="v7-pd-chk" data-id="' + esc(f.id) + '" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="v7-chk-box">' + checkSvg + '</span><span class="v7-chk-tx">' + esc(L(f.bring[i])) + '</span></button>';
+    }
+    h += '</div></section>';
+    /* 2 — fields explained */
+    h += '<section class="v7-blk"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block2')) + '</h4></div><div class="v7-fields">';
+    for (i = 0; i < f.fields.length; i++) {
+      var fl = f.fields[i];
+      h += '<div class="v7-field"><div class="v7-field-ko">' + esc(fl.ko) + '</div><div class="v7-field-mean">' + esc(L(fl.mean)) + '</div>'
+        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(fl.ex) + '</div></div>';
+    }
+    h += '</div></section>';
+    /* 3 — show at the counter (big Korean + TTS) */
+    h += '<section class="v7-blk v7-blk-counter"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block3')) + '</h4></div><div class="v7-counter">'
+      + '<div class="v7-counter-ko" lang="ko">' + esc(f.counter.ko) + '</div>'
+      + (S.lang !== 'ko' ? '<div class="v7-counter-tr">' + esc(L(f.counter.tr)) + '</div>' : '')
+      + '<div class="v7-counter-btns"><button type="button" class="btn btn-pri btn-sm" data-act="v7-pd-tts" data-id="' + esc(f.id) + '">' + iconSvg('speaker', 14) + '<span>' + esc(t('v7.pd.counterListen')) + '</span></button>'
+      + '<button type="button" class="btn btn-out btn-sm" data-act="v7-pd-big" data-id="' + esc(f.id) + '">' + iconSvg('expand', 14) + '<span>' + esc(t('v7.pd.counterBig')) + '</span></button></div></div></section>';
+    /* 4 — fee & timeline */
+    h += '<section class="v7-blk"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block4')) + '</h4></div><div class="v7-fees">';
+    for (i = 0; i < f.fee.length; i++) h += '<div class="v7-fee"><span class="v7-fee-k">' + esc(L(f.fee[i].label)) + '</span><span class="v7-fee-v">' + esc(L(f.fee[i].value)) + '</span></div>';
+    h += '</div><div class="v7-steps-lbl">' + esc(t('v7.pd.timeline')) + '</div><ol class="v7-steps">';
+    for (i = 0; i < f.timeline.length; i++) h += '<li>' + esc(L(f.timeline[i])) + '</li>';
+    h += '</ol></section>';
+    /* 5 — rejection mistakes */
+    h += '<section class="v7-blk"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block5')) + '</h4></div><ul class="v7-mist">';
+    for (i = 0; i < f.mistakes.length; i++) h += '<li>' + iconSvg('alertCircle', 14) + '<span>' + esc(L(f.mistakes[i])) + '</span></li>';
+    h += '</ul></section>';
+    /* 6 — government link at the very bottom */
+    h += '<section class="v7-blk v7-blk-link"><div class="v7-blk-h"><h4>' + esc(t('v7.pd.block6')) + '</h4></div><p class="v7-link-note">' + esc(t('v7.pd.linkNote')) + '</p><div class="v7-link-btns">';
+    for (i = 0; i < f.links.length; i++) {
+      var u = f.links[i][0], lab = f.links[i][1], tel = u.indexOf('tel:') === 0;
+      h += '<a class="btn btn-out btn-sm" href="' + esc(u) + '"' + (tel ? '' : ' target="_blank" rel="noopener"') + '>' + iconSvg(tel ? 'phone' : 'arrowUpRight', 14) + '<span>' + esc(tel ? (lab + ' ' + t('common.call')) : (t('v7.pd.linkBtn') + ' · ' + lab)) + '</span></a>';
+    }
+    h += '</div><div class="v7-foot-note">' + esc(t('v7.pd.checked')) + '</div></section></div>';
+    return h;
+  }
+  function paperDecoderBodyHtml() {
+    var h = '<p class="v7-pd-sub">' + esc(t('v7.pd.sub')) + '</p><div class="v7-pd-tabs" role="tablist">';
+    var forms = V7.forms || [];
+    for (var i = 0; i < forms.length; i++) {
+      var f = forms[i], on = f.id === V7UI.pdForm;
+      h += '<button type="button" class="v7-pd-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="v7-pd-tab" data-id="' + esc(f.id) + '">' + iconSvg(f.icon, 14) + '<span>' + esc(L(f.title)) + '</span></button>';
+    }
+    h += '</div><div id="v7PdBody">' + paperFormHtml(pdForm(V7UI.pdForm) || forms[0]) + '</div>';
+    return h;
+  }
+  function openPaperDecoder(id) {
+    V7UI.pdForm = (id && pdForm(id)) ? id : 'arc';
+    showSheet('v7pd', t('v7.pd.title'), paperDecoderBodyHtml());
+  }
+  function togglePdCheck(id, i) {
+    var st = v7State(); if (!st.pdChecks[id]) st.pdChecks[id] = {};
+    if (st.pdChecks[id][i]) delete st.pdChecks[id][i]; else st.pdChecks[id][i] = true;
+    save();
+    v7SheetRefresh(paperDecoderBodyHtml());
+  }
+
+  /* ---- Deadline Radar sheet + pocket section ---- */
+  function radarSheetCard(key) {
+    var r = v7State().radar, item = null, i;
+    var items = radarItems();
+    for (i = 0; i < items.length; i++) if (items[i].key === key) item = items[i];
+    var cfg = {
+      arc: { icon: 'idCard', title: t('v7.radar.arc.title'), rule: t('v7.radar.arc.rule'), field: t('v7.radar.arc.field'), val: r.arcExpiry },
+      address: { icon: 'house', title: t('v7.radar.move.title'), rule: t('v7.radar.move.rule'), field: t('v7.radar.move.field'), val: r.moveIn },
+      travel: { icon: 'plane', title: t('v7.radar.travel.title'), rule: t('v7.radar.travel.rule'), field: t('v7.radar.travel.field'), val: r.travel },
+      nhis: { icon: 'stethoscope', title: t('v7.radar.nhis.title'), rule: t('v7.radar.nhis.rule'), field: '', val: '' }
+    }[key];
+    var tone = item ? item.tone : 'none';
+    var h = '<div class="v7-rd t-' + tone + '" data-key="' + key + '">';
+    h += '<div class="v7-rd-top"><span class="v7-rd-ic">' + iconSvg(cfg.icon, 18) + '</span><div class="v7-rd-main"><div class="v7-rd-title">' + esc(cfg.title) + '</div><div class="v7-rd-rule">' + esc(cfg.rule) + '</div></div>';
+    if (item && item.done) h += '<span class="v7-dday is-done">' + esc(t('v7.radar.move.done')) + '</span>';
+    else if (item) h += '<span class="v7-dday">' + esc(item.dday === 'D-day' ? t('v7.radar.today') : item.dday) + '</span>';
+    else h += '<span class="v7-dday is-none">' + esc(t('v7.radar.notSet')) + '</span>';
+    h += '</div>';
+    if (key === 'nhis') {
+      var paid = r.nhisDone === nhisThisMonth();
+      if (item) h += '<div class="v7-rd-status">' + iconSvg('calendar', 13) + '<span>' + esc(item.sub) + '</span></div>';
+      if (paid) h += '<div class="v7-rd-status is-paid">' + iconSvg('check', 13) + '<span>' + esc(t('v7.radar.nhis.done')) + '</span></div>';
+      h += '<div class="v7-rd-btns">';
+      if (paid) h += '<button type="button" class="btn btn-out btn-sm" data-act="v7-radar-done" data-k="nhis">' + iconSvg('reset', 14) + '<span>' + esc(t('v7.radar.undo')) + '</span></button>';
+      else h += '<button type="button" class="btn btn-soft btn-sm" data-act="v7-radar-done" data-k="nhis">' + iconSvg('check', 14) + '<span>' + esc(t('v7.radar.markDone')) + '</span></button>';
+      h += '<button type="button" class="btn btn-out btn-sm" data-act="v7-radar-guide" data-k="nhis">' + iconSvg('arrowUpRight', 14) + '<span>' + esc(t('v7.radar.openGuide')) + '</span></button></div>';
+    } else {
+      if (item) h += '<div class="v7-rd-status">' + iconSvg('calendar', 13) + '<span>' + esc(item.sub) + '</span></div>';
+      if (V7UI.radarEdit === key) {
+        h += '<div class="v7-rd-edit"><label class="sheet-label" for="v7RadarInput">' + esc(cfg.field) + '</label>'
+          + '<input id="v7RadarInput" class="field" type="date" value="' + esc(cfg.val || '') + '">'
+          + '<div class="v7-rd-edit-btns"><button type="button" class="btn btn-out btn-sm" data-act="v7-radar-cancel">' + esc(t('common.cancel')) + '</button>'
+          + '<button type="button" class="btn btn-red btn-sm" data-act="v7-radar-clear" data-k="' + key + '">' + esc(t('v7.radar.clear')) + '</button>'
+          + '<button type="button" class="btn btn-pri btn-sm" data-act="v7-radar-save" data-k="' + key + '">' + esc(t('common.save')) + '</button></div>'
+          + '<div class="v7-hint">' + esc(t('v7.radar.editHint')) + '</div></div>';
+      } else {
+        h += '<div class="v7-rd-btns"><button type="button" class="btn btn-soft btn-sm" data-act="v7-radar-edit" data-k="' + key + '">' + iconSvg('calendar', 14) + '<span>' + esc(t('v7.radar.editDates')) + '</span></button>';
+        if (key === 'address' && r.moveIn && !r.addressDone) h += '<button type="button" class="btn btn-out btn-sm" data-act="v7-radar-done" data-k="address">' + iconSvg('check', 14) + '<span>' + esc(t('v7.radar.markDone')) + '</span></button>';
+        if (key === 'address' && r.addressDone) h += '<button type="button" class="btn btn-out btn-sm" data-act="v7-radar-done" data-k="address">' + iconSvg('reset', 14) + '<span>' + esc(t('v7.radar.undo')) + '</span></button>';
+        h += '<button type="button" class="btn btn-out btn-sm" data-act="v7-radar-guide" data-k="' + key + '">' + iconSvg('arrowUpRight', 14) + '<span>' + esc(t('v7.radar.openGuide')) + '</span></button></div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+  function radarSheetBodyHtml() {
+    var h = '<p class="v7-pd-sub">' + esc(t('v7.radar.sub')) + '</p><div class="v7-rd-list">';
+    var keys = ['arc', 'address', 'travel', 'nhis'];
+    for (var i = 0; i < keys.length; i++) h += radarSheetCard(keys[i]);
+    h += '</div><div class="v7-hint v7-rd-note">' + iconSvg('lock', 13) + '<span>' + esc(t('v7.radar.privateNote')) + '</span></div>';
+    return h;
+  }
+  function openRadarSheet(editKey) {
+    V7UI.radarEdit = (editKey === 'arc' || editKey === 'address' || editKey === 'travel') ? editKey : '';
+    showSheet('v7radar', t('v7.radar.title'), radarSheetBodyHtml());
+  }
+  function refreshRadarUI() {
+    v7SheetRefresh(radarSheetBodyHtml());
+    var rs = el('v7HomeRadar'); if (rs) rs.innerHTML = radarHomeHtml();
+    if (S.tab === 'pocket') renderPocket();
+  }
+  function saveRadarDate(k) {
+    var inp = el('v7RadarInput'), v = inp ? inp.value : '';
+    if (!isISO(v)) { toast(t('v7.radar.editHint')); return; }
+    var r = v7State().radar;
+    if (k === 'arc') r.arcExpiry = v;
+    else if (k === 'address') { r.moveIn = v; r.addressDone = false; }
+    else if (k === 'travel') r.travel = v;
+    save(); V7UI.radarEdit = '';
+    refreshRadarUI();
+    toast(t('toast.saved'));
+  }
+  function clearRadarDate(k) {
+    var r = v7State().radar;
+    if (k === 'arc') r.arcExpiry = '';
+    else if (k === 'address') { r.moveIn = ''; r.addressDone = false; }
+    else if (k === 'travel') r.travel = '';
+    save(); V7UI.radarEdit = '';
+    refreshRadarUI();
+    toast(t('v7.radar.cleared'));
+  }
+  function toggleRadarDone(k) {
+    var r = v7State().radar;
+    if (k === 'address') r.addressDone = !r.addressDone;
+    else if (k === 'nhis') r.nhisDone = (r.nhisDone === nhisThisMonth()) ? '' : nhisThisMonth();
+    save();
+    refreshRadarUI();
+    toast(t('v7.radar.doneMsg'));
+  }
+  function openRadarGuide(k) {
+    if (k === 'nhis') { openGenItem('nhis'); return; }
+    if (k === 'travel') { openPaperDecoder('reentry'); return; }
+    openPaperDecoder(k === 'arc' ? 'arc' : 'address');
+  }
+  function pocketRadarCard(key, item) {
+    var defs = {
+      arc: { icon: 'idCard', title: t('v7.radar.arc.title'), sub: t('v7.radar.arc.field') },
+      address: { icon: 'house', title: t('v7.radar.move.title'), sub: t('v7.radar.move.field') },
+      travel: { icon: 'plane', title: t('v7.radar.travel.title'), sub: t('v7.radar.travel.field') },
+      nhis: { icon: 'stethoscope', title: t('v7.radar.nhis.title'), sub: t('v7.radar.nhis.rule') }
+    }[key];
+    var tone = item ? item.tone : 'none';
+    var badge = item ? (item.done ? t('v7.radar.move.done') : (item.dday === 'D-day' ? t('v7.radar.today') : item.dday)) : t('v7.radar.notSet');
+    return '<button type="button" class="v7-prd t-' + tone + '" data-act="v7-radar-open" data-k="' + key + '">'
+      + '<span class="v7-prd-ic">' + iconSvg(defs.icon, 18) + '</span>'
+      + '<span class="v7-prd-main"><span class="v7-prd-t">' + esc(item ? item.title : defs.title) + '</span><span class="v7-prd-s">' + esc(item ? item.sub : defs.sub) + '</span></span>'
+      + '<span class="v7-dday' + (item ? '' : ' is-none') + '">' + esc(badge) + '</span>' + iconSvg('chev', 14) + '</button>';
+  }
+  function pocketV7Html() {
+    var h = '', byKey = {}, i;
+    var items = radarItems();
+    for (i = 0; i < items.length; i++) byKey[items[i].key] = items[i];
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.radar.title')) + '</h2><button type="button" class="sec-link" data-act="v7-radar-open">' + esc(t('v7.radar.editDates')) + chev + '</button></div>';
+    h += '<div class="v7-prd-list">';
+    var keys = ['arc', 'address', 'travel', 'nhis'];
+    for (i = 0; i < keys.length; i++) h += pocketRadarCard(keys[i], byKey[keys[i]] || null);
+    h += '</div>';
+    /* Paper Decoder */
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.pd.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.pd.badge')) + '</span></div><div class="v7-pd-list">';
+    var forms = V7.forms || [];
+    for (i = 0; i < forms.length; i++) {
+      var f = forms[i];
+      h += '<button type="button" class="v7-pd-row" data-act="v7-pd-open" data-id="' + esc(f.id) + '">' + iconDisc(f.icon, toneOf(f.icon), 40, 'v7-pd-row-ic')
+        + '<span class="v7-pd-row-main"><span class="v7-pd-row-t">' + esc(L(f.title)) + '</span><span class="v7-pd-row-s">' + esc(L(f.oneline)) + '</span></span>' + chev + '</button>';
+    }
+    h += '</div>';
+    /* e-Arrival Card */
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.ea.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.ea.pack')) + '</span></div>';
+    h += '<button type="button" class="v7-pd-row v7-ea-row" data-act="v7-ea-open">' + iconDisc('planeLanding', 'teal', 40, 'v7-pd-row-ic')
+      + '<span class="v7-pd-row-main"><span class="v7-pd-row-t">' + esc(t('v7.ea.homeTitle')) + '</span><span class="v7-pd-row-s">' + esc(t('v7.ea.homeSub')) + '</span></span>' + chev + '</button>';
+    return h;
+  }
+
+  /* ---- Guides tab tiles ---- */
+  function v7GuidesHtml() {
+    function tile(act, id, icon, tone, title, sub) {
+      return '<button type="button" class="v7-tile" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '>'
+        + '<span class="v7-tile-ic ic-disc tone-' + tone + '">' + iconSvg(icon, 24) + '</span>'
+        + '<span class="v7-tile-main"><span class="v7-tile-t">' + esc(title) + '</span><span class="v7-tile-s">' + esc(sub) + '</span></span>'
+        + '<span class="chev">' + iconSvg('chev', 15) + '</span></button>';
+    }
+    var h = '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.guides.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.badge.new')) + '</span></div><div class="v7-tiles">';
+    h += tile('v7-ea-open', '', 'planeLanding', 'teal', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), t('v7.guides.eaSub'));
+    h += tile('v7-pd-open', 'arc', 'clipboard', 'violet', t('v7.pd.title') + ' · ' + t('v7.pd.badge'), t('v7.guides.pdSub'));
+    h += tile('v7-radar-open', '', 'calendar', 'amber', t('v7.radar.label'), t('v7.guides.rdSub'));
+    h += '</div>';
+    return h;
+  }
+
+  /* ---- Unified search: v7 tools group ---- */
+  function searchV7(q) {
+    var qn = gNorm(q); if (!qn) return [];
+    var list = V7.search || [], out = [];
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i], ttl = gL(s.title);
+      var hay = [s.id, s.title && s.title.en, s.title && s.title[S.lang], s.sub && s.sub.en, s.sub && s.sub[S.lang], (s.kw || []).join(' ')].join(' ');
+      var hn = gNorm(hay), nn = gNorm(ttl), sc = 0;
+      if (nn.indexOf(qn) >= 0) sc = 110;
+      else if (hn.indexOf(qn) >= 0) sc = 70;
+      else { var ss = gTokScore(qn, nn); if (ss >= 60) sc = ss; }
+      if (sc) out.push({ s: s, sc: sc });
+    }
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    return out;
+  }
+  function v7SearchGroupHtml(hits) {
+    var h = '<section class="v6-sr-group" data-group="v7"><div class="v6-sr-head"><span class="v6-sr-dot g-v7"></span><h3>' + esc(t('v7.search.group')) + '</h3><span class="v6-sr-n">' + hits.length + '</span></div><div class="v6-sr-list">';
+    for (var i = 0; i < hits.length; i++) {
+      var s = hits[i].s;
+      h += '<button type="button" class="v6-sr-row" data-act="v7-search-open" data-id="' + esc(s.id) + '">' + iconDisc(s.icon, toneOf(s.icon), 36, 'v6-sr-ic')
+        + '<span class="v6-sr-main"><span class="v6-sr-t">' + esc(gL(s.title)) + '</span><span class="v6-sr-s">' + esc(gL(s.sub)) + '</span></span>'
+        + '<span class="v6-sr-tag is-v7">' + esc(t('v7.search.tag')) + '</span><span class="chev">' + iconSvg('chev', 14) + '</span></button>';
+    }
+    h += '</div></section>';
+    return h;
+  }
+  function openV7FromSearch(id) {
+    if (id === 'ea') openEArrivalSheet();
+    else if (id === 'radar') openRadarSheet('');
+    else if (String(id).indexOf('pd:') === 0) openPaperDecoder(String(id).slice(3));
   }
 
   /* ---------------- events ---------------- */
@@ -2300,6 +2773,24 @@ function renderTools() {
       case 'home-works-toggle': homeWorksAll = !homeWorksAll; var hw = el('homeWorks'); if (hw) hw.innerHTML = homeWorksHtml(); break;
       case 'qa-open-one': openQASheet({ open: lt.getAttribute('data-key'), cat: 'all', query: '' }); break;
       case 'go-pocket-chk': switchTab('pocket'); setTimeout(function () { var c = el('v6Checklist'); if (c) { try { c.scrollIntoView({ block: 'start' }); } catch (e) {} } }, 60); break;
+      /* ---- v7 actions ---- */
+      case 'v7-ea-open': openEArrivalSheet(); break;
+      case 'v7-ea-exempt': V7UI.eaExempt = lt.getAttribute('data-v'); v7State().eaExempt = V7UI.eaExempt; save(); v7SheetRefresh(earrivalBodyHtml()); break;
+      case 'v7-ea-save': saveEaDate(); break;
+      case 'v7-ea-chk': toggleEaCheck(+lt.getAttribute('data-i')); break;
+      case 'v7-pd-open': openPaperDecoder(lt.getAttribute('data-id') || 'arc'); break;
+      case 'v7-pd-tab': V7UI.pdForm = lt.getAttribute('data-id'); v7SheetRefresh(paperDecoderBodyHtml()); break;
+      case 'v7-pd-chk': togglePdCheck(lt.getAttribute('data-id'), +lt.getAttribute('data-i')); break;
+      case 'v7-pd-tts': { var pf = pdForm(lt.getAttribute('data-id')); if (pf) speak(pf.counter.ko, 'ko'); break; }
+      case 'v7-pd-big': { var pf2 = pdForm(lt.getAttribute('data-id')); if (pf2) openCard({ icon: pf2.icon, ko: pf2.counter.ko, tr: S.lang === 'ko' ? '' : L(pf2.counter.tr), tip: t('v7.pd.counterTip') }); break; }
+      case 'v7-radar-open': openRadarSheet(lt.getAttribute('data-k') || ''); break;
+      case 'v7-radar-edit': V7UI.radarEdit = lt.getAttribute('data-k'); v7SheetRefresh(radarSheetBodyHtml()); break;
+      case 'v7-radar-cancel': V7UI.radarEdit = ''; v7SheetRefresh(radarSheetBodyHtml()); break;
+      case 'v7-radar-save': saveRadarDate(lt.getAttribute('data-k')); break;
+      case 'v7-radar-clear': clearRadarDate(lt.getAttribute('data-k')); break;
+      case 'v7-radar-done': toggleRadarDone(lt.getAttribute('data-k')); break;
+      case 'v7-radar-guide': openRadarGuide(lt.getAttribute('data-k')); break;
+      case 'v7-search-open': openV7FromSearch(lt.getAttribute('data-id')); break;
     }
   });
 
@@ -2338,6 +2829,9 @@ function renderTools() {
       if (isFinite(fv)) { var cv = (fv - 32) * 5 / 9; tempC = Math.round(cv * 10) / 10; var ci = el('tempC'); if (ci) ci.value = tempC; }
     } else if (id === 'wageHourly' || id === 'wageHours' || id === 'wageCourse' || id === 'wageMet') {
       updateWage();
+    } else if (id === 'v7EaDate') {
+      V7UI.eaDate = e.target.value || '';
+      var w = el('v7EaWindow'); if (w) w.innerHTML = eaWindowHtml(V7UI.eaDate);
     }
   }
   document.addEventListener('input', onField);

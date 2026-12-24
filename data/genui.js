@@ -1,10 +1,10 @@
-/* KoreaPal v6 — Generative UI situation matrix (44 items, en / zh / vi / ko, verified 2026-12-24).
+/* KoreaPal v7 — Generative UI situation matrix (45 items, en / zh / vi / ko, verified 2026-12-25).
    Loaded before app.js. UI strings + 72h plan templates live here so the 4-language v4 i18n stays untouched. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "6.0.0",
-  "verified": "2026-12-24",
+  "version": "7.0.0",
+  "verified": "2026-12-25",
   "languages": [
    "en",
    "zh",
@@ -3207,6 +3207,70 @@ window.KP_GENUI = {
     "xác minh",
     "danh tính"
    ]
+  },
+  {
+   "id": "re-entry-permit",
+   "cat": "admin",
+   "icon": "passport",
+   "pri": 68,
+   "p": false,
+   "a": true,
+   "b": false,
+   "status": "needs_arc",
+   "title": {
+    "en": "Re-entry permit",
+    "zh": "再入境许可",
+    "vi": "Giấy phép nhập cảnh lại",
+    "ko": "재입국허가"
+   },
+   "desc": {
+    "en": "Leaving Korea and coming back? Most ARC holders don't need a permit to return within 1 year — or before the stay expiry date, whichever is sooner.",
+    "zh": "要出境再回来？大多数 ARC 持有者 1 年内（或居留到期前，以较早者为准）回来不需要再入境许可。",
+    "vi": "Rời Hàn Quốc rồi quay lại? Phần lớn người có ARC không cần giấy phép nếu trở về trong vòng 1 năm — hoặc trước ngày hết hạn cư trú, tùy mốc nào sớm hơn.",
+    "ko": "출국했다 돌아오나요? 대부분의 ARC 소지자는 1년 안에(또는 체류 만료일 전, 더 빠른 날까지) 돌아오면 재입국허가가 필요 없어요."
+   },
+   "wa": {
+    "en": "Returning within 1 year (or before your stay ends)? Show your ARC and passport at the border — no permit needed. Longer trip: apply online on HiKorea first.",
+    "zh": "1 年内回来（或居留到期前）？在边检出示 ARC 和护照即可，无需许可。出境更久：先在 HiKorea 网上申请。",
+    "vi": "Về trong vòng 1 năm (hoặc trước khi hết hạn cư trú)? Đưa ARC và hộ chiếu tại cửa khẩu — không cần giấy phép. Đi lâu hơn: nộp trực tuyến trên HiKorea trước.",
+    "ko": "1년 안에(또는 체류 만료 전) 돌아오면? 국경에서 ARC와 여권을 보여 주세요 — 허가 불필요. 더 오래 나가려면 HiKorea 온라인으로 먼저 신청하세요."
+   },
+   "when": {
+    "en": "After your ARC — check the expiry date printed on the card before you book flights",
+    "zh": "拿到 ARC 后 — 订机票前先看卡上的到期日",
+    "vi": "Sau khi có ARC — xem ngày hết hạn trên thẻ trước khi đặt vé",
+    "ko": "ARC를 받은 뒤 — 항공권 예매 전에 카드에 적힌 만료일 확인"
+   },
+   "verify": {
+    "en": "Single ₩30,000 · multiple ₩50,000 · 20% off online · exemption: return within 1 year for most ARC holders (F-5: 2 years), never past stay expiry. Checked 2026-12-25.",
+    "zh": "单次 30,000 韩元 · 多次 50,000 韩元 · 网上 8 折 · 免许可：大多数 ARC 持有者 1 年内回来（F-5：2 年），绝不超过居留到期日。核对 2026-12-25。",
+    "vi": "Một lần 30.000 ₩ · nhiều lần 50.000 ₩ · giảm 20% trực tuyến · miễn: phần lớn người có ARC về trong 1 năm (F-5: 2 năm), không quá ngày hết hạn cư trú. Kiểm tra 2026-12-25.",
+    "ko": "단수 30,000원 · 복수 50,000원 · 온라인 20% 할인 · 면제: 대부분 ARC 소지자 1년 내 재입국 (F-5 2년), 체류 만료일은 넘지 못함. 2026-12-25 확인."
+   },
+   "kw": [
+    "re-entry",
+    "reentry",
+    "re entry",
+    "re-entry permit",
+    "재입국",
+    "재입국허가",
+    "再入境",
+    "giấy phép nhập cảnh lại",
+    "nhap canh lai",
+    "travel",
+    "출국"
+   ],
+   "links": [
+    [
+     "https://www.hikorea.go.kr/Main.pt",
+     "HiKorea"
+    ],
+    [
+     "tel:1345",
+     "1345"
+    ]
+   ],
+   "pd": "reentry"
   }
  ]
 };

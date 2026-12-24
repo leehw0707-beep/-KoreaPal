@@ -3,6 +3,37 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
+**v7 — the Top 3 killer upgrades (cache `koreapal-v7.0.0`).**
+1. **e-Arrival Card — 3-minute pack** — 30-second exemption checker (ARC / valid K-ETA / crew / none → Required),
+   D-3 submission-window + 72-hour validity helper (arrival date → submit-from date, saved to My Pocket D-days),
+   offline 4-item prep checklist, 13-field plain-language guide, top mistakes, a prominent 4-language
+   anti-scam banner (**100% FREE — any $20–90 site is third-party**) and the free link
+   `https://www.e-arrivalcard.go.kr/` at the very bottom. Contextual Home card for Visit / arrival stage.
+   **Live 2026-12-25 finding:** e-arrivalcard.go.kr redirects to a maintenance notice page
+   (EAC system maintenance 2026-12-14 21:30 – 2027-01-06 KST; the notice asks travellers to fill out a
+   paper arrival card on the flight or at the airport). So the sheet carries a 4-language amber maintenance
+   banner (under the anti-scam banner and again above the bottom link) and the Home card carries an amber
+   subline “Online filing paused until Jan 6 — use a paper card”. When the site comes back on Jan 7, remove
+   `v7.ea.maint.*` blocks from `app.js` (2 divs) and the Home subline, or simply keep the wording current.
+2. **Paper Decoder — 4 forms × 6 blocks** — ARC registration · HiKorea visit booking · address change (15 days)
+   · re-entry permit. Every form: ① what to bring (checkable offline list) ② form fields explained
+   ③ show at the counter (large Korean card + `ko-KR` TTS + big-card view) ④ fee & timeline ⑤ common
+   rejection mistakes ⑥ government link at the very bottom. Facts verified 2026-12-25 (₩35,000 ARC,
+   ₩60,000 extension, ₩30,000/₩50,000 re-entry, 15-day fine up to ₩1,000,000, 1-year re-entry exemption).
+3. **Deadline Radar — your 4 dates** — ARC expiry/extension window (opens 4 months before), address-change
+   15-day deadline, travel/re-entry check (return by min(departure+1y, stay expiry)), NHIS monthly 25th
+   (students ~₩79,320/month in 2026). Compact 1-line colour-coded D-day strip on Home (most urgent first,
+   short labels that fit 390 px — NHIS (25th) / 건강보험 (25일) / 医保 (25日) / NHIS (ngày 25)),
+   4 cards inside My Pocket, one-tap Edit dates / Save / Clear / Mark done / Undo, 100% localStorage + offline.
+4. **Wired into the v6 flow** — Home (3-block layout kept), My Pocket section, Guides “3-minute tools” tiles,
+   Unified Search group (conditionally shown when a v7 tool matches), and a 45th GenUI card
+   `re-entry-permit` whose detail sheet opens the decoder. All 44 original GenUI cards, 30 show cards,
+   30 guides, Q&A seeds, checklist and URLs are byte-identical to v6.
+
+QA for this preview: `saebom/koreapal-v7-qa/audit_v7.py` (4-language parity, banned words, TTS) and
+`saebom/koreapal-v7-qa/qa_v7.py` (Playwright mobile 390×844 + desktop 1280×800).
+Screenshots: `shots-v7/`.
+
 **v6 — one My Status, a 3-block Home, one search box and a visa-aware 14-day checklist.**
 1. **My Status** (`S.status`) — one object (`visa · day · phone · arc · bank · modeOverride`) drives the
    GenUI cards, guide order, Q&A default chip and the checklist. `living` / `visit` follows the visa
@@ -76,10 +107,10 @@ python3 -m http.server 8099
 ## Files
 
 - `index.html`, `styles.css`, `app.js`
-- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (44-item matrix × 4 languages, UI strings, 72h plan templates, short visa labels `vs.*` + `v.h1`)
+- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (45-item matrix × 4 languages, UI strings, 72h plan templates, short visa labels `vs.*` + `v.h1`), `data/v7.js` (e-Arrival fields/mistakes/checklist, Paper Decoder 4 forms, v7 search entries — all 4 languages)
 - `functions/api/qa.js`, `functions/api/admin/qa.js` (Pages Functions)
 - `migrations/0001_qa.sql`
-- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v6.0.0`)
+- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v7.0.0`)
 - `icons/`, `fonts/` (Inter / Inter Tight, self-hosted)
 - `og-koreapal-1200x630.png` — Open Graph share thumbnail
 
