@@ -1738,11 +1738,11 @@ function renderTools() {
     clearTimeout(genuiTypeTimer);
     genuiTypeTimer = setTimeout(function () { saveGenui(); genuiSyncUrl(); genuiPaint(true); genuiRevealResults(); }, 90);
   }
-  function genuiRevealResults() {
+  function genuiRevealResults(force) {
     if (S.tab !== 'home' || !el('genuiHome')) return;
     var b = el('genuiResults'); if (!b) return;
     var r = b.getBoundingClientRect();
-    if (r.top > window.innerHeight - 200) {
+    if (force || r.top > window.innerHeight - 420) {
       try { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, b.offsetTop); }
     }
   }
@@ -1933,7 +1933,7 @@ function renderTools() {
     applyStatic();
     var hash = (location.hash || '').replace('#', '');
     switchTab(genuiShared.shared ? 'home' : (TABS.indexOf(hash) >= 0 ? hash : 'home'));
-    if (genuiShared.shared && (G.q || '').trim()) setTimeout(function () { try { genuiRevealResults(); } catch (e) {} }, 160);
+    if (genuiShared.shared && (G.q || '').trim()) setTimeout(function () { try { genuiRevealResults(true); } catch (e) {} }, 180);
     if (!S.fxCache || (Date.now() - S.fxCache.ts) > 6 * 3600 * 1000) loadFx();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
