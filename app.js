@@ -169,7 +169,12 @@ var ICONS = {
   drop: '<path d="M12 3.5c3 4 6 6.7 6 10.5a6 6 0 0 1-12 0c0-3.8 3-6.5 6-10.5z" class="ic-fill"/><path d="M12 3.5c3 4 6 6.7 6 10.5a6 6 0 0 1-12 0c0-3.8 3-6.5 6-10.5zM9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
   police: '<path d="M12 3.5l7.5 2.8v5.5c0 4.4-3 7.7-7.5 9.2-4.5-1.5-7.5-4.8-7.5-9.2V6.3z" class="ic-fill"/><path d="M12 3.5l7.5 2.8v5.5c0 4.4-3 7.7-7.5 9.2-4.5-1.5-7.5-4.8-7.5-9.2V6.3zM9 12l2 2 4-4"/>',
   flame: '<path d="M12 21c3.6 0 6.2-2.5 6.2-6 0-2.5-1.6-4.8-3.6-6.2.2 1.7-.5 3-1.5 3.7C13.6 9 11.6 6 10.2 3.5c0 3.5-1.5 5.5-3 7.5-1 1.3-1.5 2.6-1.5 4 0 3.5 2.6 6 6.3 6z" class="ic-fill"/><path d="M12 21c3.6 0 6.2-2.5 6.2-6 0-2.5-1.6-4.8-3.6-6.2.2 1.7-.5 3-1.5 3.7C13.6 9 11.6 6 10.2 3.5c0 3.5-1.5 5.5-3 7.5-1 1.3-1.5 2.6-1.5 4 0 3.5 2.6 6 6.3 6zM10.5 18.5c0-1.5 1-2.5 2-3.5"/>',
-  ambulance: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" class="ic-fill"/><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM8 9v4M6 11h4"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>'
+  ambulance: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" class="ic-fill"/><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM8 9v4M6 11h4"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+  expand: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+  share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
+  reset: '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4"/>',
+  store: '<path d="M4 9.6L5.3 5h13.4L20 9.6"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9.5 21v-6h5v6"/>',
+  wifi: '<path d="M3.5 9.2a12.5 12.5 0 0 1 17 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a3.6 3.6 0 0 1 4.8 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/>'
 };
 
 var TONES = {
@@ -181,7 +186,8 @@ var TONES = {
   building: 'slate', graduation: 'violet', clipboard: 'amber', passport: 'blue', idCard: 'blue', ticket: 'amber',
   headset: 'sky', translate: 'teal', heart: 'rose', chat: 'teal', siren: 'rose', police: 'rose', flame: 'rose',
   calendar: 'blue', clock: 'amber', holiday: 'rose', lock: 'teal', school: 'amber', house: 'teal', home: 'teal',
-  drawer: 'violet', wallet: 'teal', big: 'amber', ruler: 'green', hospital2: 'rose'
+  drawer: 'violet', wallet: 'teal', big: 'amber', ruler: 'green', hospital2: 'rose',
+  expand: 'slate', share: 'teal', reset: 'slate', store: 'green', wifi: 'sky'
 };
 
 function toneOf(name) { return TONES[name] || 'teal'; }
@@ -252,6 +258,7 @@ function subwaySvg() {
     S.lang = lang; save();
     closeLangMenu(); closeSheet(); closeCard();
     applyStatic(); rerender();
+    if (G.touched) genuiSyncUrl();
   }
 
   /* ---------------- tabs ---------------- */
@@ -268,7 +275,7 @@ function subwaySvg() {
       }
     });
     renderTab(tab);
-    try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + tab); } catch (e) {}
     window.scrollTo(0, 0);
   }
   function renderTab(tab) {
@@ -299,7 +306,8 @@ function renderHome() {
   var up = dds.filter(function (x) { return daysTo(x.date) >= 0; });
   var primary = up.length ? up[0] : (dds.length ? dds[dds.length - 1] : null);
   var h = '';
-  h += '<div class="sec-head first"><h2 class="sec-title">' + esc(t('home.pocket')) + '</h2>'
+  h += genuiHomeHtml();
+  h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('home.pocket')) + '</h2>'
     + '<div class="pocket-head-r"><div class="mode-mini" role="group" aria-label="' + esc(t('pocket.mode')) + '">'
     + '<button type="button" class="' + (S.mode === 'living' ? 'on' : '') + '" data-act="mode-set" data-m="living">' + esc(t('pocket.livingShort')) + '</button>'
     + '<button type="button" class="' + (S.mode === 'visit' ? 'on' : '') + '" data-act="mode-set" data-m="visit">' + esc(t('pocket.visitShort')) + '</button>'
@@ -375,6 +383,8 @@ function renderTools() {
     + '<span class="chip-tag">' + iconSvg('clock', 14) + '<b>' + esc(timeTxt) + '</b></span>';
   if (nh) h += '<button type="button" class="chip-tag" data-act="open-holidays" style="font-family:inherit">' + iconSvg('holiday', 14) + esc(t('tool.holiday')) + '&nbsp;<b>' + esc(dday(nh.date)) + '</b></button>';
   h += '</div>';
+
+  h += genuiToolCardHtml();
 
   h += '<button type="button" class="subway-card" data-act="open-subway">'
     + '<span class="subway-top"><span style="min-width:0"><span class="subway-title" style="display:block">' + esc(t('tools.subwayTitle')) + '</span><span class="subway-sub" style="display:block">' + esc(t('tools.subwaySub')) + '</span></span><span class="sec-link">' + esc(t('common.more')) + chev + '</span></span>'
@@ -1218,6 +1228,579 @@ function renderTools() {
     save(); renderPocket();
   }
 
+  /* ---------------- Generative UI — live situation assembler (v5) ---------------- */
+  var GENUI = window.KP_GENUI || { ui: {}, plan: {}, items: [] };
+  var G_VISAS = ['d4', 'e9', 'tour', 'other'];
+  var G = { v: 'd4', d: 0, p: 0, a: 0, b: 0, q: '', touched: false };
+  if (S.g && typeof S.g === 'object') {
+    if (G_VISAS.indexOf(S.g.v) >= 0) G.v = S.g.v;
+    if (S.g.d === 0 || S.g.d === 1 || S.g.d === 2 || S.g.d === 3) G.d = S.g.d;
+    if (S.g.p === 0 || S.g.p === 1) G.p = S.g.p;
+    if (S.g.a === 0 || S.g.a === 1) G.a = S.g.a;
+    if (S.g.b === 0 || S.g.b === 1) G.b = S.g.b;
+  }
+
+  function gt(key, vars) {
+    var ui = GENUI.ui || {};
+    var v = ui[key];
+    if (v == null) v = (ui.en ? ui.en[key] : null);
+    if (v == null) return key;
+    if (typeof v === 'object') v = v[S.lang] || v.en || v.ko || '';
+    if (vars) for (var k in vars) v = String(v).split('{' + k + '}').join(vars[k]);
+    return String(v);
+  }
+  function gL(obj) { return obj ? (obj[S.lang] || obj.en || obj.ko || '') : ''; }
+  function gPlanText(id, vars) {
+    var p = (GENUI.plan || {})[id];
+    var s = p ? (p[S.lang] || p.en || p.ko || '') : id;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+  function gLinkLabel(l) { return (l && typeof l === 'object') ? (l[S.lang] || l.en || l.ko || '') : String(l || ''); }
+  function gItem(id) { var it = GENUI.items || []; for (var i = 0; i < it.length; i++) if (it[i].id === id) return it[i]; return null; }
+
+  /* --- text normalisation + fuzzy match (typo tolerant, 4 languages) --- */
+  function gNorm(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    s = s.replace(/\u0111/g, 'd');
+    s = s.replace(/[^a-z0-9\u00c0-\u1ef9\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff]+/g, ' ');
+    return s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  }
+  function gIsCjk(t) { return /^[\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff]+$/.test(t || ''); }
+  function gLevenshtein(a, b) {
+    if (a === b) return 0;
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function gTokScore(qn, k) {
+    if (!k) return 0;
+    if (k === qn) return 100;
+    var best = 0, i;
+    var kt = k.split(' '), qt = qn.split(' '), w, t;
+    var padded = ' ' + k + ' ';
+    if (qn.length >= 3 && padded.indexOf(' ' + qn + ' ') >= 0) best = Math.max(best, 78);
+    for (i = 0; i < kt.length; i++) {
+      w = kt[i];
+      if (w === qn) best = Math.max(best, 96);
+      else if (qn.length >= 2 && (qn.length >= 3 || gIsCjk(qn)) && w.indexOf(qn) === 0) best = Math.max(best, 76);
+    }
+    if (qn.length >= 2 && gIsCjk(qn) && k.indexOf(qn) >= 0) best = Math.max(best, 80);
+    if (qt.length > 1) {
+      var mn = 1000;
+      for (i = 0; i < qt.length; i++) {
+        t = qt[i]; var ts = 0;
+        if (t.length < 2) { if (kt.indexOf(t) >= 0) ts = 45; }
+        else {
+          for (var j = 0; j < kt.length; j++) {
+            w = kt[j];
+            if (w === t) ts = Math.max(ts, 62);
+            else if (t.length >= 3 && w.indexOf(t) === 0) ts = Math.max(ts, 52);
+            else if (t.length >= 3 && w.indexOf(t) >= 0) ts = Math.max(ts, 40);
+            else if (gIsCjk(t) && t.length >= 2 && w.indexOf(t) >= 0) ts = Math.max(ts, 50);
+            else if (t.length >= 4 && w.length >= 4 && gLevenshtein(t, w) <= (t.length >= 7 ? 2 : 1)) ts = Math.max(ts, 34);
+          }
+        }
+        if (ts < mn) mn = ts;
+      }
+      if (mn >= 62) best = Math.max(best, 70);
+      else if (mn >= 52) best = Math.max(best, 60);
+      else if (mn >= 40) best = Math.max(best, 48);
+      else if (mn >= 34) best = Math.max(best, 34);
+    }
+    if (qt.length === 1 && qn.length >= 4) {
+      for (i = 0; i < kt.length; i++) {
+        w = kt[i];
+        if (w.length >= 4 && gLevenshtein(qn, w) <= (qn.length >= 7 ? 2 : 1)) best = Math.max(best, 34);
+      }
+    }
+    if (k.length >= 4 && (' ' + qn + ' ').indexOf(' ' + k + ' ') >= 0) best = Math.max(best, 84);
+    return best;
+  }
+  (function () {
+    var items = GENUI.items || [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], list = [], k;
+      for (k = 0; k < (it.kw || []).length; k++) list.push(gNorm(it.kw[k]));
+      for (k = 0; k < LANGS.length; k++) list.push(gNorm(it.title ? it.title[LANGS[k]] : ''));
+      it._n = list;
+    }
+  })();
+  function gScore(it, q) {
+    var qn = gNorm(q); if (!qn) return 0;
+    var best = 0, list = it._n || [];
+    for (var i = 0; i < list.length; i++) { var s = gTokScore(qn, list[i]); if (s > best) best = s; }
+    return best;
+  }
+  function gMatch(q) {
+    var all = GENUI.items || [], hits = [], i, s;
+    for (i = 0; i < all.length; i++) { s = gScore(all[i], q); if (s > 0) hits.push({ it: all[i], sc: s }); }
+    if (!hits.length) return [];
+    hits.sort(function (a, b) { return b.sc - a.sc || b.it.pri - a.it.pri; });
+    var cut = hits[0].sc >= 45 ? 45 : 30;
+    var out = [];
+    for (i = 0; i < hits.length && out.length < 8; i++) if (hits[i].sc >= cut) out.push(hits[i]);
+    return out;
+  }
+
+  /* --- state evaluation --- */
+  function gEval(it, g) {
+    var miss = [];
+    if (it.visa && it.visa.indexOf(g.v) < 0) {
+      return { blocked: true, visa: true, miss: ['visa'], why: gt('need.visa'), when: gt('when.visa') };
+    }
+    if (it.p && !g.p) miss.push('phone');
+    if (it.a && !g.a) miss.push('arc');
+    if (it.b && !g.b) miss.push('bank');
+    if (it.status === 'permit') miss.push('permit');
+    if (!miss.length) return { blocked: false, miss: [] };
+    var parts = [];
+    for (var i = 0; i < miss.length; i++) parts.push(gt('need.' + miss[i]));
+    var when = gL(it.when);
+    if (!when) {
+      if (miss.indexOf('arc') >= 0) when = gt('when.arc');
+      else if (miss.indexOf('phone') >= 0) when = gt('when.phone');
+      else if (miss.indexOf('permit') >= 0) when = gt('when.arc');
+      else when = gt('when.bank');
+    }
+    return { blocked: true, visa: false, miss: miss, why: parts.join(gt('needJoin')), when: when };
+  }
+  function gStateScore(it, g, ev) {
+    var s = it.pri;
+    if (ev.blocked) {
+      if (g.v === 'tour') {
+        if (it.id === 'bank-account' || it.id === 'debit-card' || it.id === 'hikorea-booking' || it.id === 'nhis' || it.id === 'address-change' || it.id === 'pass-identity') s -= 45;
+      }
+      if (g.v !== 'tour' && g.a === 0 && (it.id === 'bank-account' || it.id === 'nhis' || it.id === 'address-change')) s += 6;
+      if (g.v !== 'tour' && g.a === 1 && it.id === 'pass-identity') s += 30;
+      if (g.v !== 'tour' && g.a === 1 && g.p === 1 && g.b === 0 && it.id === 'bank-account') s += 40;
+      if (g.v === 'd2d4' && g.a === 1 && g.d >= 1 && (it.id === 'time-work-permit' || it.id === 'part-time')) s += 25;
+      if (g.v === 'd2d4' && g.a === 1 && g.d >= 1 && it.id === 'activity-permit') s += 15;
+      return s;
+    }
+    if (it.id === 'arc') { if (g.a === 0) s += 60; else s -= 25; }
+    if (g.a === 0 && g.d <= 1 && (it.id === 'tmoney' || it.id === 'wowpass')) s += 20;
+    if (g.a === 1 && (it.id === 'wowpass' || it.id === 'tmoney')) s -= 25;
+    if (g.v !== 'tour' && g.a === 1 && g.p === 0 && it.id === 'phone-number') s += 40;
+    if (g.a === 1 && g.p === 1 && g.b === 1 && it.id === 'debit-card') s += 40;
+    if (g.v === 'd2d4' && g.d >= 2 && it.id === 'part-time') s += 20;
+    if (g.v !== 'tour' && g.a === 1 && it.id === 'time-work-permit') s += 30;
+    if (g.v === 'e9e7' && g.d >= 1 && it.id === 'labor-counsel') s += 25;
+    if (g.b === 1 && it.id === 'unmanned-cafe') s += 10;
+    return s;
+  }
+  function genuiModel() {
+    var q = (G.q || '').replace(/\s+/g, ' ').trim();
+    var works = [], blocked = [], i, it, ev, entry;
+    if (q) {
+      var hits = gMatch(q);
+      for (i = 0; i < hits.length; i++) {
+        it = hits[i].it; ev = gEval(it, G);
+        entry = { it: it, ev: ev, sc: hits[i].sc };
+        if (ev.blocked) blocked.push(entry); else works.push(entry);
+      }
+      works.sort(function (a, b) { return b.sc - a.sc || b.it.pri - a.it.pri; });
+      blocked.sort(function (a, b) { return b.sc - a.sc || b.it.pri - a.it.pri; });
+    } else {
+      var all = GENUI.items || [];
+      for (i = 0; i < all.length; i++) {
+        it = all[i]; ev = gEval(it, G);
+        entry = { it: it, ev: ev, sc: gStateScore(it, G, ev) };
+        if (ev.blocked) blocked.push(entry); else works.push(entry);
+      }
+      works.sort(function (a, b) { return b.sc - a.sc || b.it.pri - a.it.pri; });
+      blocked.sort(function (a, b) { return b.sc - a.sc || b.it.pri - a.it.pri; });
+    }
+    var total = works.length + blocked.length;
+    var full = arguments.length > 0 ? !!arguments[0] : false;
+    var capW = q ? 6 : (full ? 7 : 3);
+    var capB = q ? 6 : (full ? 5 : 2);
+    return {
+      q: q, total: total,
+      works: works.slice(0, capW), blocked: blocked.slice(0, capB),
+      allBlocked: blocked, allWorks: works
+    };
+  }
+  function genuiPlan(m) {
+    var g = G, hits = [];
+    function R(id, cond, pri, item) { if (cond) hits.push({ id: id, pri: pri, item: item || null }); }
+    if (m.q && m.allWorks.length) hits.push({ id: 'q-works', pri: 130, item: m.allWorks[0].it.id, vars: { title: gL(m.allWorks[0].it.title) } });
+    if (m.q && m.allBlocked.length) hits.push({ id: 'q-blocked', pri: 125, item: m.allBlocked[0].it.id, vars: { title: gL(m.allBlocked[0].it.title) } });
+    R('arc-late', g.v !== 'tour' && g.a === 0 && g.d === 3, 120, 'arc');
+    R('arc-urgent', g.v !== 'tour' && g.a === 0 && g.d === 2, 110, 'arc');
+    R('arc-book', g.v !== 'tour' && g.a === 0 && g.d <= 1, 105, 'hikorea-booking');
+    R('phone-open', g.v !== 'tour' && g.a === 1 && g.p === 0, 100, 'phone-number');
+    R('bank-open', g.v !== 'tour' && g.a === 1 && g.p === 1 && g.b === 0, 95, 'bank-account');
+    R('debit', g.v !== 'tour' && g.a === 1 && g.b === 1, 85, 'debit-card');
+    R('work-d2', g.v === 'd2d4' && g.d >= 2, 88, 'time-work-permit');
+    R('work-e9', g.v === 'e9e7' && g.d >= 1, 88, 'labor-counsel');
+    R('work-tour', g.v === 'tour' && g.d >= 1, 86, 'call-1330');
+    R('work-other', g.v === 'other' && g.d >= 1, 80, 'activity-permit');
+    R('wowpass', g.b === 0 && g.d <= 1, 78, 'wowpass');
+    R('tmoney', g.d === 0, 76, 'tmoney');
+    R('save-numbers', g.d === 0, 75, 'call-119');
+    R('arc-gap', g.v !== 'tour' && g.a === 0 && (g.d === 1 || g.d === 2), 70, 'arc');
+    R('nhis-check', g.v !== 'tour' && g.a === 1, 69, 'nhis');
+    R('address-change', g.v !== 'tour' && g.a === 1 && g.d >= 1, 60, 'address-change');
+    R('fallback-pocket', true, 20, null);
+    R('fallback-wifi', true, 10, 'public-wifi');
+    hits.sort(function (a, b) { return b.pri - a.pri; });
+    var out = [], seen = {};
+    for (var i = 0; i < hits.length && out.length < 3; i++) {
+      if (seen[hits[i].id]) continue;
+      if (hits[i].id === 'fallback-pocket' && out.length >= 1) continue;
+      seen[hits[i].id] = 1; out.push(hits[i]);
+    }
+    var fb = [{ id: 'fallback-pocket', item: null }, { id: 'fallback-wifi', item: 'public-wifi' }];
+    for (var j = 0; j < fb.length && out.length < 3; j++) {
+      if (!seen[fb[j].id]) { seen[fb[j].id] = 1; out.push(fb[j]); }
+    }
+    return out;
+  }
+
+  /* --- GenUI markup builders --- */
+  function gIsTel(u) { return String(u || '').indexOf('tel:') === 0; }
+  function gLinkOpen(url, label, cls, idAttr) {
+    var tel = gIsTel(url);
+    return '<a class="' + cls + '" href="' + esc(url) + '"' + (tel ? '' : ' target="_blank" rel="noopener"') + (idAttr ? ' ' + idAttr : '') + '>'
+      + '<span>' + esc(label) + '</span>' + (tel ? iconSvg('phone', 14) : arrowSvg) + '</a>';
+  }
+  function genuiDeckRowsHtml() {
+    var h = '', i, v;
+    h += '<div class="genui-row"><span class="genui-lbl">' + esc(gt('lbl.visa')) + '</span><div class="genui-chips genui-grid2" role="group" aria-label="' + esc(gt('lbl.visa')) + '">';
+    for (i = 0; i < G_VISAS.length; i++) {
+      v = G_VISAS[i];
+      h += '<button type="button" class="genui-chip' + (G.v === v ? ' on' : '') + '" data-act="g-set" data-k="v" data-v="' + v + '" aria-pressed="' + (G.v === v ? 'true' : 'false') + '">' + esc(gt('v.' + v)) + '</button>';
+    }
+    h += '</div></div>';
+    h += '<div class="genui-row"><span class="genui-lbl">' + esc(gt('lbl.day')) + '</span><div class="genui-chips genui-grid4" role="group" aria-label="' + esc(gt('lbl.day')) + '">';
+    for (i = 0; i < 4; i++) {
+      h += '<button type="button" class="genui-chip genui-chip-sm' + (G.d === i ? ' on' : '') + '" data-act="g-set" data-k="d" data-v="' + i + '" aria-pressed="' + (G.d === i ? 'true' : 'false') + '">' + esc(gt('d.' + i)) + '</button>';
+    }
+    h += '</div></div>';
+    var holds = [['p', 'phone', 'hs.phone'], ['a', 'idCard', 'hs.arc'], ['b', 'bank', 'hs.bank']];
+    h += '<div class="genui-row"><span class="genui-lbl">' + esc(gt('lbl.have')) + '</span><div class="genui-chips genui-toggles" role="group" aria-label="' + esc(gt('lbl.have')) + '">';
+    for (i = 0; i < holds.length; i++) {
+      var hk = holds[i][0], hic = holds[i][1], hlb = holds[i][2], on = G[hk] === 1;
+      h += '<button type="button" class="genui-chip g-toggle' + (on ? ' on' : '') + '" data-act="g-toggle" data-k="' + hk + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + iconSvg(hic, 14) + '<span>' + esc(gt(hlb)) + ' · ' + esc(gt(on ? 'on' : 'off')) + '</span>' + (on ? '<span class="g-tick">' + checkSvg + '</span>' : '') + '</button>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+  function genuiQuickHtml() {
+    var list = (GENUI.ui.quick && (GENUI.ui.quick[S.lang] || GENUI.ui.quick.en)) || [];
+    var qn = gNorm(G.q), h = '<span class="genui-quick-lbl">' + esc(gt('quickLabel')) + '</span>';
+    for (var i = 0; i < list.length; i++) {
+      var on = qn && gNorm(list[i]) === qn;
+      h += '<button type="button" class="genui-qchip' + (on ? ' on' : '') + '" data-act="g-quick" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(list[i]) + '</button>';
+    }
+    return h;
+  }
+  function genuiSummaryHtml(m) {
+    var h = '<div class="genui-sum">';
+    h += '<div class="genui-sum-tags">';
+    h += '<span class="genui-tag t-visa">' + esc(gt('v.' + G.v)) + '</span>';
+    h += '<span class="genui-tag">' + esc(gt('d.' + G.d)) + '</span>';
+    h += '<span class="genui-tag ' + (G.p ? 'is-on' : '') + '">' + esc(gt('hs.phone')) + ' ' + esc(gt(G.p ? 'on' : 'off')) + '</span>';
+    h += '<span class="genui-tag ' + (G.a ? 'is-on' : '') + '">ARC ' + esc(gt(G.a ? 'on' : 'off')) + '</span>';
+    h += '<span class="genui-tag ' + (G.b ? 'is-on' : '') + '">' + esc(gt('hs.bank')) + ' ' + esc(gt(G.b ? 'on' : 'off')) + '</span>';
+    h += '</div>';
+    var changed = G.q || G.v !== 'd4' || G.d !== 0 || G.p || G.a || G.b;
+    if (changed) h += '<button type="button" class="genui-reset" data-act="g-reset">' + iconSvg('reset', 12) + '<span>' + esc(gt('reset')) + '</span></button>';
+    h += '</div>';
+    h += '<div class="genui-headline">';
+    if (m.q) h += '<span class="genui-for">' + esc(gt('forQuery', { q: m.q })) + '</span><span class="genui-cnt">' + esc(gt('matched', { n: m.total })) + '</span>';
+    else h += '<span class="genui-for">' + esc(gt('overview')) + '</span><span class="genui-cnt">' + esc(gt('itemsN', { n: m.allWorks.length + m.allBlocked.length })) + '</span>';
+    h += '</div>';
+    return h;
+  }
+  function genuiCardHtml(entry, mode) {
+    var it = entry.it, ev = entry.ev;
+    var h = '<article class="genui-item" data-id="' + esc(it.id) + '">';
+    h += '<div class="genui-item-top">' + iconDisc(it.icon, toneOf(it.icon), 40, 'genui-ic')
+      + '<div class="genui-item-main"><div class="genui-item-t">' + esc(gL(it.title)) + '</div>'
+      + '<div class="genui-item-d">' + esc(gL(it.desc)) + '</div></div></div>';
+    if (mode === 'needs') {
+      h += '<div class="genui-why"><span class="genui-k">' + esc(gt('why')) + '</span><span class="genui-v">' + esc(ev.why) + '</span></div>';
+      h += '<div class="genui-when"><span class="genui-k">' + esc(gt('when')) + '</span><span class="genui-v">' + esc(ev.when) + '</span></div>';
+    }
+    h += '<div class="genui-note">' + iconSvg('check', 11) + '<span>' + esc(gL(it.verify)) + '</span></div>';
+    h += '<div class="genui-acts">';
+    var links = it.links || [];
+    if (links.length && links[0][0]) h += gLinkOpen(links[0][0], gt('open') + ' · ' + gLinkLabel(links[0][1]), 'genui-act genui-act-pri', 'data-g-link="' + esc(it.id) + '"');
+    if (it.card) h += '<button type="button" class="genui-act genui-act-card" data-act="g-card" data-id="' + esc(it.id) + '">' + iconSvg('speaker', 14) + '<span>' + esc(gt('cardBtn')) + '</span></button>';
+    h += '<button type="button" class="genui-act genui-act-more" data-act="g-detail" data-id="' + esc(it.id) + '"><span>' + esc(gt('details')) + '</span>' + iconSvg('chev', 13) + '</button>';
+    h += '</div></article>';
+    return h;
+  }
+  function genuiWorkHtml(entry) {
+    var it = entry.it, ev = entry.ev;
+    var wa = (ev.visa && it.waVisa) ? gL(it.waVisa) : gL(it.wa);
+    var alt = it.alt ? gItem(it.alt) : null;
+    var h = '<article class="genui-wa" data-id="' + esc(it.id) + '">';
+    h += '<div class="genui-wa-top"><span class="genui-wa-tag">' + esc(gL(it.title)) + '</span><span class="genui-wa-ic">' + iconSvg('swap', 14) + '</span></div>';
+    h += '<div class="genui-wa-txt">' + esc(wa) + '</div>';
+    if (alt) {
+      var l = (alt.links && alt.links[0]) || null;
+      h += '<div class="genui-wa-alt">';
+      if (l && l[0]) h += gLinkOpen(l[0], gL(alt.title), 'genui-act genui-act-pri genui-act-sm', 'data-g-link="' + esc(alt.id) + '"');
+      h += '<button type="button" class="genui-act genui-act-more genui-act-sm" data-act="g-detail" data-id="' + esc(alt.id) + '"><span>' + esc(gt('details')) + '</span>' + iconSvg('chev', 13) + '</button>';
+      h += '</div>';
+    }
+    h += '</article>';
+    return h;
+  }
+  function genuiPlanHtml(steps) {
+    var h = '<div class="genui-plan"><div class="genui-plan-head"><span class="genui-plan-ic">' + iconSvg('clock', 15) + '</span><h3>' + esc(gt('sec.plan')) + '</h3></div><ol class="genui-plan-list">';
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i], txt = gPlanText(st.id, st.vars), inner = '<span class="genui-plan-n">' + (i + 1) + '</span><span class="genui-plan-t">' + esc(txt) + '</span>';
+      if (st.item) h += '<li><button type="button" class="genui-step" data-act="g-detail" data-id="' + esc(st.item) + '">' + inner + '<span class="genui-plan-chev">' + iconSvg('chev', 14) + '</span></button></li>';
+      else h += '<li><div class="genui-step is-static">' + inner + '</div></li>';
+    }
+    h += '</ol></div>';
+    return h;
+  }
+  function genuiShareHtml() {
+    var url = genuiShareUrl();
+    return '<div class="genui-share">'
+      + '<button type="button" class="genui-share-btn" data-act="g-share" data-share-url="' + esc(url) + '">' + iconSvg('share', 16) + '<span>' + esc(gt('share')) + '</span></button>'
+      + '<div class="genui-share-note">' + iconSvg('lock', 12) + '<span>' + esc(gt('shareSub')) + '</span></div>'
+      + '</div>';
+  }
+  function genuiBoardHtml(full) {
+    var m = genuiModel(!!full);
+    var plan = genuiPlan(m);
+    var h = genuiSummaryHtml(m);
+    if (m.q && m.total === 0) {
+      h += '<div class="genui-empty">' + iconDisc('bulb', 'amber', 40, 'genui-ic')
+        + '<div class="genui-empty-main"><b>' + esc(gt('noMatch', { q: m.q })) + '</b><span>' + esc(gt('noMatchSub')) + '</span></div></div>';
+      h += genuiPlanHtml(plan);
+      h += genuiShareHtml();
+      return h;
+    }
+    if (m.works.length) {
+      h += '<section class="genui-sec genui-sec-works"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('check', 14) + '</span><h3>' + esc(gt('sec.works')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.works.length })) + '</span></div><div class="genui-list">';
+      for (var i = 0; i < m.works.length; i++) h += genuiCardHtml(m.works[i], 'works');
+      h += '</div></section>';
+    }
+    if (m.blocked.length) {
+      h += '<section class="genui-sec genui-sec-needs"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('lock', 14) + '</span><h3>' + esc(gt('sec.needs')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.blocked.length })) + '</span></div><div class="genui-list">';
+      for (var j = 0; j < m.blocked.length; j++) h += genuiCardHtml(m.blocked[j], 'needs');
+      h += '</div></section>';
+    }
+    if (m.works.length || m.blocked.length) {
+      h += '<section class="genui-sec genui-sec-work"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('swap', 14) + '</span><h3>' + esc(gt('sec.work')) + '</h3>' + (m.blocked.length ? '<span class="genui-sec-n">' + esc(gt('count', { n: m.blocked.length })) + '</span>' : '') + '</div>';
+      if (m.blocked.length) {
+        h += '<div class="genui-list">';
+        for (var k = 0; k < m.blocked.length; k++) h += genuiWorkHtml(m.blocked[k]);
+        h += '</div>';
+      } else {
+        h += '<div class="genui-wa-none">' + iconSvg('check', 14) + '<span>' + esc(gt('waNone')) + '</span></div>';
+      }
+      h += '</section>';
+    }
+    h += genuiPlanHtml(plan);
+    h += genuiShareHtml();
+    return h;
+  }
+  function genuiHomeHtml() {
+    var h = '<section class="genui-card" id="genuiHome" data-genui aria-label="' + esc(gt('title')) + '">';
+    h += '<div class="genui-head"><span class="genui-orb" aria-hidden="true">' + iconSvg('sparkle', 21) + '</span>'
+      + '<div class="genui-head-t"><div class="genui-eyebrow"><i class="genui-live" aria-hidden="true"></i><span>' + esc(gt('eyebrow')) + '</span></div>'
+      + '<h2 class="genui-title">' + esc(gt('title')) + '</h2></div>'
+      + '<button type="button" class="genui-expand" data-act="open-genui" aria-label="' + esc(gt('openSheet')) + '" title="' + esc(gt('openSheet')) + '">' + iconSvg('expand', 17) + '</button></div>';
+    h += '<p class="genui-sub">' + esc(gt('sub')) + '</p>';
+    h += '<div class="genui-deck" data-g-deck>' + genuiDeckRowsHtml() + '</div>';
+    h += '<div class="genui-search">' + iconSvg('search', 18)
+      + '<input id="genuiSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(gt('searchPh')) + '" aria-label="' + esc(gt('searchLabel')) + '" value="' + esc(G.q) + '">'
+      + '<button type="button" class="genui-clear" data-act="g-clear" aria-label="' + esc(gt('clear')) + '"' + (G.q ? '' : ' hidden') + '>' + iconSvg('x', 14) + '</button></div>';
+    h += '<div class="genui-quick" data-g-quick>' + genuiQuickHtml() + '</div>';
+    h += '<div class="genui-board" id="genuiResults" data-g-board role="region" aria-label="' + esc(gt('aria.live')) + '">' + genuiBoardHtml() + '</div>';
+    h += '</section>';
+    return h;
+  }
+  function genuiToolCardHtml() {
+    return '<button type="button" class="genui-tool" data-act="open-genui">'
+      + '<span class="genui-tool-ic">' + iconSvg('sparkle', 21) + '</span>'
+      + '<span class="genui-tool-main"><span class="genui-tool-eyebrow">' + esc(gt('eyebrow')) + '</span><span class="genui-tool-t">' + esc(gt('tool.title')) + '</span><span class="genui-tool-s">' + esc(gt('tool.sub')) + '</span></span>'
+      + '<span class="chev">' + iconSvg('chev', 17) + '</span></button>';
+  }
+  function genuiSheetBody() {
+    var h = '<div class="genui-sheet" id="sgHome" data-genui>';
+    h += '<p class="genui-sub genui-sub-sheet">' + esc(gt('sub')) + '</p>';
+    h += '<div class="genui-deck" data-g-deck>' + genuiDeckRowsHtml() + '</div>';
+    h += '<div class="genui-search">' + iconSvg('search', 18)
+      + '<input id="sgSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(gt('searchPh')) + '" aria-label="' + esc(gt('searchLabel')) + '" value="' + esc(G.q) + '">'
+      + '<button type="button" class="genui-clear" data-act="g-clear" aria-label="' + esc(gt('clear')) + '"' + (G.q ? '' : ' hidden') + '>' + iconSvg('x', 14) + '</button></div>';
+    h += '<div class="genui-quick" data-g-quick>' + genuiQuickHtml() + '</div>';
+    h += '<div class="genui-board genui-board-sheet" id="sgResults" data-g-board role="region" aria-label="' + esc(gt('aria.live')) + '">' + genuiBoardHtml(true) + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* --- GenUI actions / state --- */
+  function genuiQueryString() {
+    var q = (G.q || '').trim();
+    return 'v=' + G.v + '&d=' + G.d + '&p=' + G.p + '&a=' + G.a + '&b=' + G.b + (q ? '&q=' + encodeURIComponent(q) : '') + '&lang=' + S.lang;
+  }
+  function genuiShareUrl() {
+    var base = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0].split('#')[0];
+    return base + '?' + genuiQueryString();
+  }
+  function genuiSyncUrl() {
+    if (!G.touched) return;
+    try { history.replaceState(null, '', location.pathname + '?' + genuiQueryString() + (location.hash || '')); } catch (e) {}
+  }
+  function saveGenui() {
+    S.g = { v: G.v, d: G.d, p: G.p, a: G.a, b: G.b };
+    save();
+  }
+  function genuiAfterChange(vt) { saveGenui(); genuiSyncUrl(); genuiPaint(vt); }
+  function genuiReadUrl() {
+    var out = { shared: false };
+    var p = null;
+    try { p = new URLSearchParams(location.search || ''); } catch (e) {}
+    if (!p) return out;
+    if (p.has('lang')) { var lg = p.get('lang'); if (LANGS.indexOf(lg) >= 0) { S.lang = lg; out.shared = true; } }
+    if (p.has('v') && G_VISAS.indexOf(p.get('v')) >= 0) { G.v = p.get('v'); out.shared = true; }
+    if (p.has('d') && ['0', '1', '2', '3'].indexOf(p.get('d')) >= 0) { G.d = +p.get('d'); out.shared = true; }
+    var keys = ['p', 'a', 'b'];
+    for (var i = 0; i < keys.length; i++) {
+      if (p.has(keys[i])) { var val = p.get(keys[i]); if (val === '0' || val === '1') { G[keys[i]] = +val; out.shared = true; } }
+    }
+    if (p.has('q')) {
+      var q = String(p.get('q') || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+      G.q = q; out.shared = true;
+    }
+    if (out.shared) G.touched = true;
+    return out;
+  }
+  function genuiPaint(vt) {
+    var roots = [];
+    var home = el('genuiHome'), sg = el('sgHome');
+    if (home) roots.push({ root: home, input: 'genuiSearch', board: 'genuiResults' });
+    if (sg) roots.push({ root: sg, input: 'sgSearch', board: 'sgResults' });
+    for (var i = 0; i < roots.length; i++) {
+      var r = roots[i];
+      var deck = r.root.querySelector('[data-g-deck]'); if (deck) deck.innerHTML = genuiDeckRowsHtml();
+      var quick = r.root.querySelector('[data-g-quick]'); if (quick) quick.innerHTML = genuiQuickHtml();
+      var cl = r.root.querySelector('[data-act="g-clear"]'); if (cl) cl.hidden = !(G.q || '').trim();
+      var inp = el(r.input);
+      if (inp && inp.value !== G.q) inp.value = G.q;
+      var other = el(r.input === 'genuiSearch' ? 'sgSearch' : 'genuiSearch');
+      if (other && other.value !== G.q) other.value = G.q;
+    }
+    function updateBoard() {
+      for (var j = 0; j < roots.length; j++) {
+        var b = el(roots[j].board);
+        if (b) b.innerHTML = genuiBoardHtml(roots[j].board === 'sgResults');
+      }
+    }
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e2) {}
+    if (vt && !reduce && typeof document.startViewTransition === 'function') {
+      try {
+        var tr = document.startViewTransition(updateBoard);
+        if (tr && tr.finished && tr.finished.catch) tr.finished.catch(function () {});
+      } catch (e3) { updateBoard(); }
+    } else {
+      updateBoard();
+      if (vt) {
+        for (var n = 0; n < roots.length; n++) {
+          var bb = el(roots[n].board);
+          if (bb) { bb.classList.remove('genui-pop'); void bb.offsetWidth; bb.classList.add('genui-pop'); }
+        }
+      }
+    }
+  }
+  var genuiTypeTimer = null;
+  function genuiOnSearchInput(val, srcId) {
+    G.q = String(val == null ? '' : val).replace(/[\u0000-\u001f]/g, ' ').slice(0, 60);
+    G.touched = true;
+    var ids = ['genuiSearch', 'sgSearch'];
+    for (var i = 0; i < ids.length; i++) {
+      var inp = el(ids[i]);
+      if (inp && ids[i] !== srcId && inp.value !== G.q) inp.value = G.q;
+      var cl = inp && inp.parentNode ? inp.parentNode.querySelector('[data-act="g-clear"]') : null;
+      if (cl) cl.hidden = !G.q.trim();
+    }
+    clearTimeout(genuiTypeTimer);
+    genuiTypeTimer = setTimeout(function () { saveGenui(); genuiSyncUrl(); genuiPaint(true); genuiRevealResults(); }, 90);
+  }
+  function genuiRevealResults() {
+    if (S.tab !== 'home' || !el('genuiHome')) return;
+    var b = el('genuiResults'); if (!b) return;
+    var r = b.getBoundingClientRect();
+    if (r.top > window.innerHeight - 200) {
+      try { b.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, b.offsetTop); }
+    }
+  }
+  function genuiShare(btn) {
+    var url = genuiShareUrl();
+    if (btn) btn.setAttribute('data-share-url', url);
+    try { window.__kpLastShareUrl = url; } catch (e) {}
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e2) { ok = false; }
+      toast(ok ? gt('shareDone') : gt('shareFail'));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast(gt('shareDone')); }, fallback);
+    } else fallback();
+  }
+  function openGenUISheet() {
+    showSheet('genui', gt('sheetTitle'), genuiSheetBody());
+  }
+  function openGenCard(id) {
+    var it = gItem(id); if (!it || !it.card) return;
+    if (typeof it.card === 'string') {
+      var sc = showById(it.card);
+      if (sc) { openCardFromShow(sc); return; }
+      return;
+    }
+    openCard({ icon: it.icon, ko: it.card.ko, tr: S.lang === 'ko' ? '' : (it.card.tr[S.lang] || it.card.tr.en || ''), tip: '' });
+  }
+  function openGenItem(id) {
+    var it = gItem(id); if (!it) return;
+    var ev = gEval(it, G);
+    var body = '<div class="genui-dt-top">' + iconDisc(it.icon, toneOf(it.icon), 48, '')
+      + '<span class="genui-dt-badge st-' + esc(it.status) + '">' + esc(gt('st.' + it.status)) + '</span></div>'
+      + '<p class="genui-dt-desc">' + esc(gL(it.desc)) + '</p>';
+    if (ev.blocked) {
+      body += '<div class="genui-dt-row"><span class="genui-k">' + esc(gt('why')) + '</span><span class="genui-v">' + esc(ev.why) + '</span></div>'
+        + '<div class="genui-dt-row"><span class="genui-k">' + esc(gt('when')) + '</span><span class="genui-v">' + esc(ev.when) + '</span></div>';
+    }
+    body += '<div class="genui-dt-row"><span class="genui-k">' + esc(gt('waTitle')) + '</span><span class="genui-v">' + esc((ev.visa && it.waVisa) ? gL(it.waVisa) : gL(it.wa)) + '</span></div>'
+      + '<div class="genui-dt-row"><span class="genui-k">' + esc(gt('seeNote')) + '</span><span class="genui-v">' + esc(gL(it.verify)) + '</span></div>';
+    var links = it.links || [];
+    body += '<div class="stack genui-dt-acts">';
+    for (var i = 0; i < links.length; i++) {
+      var u = links[i][0], lab = gLinkLabel(links[i][1]), tel = gIsTel(u);
+      body += '<a class="btn ' + (i === 0 ? 'btn-pri' : 'btn-out') + ' btn-block" href="' + esc(u) + '"' + (tel ? '' : ' target="_blank" rel="noopener"') + '>'
+        + iconSvg(tel ? 'phone' : 'arrowUpRight', 15) + '<span>' + esc(lab) + '</span></a>';
+    }
+    if (it.card) body += '<button type="button" class="btn btn-soft btn-block" data-act="g-card" data-id="' + esc(it.id) + '">' + iconSvg('speaker', 15) + '<span>' + esc(gt('cardBtn')) + '</span></button>';
+    body += '</div>';
+    showSheet('genitem', gL(it.title), body);
+  }
+
   /* ---------------- events ---------------- */
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.lang-wrap')) closeLangMenu();
@@ -1285,12 +1868,26 @@ function renderTools() {
       case 'card-close': closeCard(); break;
       case 'card-billboard': el('cardRoot').classList.toggle('billboard'); break;
       case 'card-listen': if (curCard) speak(curCard.ko); break;
+      case 'open-genui': openGenUISheet(); break;
+      case 'g-set': { var gk = lt.getAttribute('data-k'); var gv = lt.getAttribute('data-v'); if (gk === 'v' && G_VISAS.indexOf(gv) >= 0) G.v = gv; if (gk === 'd') G.d = (+gv) || 0; G.touched = true; genuiAfterChange(true); break; }
+      case 'g-toggle': { var tk = lt.getAttribute('data-k'); if (tk === 'p' || tk === 'a' || tk === 'b') G[tk] = G[tk] ? 0 : 1; G.touched = true; genuiAfterChange(true); break; }
+      case 'g-quick': { var qi = +lt.getAttribute('data-i'); var ql = (GENUI.ui.quick && (GENUI.ui.quick[S.lang] || GENUI.ui.quick.en)) || []; if (ql[qi]) { G.q = gNorm(G.q) === gNorm(ql[qi]) ? '' : ql[qi]; G.touched = true; genuiAfterChange(true); genuiRevealResults(); } break; }
+      case 'g-clear': G.q = ''; G.touched = true; genuiAfterChange(true); break;
+      case 'g-reset': G.v = 'd4'; G.d = 0; G.p = 0; G.a = 0; G.b = 0; G.q = ''; G.touched = true; genuiAfterChange(false); break;
+      case 'g-share': genuiShare(lt); break;
+      case 'g-detail': openGenItem(lt.getAttribute('data-id')); break;
+      case 'g-card': openGenCard(lt.getAttribute('data-id')); break;
     }
   });
 
   function onField(e) {
     var id = e.target && e.target.id;
     if (!id) return;
+    if (id === 'genuiSearch' || id === 'sgSearch') {
+      if (e.type !== 'input') return;
+      genuiOnSearchInput(e.target.value, id);
+      return;
+    }
     if ((id === 'guideSearch' || id === 'kcSearch' || id === 'qaSearch' || id === 'qaQuestion') && e.type !== 'input') return;
     if (id === 'qaSearch') {
       QA.query = e.target.value || ''; QA.open = null;
@@ -1332,9 +1929,10 @@ function renderTools() {
 
   /* ---------------- boot ---------------- */
   function boot() {
+    var genuiShared = genuiReadUrl();
     applyStatic();
     var hash = (location.hash || '').replace('#', '');
-    switchTab(TABS.indexOf(hash) >= 0 ? hash : 'home');
+    switchTab(genuiShared.shared ? 'home' : (TABS.indexOf(hash) >= 0 ? hash : 'home'));
     if (!S.fxCache || (Date.now() - S.fxCache.ts) > 6 * 3600 * 1000) loadFx();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});

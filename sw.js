@@ -1,8 +1,8 @@
-/* KoreaPal v3 — service worker (network-first, offline fallback) */
-const CACHE = 'koreapal-v4.0.0';
+/* KoreaPal v5 — service worker (network-first, offline fallback) */
+const CACHE = 'koreapal-v5.0.0';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js',
-  './data/i18n.js', './data/cards.js', './data/cards.json', './data/qa-seed.js',
+  './data/i18n.js', './data/cards.js', './data/cards.json', './data/qa-seed.js', './data/genui.js',
   './manifest.webmanifest',
   './fonts/inter-500.woff', './fonts/inter-600.woff', './fonts/inter-700.woff',
   './fonts/inter-tight-600.woff', './fonts/inter-tight-700.woff', './fonts/inter-tight-800.woff',

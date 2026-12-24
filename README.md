@@ -3,11 +3,19 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
+**v5 — Generative UI live situation assembler.** Tap your status (visa · arrival stage · Korean number / ARC / bank),
+type one word in any of the 4 languages (synonyms, partial words and typos accepted) and the screen reassembles:
+what works right now, what is still blocked (why + when it opens), the workaround, and a 72-hour plan for that exact state.
+Share button puts the state in the URL (`?v=d4&d=1&p=0&a=0&b=0&q=delivery&lang=en`) — nothing is stored on a server.
+Powered by `document.startViewTransition` (CSS fade fallback), a 44-item verified matrix (`data/genui.js`) and custom SVG icons.
+Home top flagship + full-screen sheet from Tools or the expand button.
+
 Live: https://koreapal.pages.dev/
 
 ## What's inside
 
-- **Home** — My Pocket wallet card (D-day), quick actions, Korean show & notice cards, Q&A entry
+- **Home** — v5 Generative UI assembler at the top, My Pocket wallet card (D-day), quick actions, Korean show & notice cards, Q&A entry
+- **Tools** — v5 Situation assembler entry + everyday tools (exchange rate, subway, holidays, and more)
 - **Tools** — everyday tools (exchange rate, subway, holidays, and more)
 - **Guides** — guides and show cards, official links, medical & embassy links, Q&A board banner
 - **My Pocket** — D-day items, saved cards, Living / Visit mode
@@ -40,7 +48,7 @@ python3 -m http.server 8099
 ## Files
 
 - `index.html`, `styles.css`, `app.js`
-- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`
+- `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (v5 matrix: 44 items × 4 languages, UI strings, 72h plan templates)
 - `functions/api/qa.js`, `functions/api/admin/qa.js` (Pages Functions)
 - `migrations/0001_qa.sql`
 - `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback)
