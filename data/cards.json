@@ -2,7 +2,7 @@
  "meta": {
   "app": "KoreaPal",
   "version": "2.0.0",
-  "verified": "2026-12-24",
+  "verified": "2026-12-25",
   "languages": [
    "en",
    "zh",
@@ -57,7 +57,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 1,
     "visit": 6
@@ -95,7 +95,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 2,
     "visit": 6
@@ -129,7 +129,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 20,
     "visit": 2
@@ -165,7 +165,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 30,
     "visit": 3
@@ -200,7 +200,7 @@
     "zh",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 3,
     "visit": 5
@@ -232,7 +232,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 12,
     "visit": 12
@@ -266,7 +266,7 @@
     "zh",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 15,
     "visit": 4
@@ -300,7 +300,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 22,
     "visit": 8
@@ -334,7 +334,7 @@
     "zh",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 16,
     "visit": 7
@@ -368,7 +368,7 @@
     "zh",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 21,
     "visit": 5
@@ -400,7 +400,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 22,
     "visit": 15
@@ -434,7 +434,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 23,
     "visit": 9
@@ -467,7 +467,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 26,
     "visit": 16
@@ -504,7 +504,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 10,
     "visit": 6
@@ -540,7 +540,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 2,
     "visit": 40
@@ -574,7 +574,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 13,
     "visit": 11
@@ -608,7 +608,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 14,
     "visit": 10
@@ -645,7 +645,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 18,
     "visit": 3
@@ -677,7 +677,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 4,
     "visit": 47
@@ -709,7 +709,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 5,
     "visit": 46
@@ -746,7 +746,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 7,
     "visit": 35
@@ -778,7 +778,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 8,
     "visit": 40
@@ -812,7 +812,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 9,
     "visit": 45
@@ -847,7 +847,7 @@
     "zh",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 28,
     "visit": 10
@@ -855,7 +855,7 @@
    "showcard": "card",
    "sub": {
     "en": "Prepaid card + T-money, topped up with foreign cards",
-    "zh": "可用境外卡充值的前付卡＋交通卡",
+    "zh": "可用境外卡充值的预付卡＋交通卡",
     "vi": "Thẻ trả trước + T-money, nạp bằng thẻ nước ngoài",
     "ko": "외국 카드로 충전하는 선불카드·교통카드"
    },
@@ -881,7 +881,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 29,
     "visit": 11
@@ -904,6 +904,41 @@
    ]
   },
   {
+   "id": "alipay-wechat-unionpay",
+   "cat": "money",
+   "icon": "card",
+   "name": "Alipay+ · WeChat Pay · UnionPay",
+   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228311",
+   "phoneBadge": "none",
+   "cardBadge": "ok",
+   "langs": [
+    "en",
+    "zh",
+    "vi",
+    "ko"
+   ],
+   "verified": "2026-12-25",
+   "priority": {
+    "living": 30,
+    "visit": 9
+   },
+   "sub": {
+    "en": "Pay with the app you already use — Alipay · WeChat Pay · UnionPay",
+    "zh": "用本国钱包扫码付款 — 支付宝 · 微信支付 · 银联",
+    "vi": "Trả bằng ví bạn đang dùng — Alipay · WeChat Pay · UnionPay",
+    "ko": "내 나라 앱으로 결제 — 알리페이 · 위챗페이 · 은련"
+   },
+   "desc": {
+    "en": "In Korea you can often pay with the wallet or card you already use at home — no Korean phone or bank account needed. Scan the QR with Alipay (Alipay+) or WeChat Pay, or show your UnionPay card, at shops with the Alipay+ or ZeroPay sign: convenience stores (CU, GS25, 7-Eleven…), Olive Young, major department stores, duty-free shops and many Seoul taxis. UnionPay cards also work at most places that take cards, and at UnionPay-logo ATMs. Not everywhere yet: small restaurants, traditional markets, street stalls and station T-money top-up machines take cash only — keep some won. Before you pay, check in your app that overseas/Korea payments are turned on and review the exchange rate and any fees. Accepted shops and promotions change often — look for the logo at the counter.",
+    "zh": "在韩国，常用的本国钱包和银行卡很多时候可以直接用 — 不需要韩国手机号或银行账户。在贴有 Alipay+（支付宝+）或 ZeroPay 标识的店里，用支付宝或微信支付扫店家的二维码，或出示银联卡：便利店（CU、GS25、7-Eleven 等）、Olive Young、大型百货店、免税店以及不少首尔出租车都支持。银联卡还可在大多数刷卡场所和带银联标识的 ATM 使用。不过不是处处都行：小餐馆、传统市场、路边摊和地铁站的 T-money 充值机只收现金 — 身上备一点韩元。付款前先在 App 里确认已开通境外/韩国支付，并看清汇率和手续费。支持的门店和优惠经常变动 — 结账前看柜台有没有对应标识。",
+    "vi": "Ở Hàn Quốc, bạn thường có thể trả bằng ví hoặc thẻ bạn đang dùng ở nhà — không cần số điện thoại hay tài khoản ngân hàng Hàn Quốc. Quét mã QR bằng Alipay (Alipay+) hoặc WeChat Pay, hay đưa thẻ UnionPay, tại cửa hàng có biển Alipay+ hoặc ZeroPay: cửa hàng tiện lợi (CU, GS25, 7-Eleven…), Olive Young, trung tâm thương mại lớn, cửa hàng miễn thuế và nhiều taxi ở Seoul. Thẻ UnionPay cũng dùng được ở phần lớn nơi nhận thẻ và ATM có logo UnionPay. Nhưng chưa phải ở đâu cũng được: quán ăn nhỏ, chợ truyền thống, hàng rong và máy nạp T-money ở ga chỉ nhận tiền mặt — hãy mang theo ít tiền won. Trước khi trả, kiểm tra trong ứng dụng đã bật thanh toán nước ngoài/Hàn Quốc chưa, và xem tỷ giá cùng phí. Cửa hàng và khuyến mãi thay đổi thường xuyên — xem biển ở quầy trước khi thanh toán.",
+    "ko": "한국에서는 평소 쓰던 해외 간편결제 앱이나 카드로 결제할 수 있는 곳이 많아요 — 한국 휴대폰 번호나 은행 계좌는 필요 없어요. Alipay+(알리페이플러스)나 제로페이(ZeroPay) 스티커가 붙은 가게에서 알리페이(Alipay)나 위챗페이(WeChat Pay)로 가게 QR을 찍거나 은련(UnionPay) 카드를 제시하면 돼요. 편의점(CU·GS25·7-Eleven 등), 올리브영, 대형 백화점, 면세점, 서울 택시 상당수에서 쓸 수 있어요. 은련 카드는 대부분의 카드 가맹점과 은련 로고가 있는 ATM에서도 돼요. 다만 모든 곳은 아니에요: 작은 식당, 전통시장, 노점, 지하철역 T-money 충전기는 현금만 받는 경우가 많으니 원화 현금을 조금 챙기세요. 결제 전에 앱에서 해외·한국 결제가 켜져 있는지, 환율과 수수료는 어떻게 붙는지 확인하세요. 사용처와 행사는 자주 바뀌니 계산대의 로고를 먼저 보세요."
+   },
+   "guideCats": [
+    "money"
+   ]
+  },
+  {
    "id": "papago",
    "cat": "language",
    "icon": "translate",
@@ -917,7 +952,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 3,
     "visit": 1
@@ -953,7 +988,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 19,
     "visit": 14
@@ -988,7 +1023,7 @@
     "vi",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 6,
     "visit": 50
@@ -1021,7 +1056,7 @@
    "langs": [
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 17,
     "visit": 49
@@ -1054,7 +1089,7 @@
     "en",
     "ko"
    ],
-   "verified": "2026-12-24",
+   "verified": "2026-12-25",
    "priority": {
     "living": 21,
     "visit": 48

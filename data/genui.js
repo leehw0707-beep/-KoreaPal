@@ -11,7 +11,7 @@ window.KP_GENUI = {
    "vi",
    "ko"
   ],
-  "note": "Generative UI situation matrix — verified 2026-12-24. No telecom sales, no personal data stored."
+  "note": "Generative UI situation matrix — verified 2026-12-25. No telecom sales, no personal data stored."
  },
  "ui": {
   "eyebrow": {
@@ -654,9 +654,9 @@ window.KP_GENUI = {
   },
   "fallback-pocket": {
    "en": "Save your home address in My Pocket so a taxi driver can read it in one tap.",
-   "zh": "在 My Pocket 存好韩文住址，打车时一点就能给司机看。",
-   "vi": "Lưu địa chỉ nhà bằng tiếng Hàn trong My Pocket để đưa tài xế xem chỉ một chạm.",
-   "ko": "My Pocket에 집 주소를 한글로 저장해 두면 택시에서 한 번에 보여 줄 수 있어요."
+   "zh": "在我的口袋里存好韩文住址，打车时一点就能给司机看。",
+   "vi": "Lưu địa chỉ nhà bằng tiếng Hàn trong Ví của tôi để đưa tài xế xem chỉ một chạm.",
+   "ko": "내 포켓에 집 주소를 한글로 저장해 두면 택시에서 한 번에 보여 줄 수 있어요."
   },
   "fallback-wifi": {
    "en": "Save the Korean road address of your home and open a map app ahead of time — public Wi-Fi fills the data gaps.",
@@ -701,10 +701,10 @@ window.KP_GENUI = {
     "ko": "ARC와 모바일 뱅킹용 한국 번호가 생기면 열려요"
    },
    "verify": {
-    "en": "Banks and branches ask for different papers — check with the branch first (checked 2026-12-24).",
-    "zh": "各银行·网点要求的材料不同 — 请先向网点确认（2026-12-24 核对）。",
-    "vi": "Ngân hàng và chi nhánh yêu cầu giấy tờ khác nhau — hãy hỏi chi nhánh trước (kiểm tra 2026-12-24).",
-    "ko": "은행·지점마다 요구 서류가 달라요 — 방문 전 확인하세요 (2026-12-24 확인)."
+    "en": "Banks and branches ask for different papers — check with the branch first (checked 2026-12-25).",
+    "zh": "各银行·网点要求的材料不同 — 请先向网点确认（2026-12-25 核对）。",
+    "vi": "Ngân hàng và chi nhánh yêu cầu giấy tờ khác nhau — hãy hỏi chi nhánh trước (kiểm tra 2026-12-25).",
+    "ko": "은행·지점마다 요구 서류가 달라요 — 방문 전 확인하세요 (2026-12-25 확인)."
    },
    "kw": [
     "bank account",
@@ -908,10 +908,10 @@ window.KP_GENUI = {
     "ko": "키오스크가 멀면 현금·해외카드로 유인 카운터 결제, Namane도 선불카드 대안이에요."
    },
    "verify": {
-    "en": "Passport scan at the kiosk; join fee about ₩5,000 (promos vary); Incheon Airport kiosks take KRW cash only; separate T-money balance; no online payments (checked 2026-12-24).",
-    "zh": "自助机扫描护照；开通费约 5,000 韩元（活动有异）；仁川机场机器只收韩元现金；T-money 余额分开；不能网购（2026-12-24 核对）。",
-    "vi": "Quét hộ chiếu tại máy; phí mở thẻ khoảng 5.000 ₩ (khuyến mãi khác nhau); máy ở sân bay Incheon chỉ nhận tiền KRW; số dư T-money riêng; không thanh toán online (kiểm tra 2026-12-24).",
-    "ko": "키오스크에서 여권 스캔 · 가입비 약 5,000원(행사 상이) · 인천공항 기기는 원화 현금만 · T-money 잔액은 별도 · 온라인 결제 불가 (2026-12-24 확인)."
+    "en": "Passport scan at the kiosk; join fee about ₩5,000 (promos vary); Incheon Airport kiosks take KRW cash only; separate T-money balance; no online payments (checked 2026-12-25).",
+    "zh": "自助机扫描护照；开通费约 5,000 韩元（活动有异）；仁川机场机器只收韩元现金；T-money 余额分开；不能网购（2026-12-25 核对）。",
+    "vi": "Quét hộ chiếu tại máy; phí mở thẻ khoảng 5.000 ₩ (khuyến mãi khác nhau); máy ở sân bay Incheon chỉ nhận tiền KRW; số dư T-money riêng; không thanh toán online (kiểm tra 2026-12-25).",
+    "ko": "키오스크에서 여권 스캔 · 가입비 약 5,000원(행사 상이) · 인천공항 기기는 원화 현금만 · T-money 잔액은 별도 · 온라인 결제 불가 (2026-12-25 확인)."
    },
    "kw": [
     "wowpass",
@@ -960,10 +960,10 @@ window.KP_GENUI = {
     "ko": "카드가 없으면 지하철 발매기에서 현금으로 1회권을 사세요(보증금은 출구에서 반환)."
    },
    "verify": {
-    "en": "Top-ups at convenience stores are cash only; refund rules depend on where and how much (checked 2026-12-24).",
-    "zh": "便利店充值只收现金；退款规则视购买处和余额而定（2026-12-24 核对）。",
-    "vi": "Nạp ở cửa hàng tiện lợi chỉ bằng tiền mặt; hoàn tiền tùy nơi mua và số dư (kiểm tra 2026-12-24).",
-    "ko": "편의점 충전은 현금만 되고, 환불 규정은 구매처·잔액별로 달라요 (2026-12-24 확인)."
+    "en": "Top-ups at convenience stores are cash only; refund rules depend on where and how much (checked 2026-12-25).",
+    "zh": "便利店充值只收现金；退款规则视购买处和余额而定（2026-12-25 核对）。",
+    "vi": "Nạp ở cửa hàng tiện lợi chỉ bằng tiền mặt; hoàn tiền tùy nơi mua và số dư (kiểm tra 2026-12-25).",
+    "ko": "편의점 충전은 현금만 되고, 환불 규정은 구매처·잔액별로 달라요 (2026-12-25 확인)."
    },
    "kw": [
     "t-money",
@@ -1063,10 +1063,10 @@ window.KP_GENUI = {
     "ko": "계좌가 없으면 편의점 결제로 송금 자금을 충전하고, 은행 창구에서는 여권으로도 보낼 수 있어요."
    },
    "verify": {
-    "en": "Limits and documents follow your ID and status — foreign residents about US$50,000 a year without extra papers (checked 2026-12-24).",
-    "zh": "限额和材料依证件、身份而定 — 外国居民无证明文件每年约 5 万美元（2026-12-24 核对）。",
-    "vi": "Hạn mức và giấy tờ tùy giấy tờ tùy thân và tư cách — cư dân nước ngoài khoảng 50.000 USD/năm không cần thêm giấy tờ (kiểm tra 2026-12-24).",
-    "ko": "한도·서류는 신분증·체류자격에 따라 달라요 — 외국인은 증빙 없이 연 약 5만 달러 (2026-12-24 확인)."
+    "en": "Limits and documents follow your ID and status — foreign residents about US$50,000 a year without extra papers (checked 2026-12-25).",
+    "zh": "限额和材料依证件、身份而定 — 外国居民无证明文件每年约 5 万美元（2026-12-25 核对）。",
+    "vi": "Hạn mức và giấy tờ tùy giấy tờ tùy thân và tư cách — cư dân nước ngoài khoảng 50.000 USD/năm không cần thêm giấy tờ (kiểm tra 2026-12-25).",
+    "ko": "한도·서류는 신분증·체류자격에 따라 달라요 — 외국인은 증빙 없이 연 약 5만 달러 (2026-12-25 확인)."
    },
    "kw": [
     "remittance",
@@ -1125,10 +1125,10 @@ window.KP_GENUI = {
     "ko": "문자가 안 오면 Shuttle Delivery(이메일 가입·해외카드)로 주문하거나 편의점에서 포장하세요."
    },
    "verify": {
-    "en": "Reports from Jul–Aug 2026 confirm guest orders with foreign numbers; app versions change fast — check the login pop-up (checked 2026-12-24).",
-    "zh": "2026 年 7–8 月报道确认可用海外号码游客下单；App 版本变化快，请留意登录弹窗（2026-12-24）。",
-    "vi": "Báo chí tháng 7–8/2026 xác nhận đặt khách bằng số nước ngoài; app đổi nhanh — để ý pop-up đăng nhập (kiểm tra 2026-12-24).",
-    "ko": "2026년 7~8월 보도 기준 해외 번호 비회원 주문 확인 · 앱 화면이 자주 바뀌니 로그인 팝업을 닫고 진행하세요 (2026-12-24 확인)."
+    "en": "Reports from Jul–Aug 2026 confirm guest orders with foreign numbers; app versions change fast — check the login pop-up (checked 2026-12-25).",
+    "zh": "2026 年 7–8 月报道确认可用海外号码游客下单；App 版本变化快，请留意登录弹窗（2026-12-25）。",
+    "vi": "Báo chí tháng 7–8/2026 xác nhận đặt khách bằng số nước ngoài; app đổi nhanh — để ý pop-up đăng nhập (kiểm tra 2026-12-25).",
+    "ko": "2026년 7~8월 보도 기준 해외 번호 비회원 주문 확인 · 앱 화면이 자주 바뀌니 로그인 팝업을 닫고 진행하세요 (2026-12-25 확인)."
    },
    "kw": [
     "delivery",
@@ -1194,10 +1194,10 @@ window.KP_GENUI = {
     "ko": "서울·부산·대구·경기 일부만 서비스 — 주소를 먼저 확인하고, 밤늦게는 배달의민족·편의점을 이용하세요."
    },
    "verify": {
-    "en": "Menu text is English and Korean only; phone verification is optional for an account (checked 2026-12-24).",
-    "zh": "菜单只有英文和韩文；注册时手机验证可选（2026-12-24 核对）。",
-    "vi": "Thực đơn chỉ có tiếng Anh và Hàn; xác minh điện thoại khi tạo tài khoản là tùy chọn (kiểm tra 2026-12-24).",
-    "ko": "메뉴는 영·한글만 제공, 계정 가입 시 휴대폰 인증은 선택 (2026-12-24 확인)."
+    "en": "Menu text is English and Korean only; phone verification is optional for an account (checked 2026-12-25).",
+    "zh": "菜单只有英文和韩文；注册时手机验证可选（2026-12-25 核对）。",
+    "vi": "Thực đơn chỉ có tiếng Anh và Hàn; xác minh điện thoại khi tạo tài khoản là tùy chọn (kiểm tra 2026-12-25).",
+    "ko": "메뉴는 영·한글만 제공, 계정 가입 시 휴대폰 인증은 선택 (2026-12-25 확인)."
    },
    "kw": [
     "shuttle",
@@ -1263,10 +1263,10 @@ window.KP_GENUI = {
     "ko": "본인 명의 한국 번호로 휴대폰 인증을 통과하면 열려요"
    },
    "verify": {
-    "en": "Visitor rules have not been clearly published — check inside the app (checked 2026-12-24).",
-    "zh": "面向游客的规则尚未明确公布 — 请在 App 内确认（2026-12-24）。",
-    "vi": "Quy định cho khách du lịch chưa rõ ràng — kiểm tra trong app (kiểm tra 2026-12-24).",
-    "ko": "방문객용 규정은 아직 명확히 안내되지 않았어요 — 앱에서 확인하세요 (2026-12-24 확인)."
+    "en": "Visitor rules have not been clearly published — check inside the app (checked 2026-12-25).",
+    "zh": "面向游客的规则尚未明确公布 — 请在 App 内确认（2026-12-25）。",
+    "vi": "Quy định cho khách du lịch chưa rõ ràng — kiểm tra trong app (kiểm tra 2026-12-25).",
+    "ko": "방문객용 규정은 아직 명확히 안내되지 않았어요 — 앱에서 확인하세요 (2026-12-25 확인)."
    },
    "kw": [
     "coupang eats",
@@ -1449,10 +1449,10 @@ window.KP_GENUI = {
     "ko": "나 또는 받는 사람에게 카카오톡 알림을 받을 한국 번호가 생기면 열려요"
    },
    "verify": {
-    "en": "Pickup QR codes go by KakaoTalk to the recipient's number; sender and recipient numbers are both required (checked 2026-12-24).",
-    "zh": "取件二维码通过 KakaoTalk 发到收件人号码；寄件人和收件人号码都要（2026-12-24 核对）。",
-    "vi": "Mã QR nhận hàng gửi qua KakaoTalk cho số người nhận; cần cả số người gửi và người nhận (kiểm tra 2026-12-24).",
-    "ko": "수령 QR코드는 받는 분 번호로 카카오톡 알림이 가고, 보내는 사람·받는 사람 번호가 모두 필요해요 (2026-12-24 확인)."
+    "en": "Pickup QR codes go by KakaoTalk to the recipient's number; sender and recipient numbers are both required (checked 2026-12-25).",
+    "zh": "取件二维码通过 KakaoTalk 发到收件人号码；寄件人和收件人号码都要（2026-12-25 核对）。",
+    "vi": "Mã QR nhận hàng gửi qua KakaoTalk cho số người nhận; cần cả số người gửi và người nhận (kiểm tra 2026-12-25).",
+    "ko": "수령 QR코드는 받는 분 번호로 카카오톡 알림이 가고, 보내는 사람·받는 사람 번호가 모두 필요해요 (2026-12-25 확인)."
    },
    "kw": [
     "parcel",
@@ -1508,10 +1508,10 @@ window.KP_GENUI = {
     "ko": "일부 지점은 현금만 받거나 해외 카드를 거절해요 — 카드가 안 되면 현금·WOWPASS를 준비하세요."
    },
    "verify": {
-    "en": "Card acceptance differs by store; prices and tax rules may vary (checked 2026-12-24).",
-    "zh": "是否受理刷卡因门店而异；价格和税费规定可能不同（2026-12-24 核对）。",
-    "vi": "Việc nhận thẻ khác theo cửa hàng; giá và thuế có thể khác (kiểm tra 2026-12-24).",
-    "ko": "카드 결제 가능 여부는 매장별로 다르고, 가격·부가세 규정이 다를 수 있어요 (2026-12-24 확인)."
+    "en": "Card acceptance differs by store; prices and tax rules may vary (checked 2026-12-25).",
+    "zh": "是否受理刷卡因门店而异；价格和税费规定可能不同（2026-12-25 核对）。",
+    "vi": "Việc nhận thẻ khác theo cửa hàng; giá và thuế có thể khác (kiểm tra 2026-12-25).",
+    "ko": "카드 결제 가능 여부는 매장별로 다르고, 가격·부가세 규정이 다를 수 있어요 (2026-12-25 확인)."
    },
    "kw": [
     "daiso",
@@ -1562,10 +1562,10 @@ window.KP_GENUI = {
     "ko": "ARC와 계좌로 한국 카드를 만들면 열려요"
    },
    "verify": {
-    "en": "Kiosks and unmanned shops differ by machine — look for a 해외카드 (foreign card) option on screen (checked 2026-12-24).",
-    "zh": "自助机和无人店因机器而异 — 看屏幕有没有 해외카드（海外卡）选项（2026-12-24）。",
-    "vi": "Máy và cửa hàng tự phục vụ khác nhau — tìm mục 해외카드 (thẻ nước ngoài) trên màn hình (kiểm tra 2026-12-24).",
-    "ko": "키오스크·무인 매장은 기기마다 달라요 — 화면의 ‘해외카드’ 옵션을 찾아보세요 (2026-12-24 확인)."
+    "en": "Kiosks and unmanned shops differ by machine — look for a 해외카드 (foreign card) option on screen (checked 2026-12-25).",
+    "zh": "自助机和无人店因机器而异 — 看屏幕有没有 해외카드（海外卡）选项（2026-12-25）。",
+    "vi": "Máy và cửa hàng tự phục vụ khác nhau — tìm mục 해외카드 (thẻ nước ngoài) trên màn hình (kiểm tra 2026-12-25).",
+    "ko": "키오스크·무인 매장은 기기마다 달라요 — 화면의 ‘해외카드’ 옵션을 찾아보세요 (2026-12-25 확인)."
    },
    "kw": [
     "kiosk",
@@ -1610,10 +1610,10 @@ window.KP_GENUI = {
     "ko": "카드가 없으면 발매기에서 현금으로 1회권을 사세요 — 보증금은 도착역에서 돌려받아요."
    },
    "verify": {
-    "en": "Fares, last-train times and card rules differ by city; first and last trains are roughly 05:30–24:00 (checked 2026-12-24).",
-    "zh": "票价、末班车和刷卡规则因城市而异；首末班约 05:30–24:00（2026-12-24 核对）。",
-    "vi": "Giá vé, chuyến cuối và quy định thẻ khác theo thành phố; tàu đầu/cuối khoảng 05:30–24:00 (kiểm tra 2026-12-24).",
-    "ko": "요금·막차·카드 규정은 도시별로 달라요. 첫차·막차는 대략 05:30~24:00 (2026-12-24 확인)."
+    "en": "Fares, last-train times and card rules differ by city; first and last trains are roughly 05:30–24:00 (checked 2026-12-25).",
+    "zh": "票价、末班车和刷卡规则因城市而异；首末班约 05:30–24:00（2026-12-25 核对）。",
+    "vi": "Giá vé, chuyến cuối và quy định thẻ khác theo thành phố; tàu đầu/cuối khoảng 05:30–24:00 (kiểm tra 2026-12-25).",
+    "ko": "요금·막차·카드 규정은 도시별로 달라요. 첫차·막차는 대략 05:30~24:00 (2026-12-25 확인)."
    },
    "kw": [
     "subway",
@@ -1668,10 +1668,10 @@ window.KP_GENUI = {
     "ko": "문자가 안 오면 k.ride·Uber를 쓰거나, 길에서 잡은 택시에 한국어 주소 카드를 보여 주세요."
    },
    "verify": {
-    "en": "A Kakao account and a one-off SMS are needed; foreign Visa/MC/JCB/Amex and pay-to-driver are supported (checked 2026-12-24).",
-    "zh": "需要 Kakao 账号和一次短信验证；支持海外 Visa/MC/JCB/Amex 和直接付司机（2026-12-24 核对）。",
-    "vi": "Cần tài khoản Kakao và một lần SMS; hỗ trợ Visa/MC/JCB/Amex nước ngoài và trả trực tiếp cho tài xế (kiểm tra 2026-12-24).",
-    "ko": "카카오 계정과 1회 SMS 인증 필요 · 해외 Visa·MC·JCB·Amex 및 기사님 직접 결제 지원 (2026-12-24 확인)."
+    "en": "A Kakao account and a one-off SMS are needed; foreign Visa/MC/JCB/Amex and pay-to-driver are supported (checked 2026-12-25).",
+    "zh": "需要 Kakao 账号和一次短信验证；支持海外 Visa/MC/JCB/Amex 和直接付司机（2026-12-25 核对）。",
+    "vi": "Cần tài khoản Kakao và một lần SMS; hỗ trợ Visa/MC/JCB/Amex nước ngoài và trả trực tiếp cho tài xế (kiểm tra 2026-12-25).",
+    "ko": "카카오 계정과 1회 SMS 인증 필요 · 해외 Visa·MC·JCB·Amex 및 기사님 직접 결제 지원 (2026-12-25 확인)."
    },
    "kw": [
     "taxi",
@@ -1720,10 +1720,10 @@ window.KP_GENUI = {
     "ko": "모든 택시에 10% 서비스 수수료가 붙어요. 앱이 느리면 길에서 잡거나 Uber를 쓰세요."
    },
    "verify": {
-    "en": "Metre fare plus 10% (2024 reports); English, Japanese and Chinese app (checked 2026-12-24).",
-    "zh": "打表价加 10%（2024 报道）；App 支持英日中文（2026-12-24 核对）。",
-    "vi": "Giá đồng hồ cộng 10% (báo cáo 2024); app có tiếng Anh, Nhật, Trung (kiểm tra 2026-12-24).",
-    "ko": "미터 요금 + 10% (2024 보도) · 영·일·중문 앱 (2026-12-24 확인)."
+    "en": "Metre fare plus 10% (2024 reports); English, Japanese and Chinese app (checked 2026-12-25).",
+    "zh": "打表价加 10%（2024 报道）；App 支持英日中文（2026-12-25 核对）。",
+    "vi": "Giá đồng hồ cộng 10% (báo cáo 2024); app có tiếng Anh, Nhật, Trung (kiểm tra 2026-12-25).",
+    "ko": "미터 요금 + 10% (2024 보도) · 영·일·중문 앱 (2026-12-25 확인)."
    },
    "kw": [
     "taxi",
@@ -1772,10 +1772,10 @@ window.KP_GENUI = {
     "ko": "앱에서 해외 카드가 안 되면 ‘현장 결제’(기사님께 현금·카드)를 고르거나 k.ride를 쓰세요."
    },
    "verify": {
-    "en": "SMS verification may be needed; Speed Call adds ₩3,000 and Green ₩1,000; availability varies by area (checked 2026-12-24).",
-    "zh": "可能需要短信验证；Speed Call 加 3,000 韩元、Green 加 1,000 韩元；各区域可用性不同（2026-12-24）。",
-    "vi": "Có thể cần xác minh SMS; Speed Call cộng 3.000 ₩, Green 1.000 ₩; khu vực có thể khác nhau (kiểm tra 2026-12-24).",
-    "ko": "SMS 인증이 필요할 수 있고, Speed Call 3,000원·Green 1,000원 추가, 지역별 이용 가능 여부 상이 (2026-12-24 확인)."
+    "en": "SMS verification may be needed; Speed Call adds ₩3,000 and Green ₩1,000; availability varies by area (checked 2026-12-25).",
+    "zh": "可能需要短信验证；Speed Call 加 3,000 韩元、Green 加 1,000 韩元；各区域可用性不同（2026-12-25）。",
+    "vi": "Có thể cần xác minh SMS; Speed Call cộng 3.000 ₩, Green 1.000 ₩; khu vực có thể khác nhau (kiểm tra 2026-12-25).",
+    "ko": "SMS 인증이 필요할 수 있고, Speed Call 3,000원·Green 1,000원 추가, 지역별 이용 가능 여부 상이 (2026-12-25 확인)."
    },
    "kw": [
     "uber",
@@ -1822,10 +1822,10 @@ window.KP_GENUI = {
     "ko": "지도에서 집 주소를 한글로 저장해 두면 앱이 한국어여도 택시기사님께 보여 줄 수 있어요."
    },
    "verify": {
-    "en": "Some menus and reviews are Korean only; addresses copy best in Korean road-name format (checked 2026-12-24).",
-    "zh": "部分菜单和评价只有韩文；地址最好复制韩文道路名格式（2026-12-24 核对）。",
-    "vi": "Một số menu và đánh giá chỉ có tiếng Hàn; nên sao chép địa chỉ theo dạng tên đường tiếng Hàn (kiểm tra 2026-12-24).",
-    "ko": "일부 메뉴·리뷰는 한국어만 있고, 주소는 한글 도로명 형식으로 복사하는 게 정확해요 (2026-12-24 확인)."
+    "en": "Some menus and reviews are Korean only; addresses copy best in Korean road-name format (checked 2026-12-25).",
+    "zh": "部分菜单和评价只有韩文；地址最好复制韩文道路名格式（2026-12-25 核对）。",
+    "vi": "Một số menu và đánh giá chỉ có tiếng Hàn; nên sao chép địa chỉ theo dạng tên đường tiếng Hàn (kiểm tra 2026-12-25).",
+    "ko": "일부 메뉴·리뷰는 한국어만 있고, 주소는 한글 도로명 형식으로 복사하는 게 정확해요 (2026-12-25 확인)."
    },
    "kw": [
     "map",
@@ -1876,10 +1876,10 @@ window.KP_GENUI = {
     "ko": "Papago 화면 번역과 함께 쓰거나, 영문 장소명은 NAVER 지도를 쓰세요."
    },
    "verify": {
-    "en": "Interface is mostly Korean (checked 2026-12-24).",
-    "zh": "界面以韩文为主（2026-12-24 核对）。",
-    "vi": "Giao diện chủ yếu tiếng Hàn (kiểm tra 2026-12-24).",
-    "ko": "화면이 대부분 한국어예요 (2026-12-24 확인)."
+    "en": "Interface is mostly Korean (checked 2026-12-25).",
+    "zh": "界面以韩文为主（2026-12-25 核对）。",
+    "vi": "Giao diện chủ yếu tiếng Hàn (kiểm tra 2026-12-25).",
+    "ko": "화면이 대부분 한국어예요 (2026-12-25 확인)."
    },
    "kw": [
     "map",
@@ -1930,10 +1930,10 @@ window.KP_GENUI = {
     "ko": "한국어가 안 되면 1330 통역을 요청하거나, 옆 사람에게 번역 앱을 보여 주세요."
    },
    "verify": {
-    "en": "Emergency calls are free; ambulance fees may apply in non-emergency cases (checked 2026-12-24).",
-    "zh": "紧急呼叫免费；非紧急情况救护车可能收费（2026-12-24 核对）。",
-    "vi": "Gọi khẩn cấp miễn phí; xe cứu thương có thể tính phí nếu không khẩn cấp (kiểm tra 2026-12-24).",
-    "ko": "긴급 신고는 무료, 비응급 이송은 요금이 붙을 수 있어요 (2026-12-24 확인)."
+    "en": "Emergency calls are free; ambulance fees may apply in non-emergency cases (checked 2026-12-25).",
+    "zh": "紧急呼叫免费；非紧急情况救护车可能收费（2026-12-25 核对）。",
+    "vi": "Gọi khẩn cấp miễn phí; xe cứu thương có thể tính phí nếu không khẩn cấp (kiểm tra 2026-12-25).",
+    "ko": "긴급 신고는 무료, 비응급 이송은 요금이 붙을 수 있어요 (2026-12-25 확인)."
    },
    "kw": [
     "119",
@@ -1987,10 +1987,10 @@ window.KP_GENUI = {
     "ko": "E-Gen에서 가까운 응급실·약국을 찾거나 119·1330에 길을 물어보세요."
    },
    "verify": {
-    "en": "Whether a hospital treats foreign patients and what languages it supports differs by hospital (checked 2026-12-24).",
-    "zh": "各医院是否接诊外国患者、能提供哪些语言服务各不相同（2026-12-24）。",
-    "vi": "Việc bệnh viện tiếp nhận bệnh nhân nước ngoài và hỗ trợ ngôn ngữ nào khác theo bệnh viện (kiểm tra 2026-12-24).",
-    "ko": "외국인 진료 가능 여부·통역 언어는 병원별로 달라요 (2026-12-24 확인)."
+    "en": "Whether a hospital treats foreign patients and what languages it supports differs by hospital (checked 2026-12-25).",
+    "zh": "各医院是否接诊外国患者、能提供哪些语言服务各不相同（2026-12-25）。",
+    "vi": "Việc bệnh viện tiếp nhận bệnh nhân nước ngoài và hỗ trợ ngôn ngữ nào khác theo bệnh viện (kiểm tra 2026-12-25).",
+    "ko": "외국인 진료 가능 여부·통역 언어는 병원별로 달라요 (2026-12-25 확인)."
    },
    "kw": [
     "emergency",
@@ -2043,10 +2043,10 @@ window.KP_GENUI = {
     "ko": "보험이 없으면 전액 결제 후 영수증을 보관하고, 진료 중 1330 통역을 연결하세요."
    },
    "verify": {
-    "en": "Languages and interpretation support differ by clinic; bring your ARC once you have it (checked 2026-12-24).",
-    "zh": "各诊所的语言、翻译支持不同；拿到 ARC 后带上（2026-12-24）。",
-    "vi": "Ngôn ngữ và hỗ trợ phiên dịch khác theo phòng khám; có ARC thì mang theo (kiểm tra 2026-12-24).",
-    "ko": "진료 언어·통역 지원은 의원별로 다르고, ARC가 나오면 챙겨 가세요 (2026-12-24 확인)."
+    "en": "Languages and interpretation support differ by clinic; bring your ARC once you have it (checked 2026-12-25).",
+    "zh": "各诊所的语言、翻译支持不同；拿到 ARC 后带上（2026-12-25）。",
+    "vi": "Ngôn ngữ và hỗ trợ phiên dịch khác theo phòng khám; có ARC thì mang theo (kiểm tra 2026-12-25).",
+    "ko": "진료 언어·통역 지원은 의원별로 다르고, ARC가 나오면 챙겨 가세요 (2026-12-25 확인)."
    },
    "kw": [
     "hospital",
@@ -2101,10 +2101,10 @@ window.KP_GENUI = {
     "ko": "증상 카드(감기·열·복통·알레르기…)나 Papago를 쓰고, 먹던 약과의 상호작용을 꼭 물어보세요."
    },
    "verify": {
-    "en": "A pharmacist decides what can be sold without a prescription; pharmacies keep different hours (checked 2026-12-24).",
-    "zh": "哪些药不需要处方由药师判断；药店营业时间各不相同（2026-12-24）。",
-    "vi": "Dược sĩ quyết định thuốc nào bán không cần toa; giờ mở cửa khác nhau (kiểm tra 2026-12-24).",
-    "ko": "처방전 없이 살 수 있는 약은 약사가 판단하고, 약국 영업시간은 곳마다 달라요 (2026-12-24 확인)."
+    "en": "A pharmacist decides what can be sold without a prescription; pharmacies keep different hours (checked 2026-12-25).",
+    "zh": "哪些药不需要处方由药师判断；药店营业时间各不相同（2026-12-25）。",
+    "vi": "Dược sĩ quyết định thuốc nào bán không cần toa; giờ mở cửa khác nhau (kiểm tra 2026-12-25).",
+    "ko": "처방전 없이 살 수 있는 약은 약사가 판단하고, 약국 영업시간은 곳마다 달라요 (2026-12-25 확인)."
    },
    "kw": [
     "pharmacy",
@@ -2163,10 +2163,10 @@ window.KP_GENUI = {
     "ko": "ARC 등록 후 열려요 — D-2 유학생은 등록일부터 가입"
    },
    "verify": {
-    "en": "Average 2026 premium is about ₩158,630 a month; D-2/D-4-3 students get 50% off; English line 033-811-2000 (checked 2026-12-24).",
-    "zh": "2026 年月均保费约 158,630 韩元；D-2/D-4-3 留学生减半；英语咨询 033-811-2000（2026-12-24）。",
-    "vi": "Phí bình quân 2026 khoảng 158.630 ₩/tháng; sinh viên D-2/D-4-3 giảm 50%; tiếng Anh 033-811-2000 (kiểm tra 2026-12-24).",
-    "ko": "2026년 월 평균보험료 약 158,630원 · D-2·D-4-3 유학생 50% 경감 · 영어 상담 033-811-2000 (2026-12-24 확인)."
+    "en": "Average 2026 premium is about ₩158,630 a month; D-2/D-4-3 students get 50% off; English line 033-811-2000 (checked 2026-12-25).",
+    "zh": "2026 年月均保费约 158,630 韩元；D-2/D-4-3 留学生减半；英语咨询 033-811-2000（2026-12-25）。",
+    "vi": "Phí bình quân 2026 khoảng 158.630 ₩/tháng; sinh viên D-2/D-4-3 giảm 50%; tiếng Anh 033-811-2000 (kiểm tra 2026-12-25).",
+    "ko": "2026년 월 평균보험료 약 158,630원 · D-2·D-4-3 유학생 50% 경감 · 영어 상담 033-811-2000 (2026-12-25 확인)."
    },
    "kw": [
     "health insurance",
@@ -2217,10 +2217,10 @@ window.KP_GENUI = {
     "ko": "언어별 시간이 달라요: 한국어·영어·중국어·일본어 24시간, 러시아어·베트남어·태국어·인도네시아어 08:00~19:00."
    },
    "verify": {
-    "en": "From abroad dial +82-2-1330; free of charge (checked 2026-12-24).",
-    "zh": "从海外拨 +82-2-1330；免费（2026-12-24 核对）。",
-    "vi": "Từ nước ngoài gọi +82-2-1330; miễn phí (kiểm tra 2026-12-24).",
-    "ko": "해외에서는 +82-2-1330, 무료 (2026-12-24 확인)."
+    "en": "From abroad dial +82-2-1330; free of charge (checked 2026-12-25).",
+    "zh": "从海外拨 +82-2-1330；免费（2026-12-25 核对）。",
+    "vi": "Từ nước ngoài gọi +82-2-1330; miễn phí (kiểm tra 2026-12-25).",
+    "ko": "해외에서는 +82-2-1330, 무료 (2026-12-25 확인)."
    },
    "kw": [
     "1330",
@@ -2275,10 +2275,10 @@ window.KP_GENUI = {
     "ko": "HiKorea에서 먼저 방문예약. 가입용 한국 번호가 없으면 학교·고용주·지인 번호로 인증하거나, 기한 전에 1345에 전화해 도움을 받으세요."
    },
    "verify": {
-    "en": "Bring a passport, application form, one 3.5×4.5 cm photo, ₩35,000 and proof of address; HiKorea non-member booking ended 2026-12-15, so sign up as a member (checked 2026-12-24).",
-    "zh": "带护照、申请表、3.5×4.5cm 照片 1 张、35,000 韩元和住址证明；HiKorea 非会员预约已于 2026-12-15 结束，需注册会员（2026-12-24）。",
-    "vi": "Mang hộ chiếu, đơn, 1 ảnh 3,5×4,5 cm, 35.000 ₩ và giấy chứng minh địa chỉ; HiKorea đã ngừng đặt lịch cho khách vãng lai từ 15/12/2026 nên cần đăng ký thành viên (kiểm tra 2026-12-24).",
-    "ko": "여권·통합신청서·3.5×4.5cm 사진 1장·수수료 35,000원·체류지 입증서류. HiKorea 비회원 예약은 2026-12-15부터 종료되어 회원가입 후 예약 (2026-12-24 확인)."
+    "en": "Bring a passport, application form, one 3.5×4.5 cm photo, ₩35,000 and proof of address; HiKorea non-member booking ended 2026-12-15, so sign up as a member (checked 2026-12-25).",
+    "zh": "带护照、申请表、3.5×4.5cm 照片 1 张、35,000 韩元和住址证明；HiKorea 非会员预约已于 2026-12-15 结束，需注册会员（2026-12-25）。",
+    "vi": "Mang hộ chiếu, đơn, 1 ảnh 3,5×4,5 cm, 35.000 ₩ và giấy chứng minh địa chỉ; HiKorea đã ngừng đặt lịch cho khách vãng lai từ 15/12/2026 nên cần đăng ký thành viên (kiểm tra 2026-12-25).",
+    "ko": "여권·통합신청서·3.5×4.5cm 사진 1장·수수료 35,000원·체류지 입증서류. HiKorea 비회원 예약은 2026-12-15부터 종료되어 회원가입 후 예약 (2026-12-25 확인)."
    },
    "kw": [
     "arc",
@@ -2405,10 +2405,10 @@ window.KP_GENUI = {
     "ko": "ARC가 있고 이사하면 — 전입한 날부터 15일 이내"
    },
    "verify": {
-    "en": "Bring your ARC and proof of the new address (lease, dorm receipt); late reports can be fined (checked 2026-12-24).",
-    "zh": "带 ARC 和新住址证明（租约、宿舍收据）；逾期申报可能罚款（2026-12-24）。",
-    "vi": "Mang ARC và giấy chứng minh địa chỉ mới (hợp đồng thuê, biên lai ký túc xá); khai muộn có thể bị phạt (kiểm tra 2026-12-24).",
-    "ko": "ARC와 새 주소 증빙(임대차계약서·기숙사비 영수증)을 챙기세요. 늦으면 과태료 대상 (2026-12-24 확인)."
+    "en": "Bring your ARC and proof of the new address (lease, dorm receipt); late reports can be fined (checked 2026-12-25).",
+    "zh": "带 ARC 和新住址证明（租约、宿舍收据）；逾期申报可能罚款（2026-12-25）。",
+    "vi": "Mang ARC và giấy chứng minh địa chỉ mới (hợp đồng thuê, biên lai ký túc xá); khai muộn có thể bị phạt (kiểm tra 2026-12-25).",
+    "ko": "ARC와 새 주소 증빙(임대차계약서·기숙사비 영수증)을 챙기세요. 늦으면 과태료 대상 (2026-12-25 확인)."
    },
    "kw": [
     "address",
@@ -2466,10 +2466,10 @@ window.KP_GENUI = {
     "ko": "ARC가 없으면 여권으로 되는 고시원·셰어하우스·기숙사를 알아보고, Global Seoul Center 무료 주거 상담을 받아 보세요."
    },
    "verify": {
-    "en": "Documents differ by agent and landlord — always read the contract and never pay cash without a receipt (checked 2026-12-24).",
-    "zh": "中介和房东要求不同 — 先看合同，没有收据别付现金（2026-12-24）。",
-    "vi": "Giấy tờ khác theo môi giới và chủ nhà — đọc hợp đồng trước, đừng trả tiền mặt không có biên nhận (kiểm tra 2026-12-24).",
-    "ko": "부동산·임대인별 요구 서류가 달라요. 계약서를 꼭 읽고 영수증 없는 현금 지급은 피하세요 (2026-12-24 확인)."
+    "en": "Documents differ by agent and landlord — always read the contract and never pay cash without a receipt (checked 2026-12-25).",
+    "zh": "中介和房东要求不同 — 先看合同，没有收据别付现金（2026-12-25）。",
+    "vi": "Giấy tờ khác theo môi giới và chủ nhà — đọc hợp đồng trước, đừng trả tiền mặt không có biên nhận (kiểm tra 2026-12-25).",
+    "ko": "부동산·임대인별 요구 서류가 달라요. 계약서를 꼭 읽고 영수증 없는 현금 지급은 피하세요 (2026-12-25 확인)."
    },
    "kw": [
     "house",
@@ -2529,10 +2529,10 @@ window.KP_GENUI = {
     "ko": "ARC가 있는 상태로 입주하면 주민센터에서 전입신고·확정일자를 챙겨 보증금을 보호하세요. 모르겠으면 1345·Global Seoul Center에 문의."
    },
    "verify": {
-    "en": "Housing fraud (deposit scams) exists — visit the home in person, check the registry and use free housing counselling (checked 2026-12-24).",
-    "zh": "存在押金诈骗 — 实地看房、查登记簿，并利用免费住房咨询（2026-12-24）。",
-    "vi": "Có lừa đảo tiền cọc — đến xem nhà trực tiếp, kiểm tra sổ đăng ký và dùng tư vấn nhà ở miễn phí (kiểm tra 2026-12-24).",
-    "ko": "보증금 사기(깡통전세)가 있어요 — 집을 직접 보고 등기부 확인, 무료 주거 상담을 이용하세요 (2026-12-24 확인)."
+    "en": "Housing fraud (deposit scams) exists — visit the home in person, check the registry and use free housing counselling (checked 2026-12-25).",
+    "zh": "存在押金诈骗 — 实地看房、查登记簿，并利用免费住房咨询（2026-12-25）。",
+    "vi": "Có lừa đảo tiền cọc — đến xem nhà trực tiếp, kiểm tra sổ đăng ký và dùng tư vấn nhà ở miễn phí (kiểm tra 2026-12-25).",
+    "ko": "보증금 사기(깡통전세)가 있어요 — 집을 직접 보고 등기부 확인, 무료 주거 상담을 이용하세요 (2026-12-25 확인)."
    },
    "kw": [
     "deposit",
@@ -2588,10 +2588,10 @@ window.KP_GENUI = {
     "ko": "편의점에서 봉투를 사고, 배출 요일·장소는 집주인·관리실에 물어보세요. 규정·과태료는 지자체별로 다릅니다."
    },
    "verify": {
-    "en": "Recycling days, bag prices and fines differ by district and building (checked 2026-12-24).",
-    "zh": "回收日、垃圾袋价格和罚款因区、楼栋而异（2026-12-24）。",
-    "vi": "Ngày thu gom, giá túi và mức phạt khác theo quận và tòa nhà (kiểm tra 2026-12-24).",
-    "ko": "분리배출 요일·봉투 가격·과태료는 지자체·건물별로 달라요 (2026-12-24 확인)."
+    "en": "Recycling days, bag prices and fines differ by district and building (checked 2026-12-25).",
+    "zh": "回收日、垃圾袋价格和罚款因区、楼栋而异（2026-12-25）。",
+    "vi": "Ngày thu gom, giá túi và mức phạt khác theo quận và tòa nhà (kiểm tra 2026-12-25).",
+    "ko": "분리배출 요일·봉투 가격·과태료는 지자체·건물별로 달라요 (2026-12-25 확인)."
    },
    "kw": [
     "trash",
@@ -2656,10 +2656,10 @@ window.KP_GENUI = {
     "ko": "ARC + 학교 확인서 + 출입국 허가 후에 열려요 (첫 출근 전에 허가부터)"
    },
    "verify": {
-    "en": "2027 minimum ₩10,700/h, ₩2,236,300/month (209 h); 15 h+ a week earns weekly holiday pay; working without a permit can lead to deportation (checked 2026-12-24).",
-    "zh": "2027 最低时薪 10,700 韩元、月 2,236,300 韩元（209 小时）；周 15 小时以上有周休津贴；无许可工作可能被遣返（2026-12-24）。",
-    "vi": "Tối thiểu 2027: 10.700 ₩/giờ, 2.236.300 ₩/tháng (209 giờ); từ 15 giờ/tuần có phụ cấp nghỉ tuần; làm không phép có thể bị trục xuất (kiểm tra 2026-12-24).",
-    "ko": "2027 최저시급 10,700원·월 2,236,300원(209시간) · 주 15시간 이상 주휴수당 · 무허가 취업은 강제퇴거 대상 (2026-12-24 확인)."
+    "en": "2027 minimum ₩10,700/h, ₩2,236,300/month (209 h); 15 h+ a week earns weekly holiday pay; working without a permit can lead to deportation (checked 2026-12-25).",
+    "zh": "2027 最低时薪 10,700 韩元、月 2,236,300 韩元（209 小时）；周 15 小时以上有周休津贴；无许可工作可能被遣返（2026-12-25）。",
+    "vi": "Tối thiểu 2027: 10.700 ₩/giờ, 2.236.300 ₩/tháng (209 giờ); từ 15 giờ/tuần có phụ cấp nghỉ tuần; làm không phép có thể bị trục xuất (kiểm tra 2026-12-25).",
+    "ko": "2027 최저시급 10,700원·월 2,236,300원(209시간) · 주 15시간 이상 주휴수당 · 무허가 취업은 강제퇴거 대상 (2026-12-25 확인)."
    },
    "kw": [
     "part-time",
@@ -2732,10 +2732,10 @@ window.KP_GENUI = {
     "ko": "ARC와 학교 확인서 후에 열려요 — D-4 어학연수·방문학생은 6개월 경과도 필요"
    },
    "verify": {
-    "en": "Apply before your first shift; permission is tied to the workplace, job and hours; delivery and construction are not allowed (checked 2026-12-24).",
-    "zh": "第一次上班前申请；许可绑定工作地、工种、时数；送外卖和建筑工地不允许（2026-12-24）。",
-    "vi": "Nộp trước buổi làm đầu; giấy phép gắn với nơi làm, công việc và số giờ; không được giao hàng và xây dựng (kiểm tra 2026-12-24).",
-    "ko": "첫 출근 전 신청 · 허가는 사업장·업무·시간에 묶임 · 배달·건설업 불가 (2026-12-24 확인)."
+    "en": "Apply before your first shift; permission is tied to the workplace, job and hours; delivery and construction are not allowed (checked 2026-12-25).",
+    "zh": "第一次上班前申请；许可绑定工作地、工种、时数；送外卖和建筑工地不允许（2026-12-25）。",
+    "vi": "Nộp trước buổi làm đầu; giấy phép gắn với nơi làm, công việc và số giờ; không được giao hàng và xây dựng (kiểm tra 2026-12-25).",
+    "ko": "첫 출근 전 신청 · 허가는 사업장·업무·시간에 묶임 · 배달·건설업 불가 (2026-12-25 확인)."
    },
    "kw": [
     "work permit",
@@ -2802,10 +2802,10 @@ window.KP_GENUI = {
     "ko": "ARC를 받은 뒤 체류자격 밖 활동을 시작하기 전에"
    },
    "verify": {
-    "en": "Processing is usually about 14 days; permission is limited to the stated workplace and job (checked 2026-12-24).",
-    "zh": "处理约 14 天；许可限于写明的工作地和工种（2026-12-24）。",
-    "vi": "Xử lý khoảng 14 ngày; giấy phép giới hạn ở nơi làm và công việc ghi trên đơn (kiểm tra 2026-12-24).",
-    "ko": "처리 기간 보통 14일 이내 · 허가서에 적힌 사업장·업무에만 유효 (2026-12-24 확인)."
+    "en": "Processing is usually about 14 days; permission is limited to the stated workplace and job (checked 2026-12-25).",
+    "zh": "处理约 14 天；许可限于写明的工作地和工种（2026-12-25）。",
+    "vi": "Xử lý khoảng 14 ngày; giấy phép giới hạn ở nơi làm và công việc ghi trên đơn (kiểm tra 2026-12-25).",
+    "ko": "처리 기간 보통 14일 이내 · 허가서에 적힌 사업장·업무에만 유효 (2026-12-25 확인)."
    },
    "kw": [
     "activity permit",
@@ -2912,10 +2912,10 @@ window.KP_GENUI = {
     "ko": "주 15시간 미만은 주휴수당이 없어요. Tools의 ‘알바 급여’로 계산해 보세요."
    },
    "verify": {
-    "en": "Based on the Labour Standards Act; some small workplaces may have special rules — keep your schedule and payslips (checked 2026-12-24).",
-    "zh": "依据劳动基准法；个别小规模工作场所可能有特别规定 — 保存排班表和工资单（2026-12-24）。",
-    "vi": "Theo Luật Tiêu chuẩn lao động; vài nơi làm việc nhỏ có thể có quy định riêng — giữ lịch làm và phiếu lương (kiểm tra 2026-12-24).",
-    "ko": "근로기준법 기준이며 일부 소규모 사업장은 특례가 있을 수 있어요 — 근무표·급여명세서를 보관하세요 (2026-12-24 확인)."
+    "en": "Based on the Labour Standards Act; some small workplaces may have special rules — keep your schedule and payslips (checked 2026-12-25).",
+    "zh": "依据劳动基准法；个别小规模工作场所可能有特别规定 — 保存排班表和工资单（2026-12-25）。",
+    "vi": "Theo Luật Tiêu chuẩn lao động; vài nơi làm việc nhỏ có thể có quy định riêng — giữ lịch làm và phiếu lương (kiểm tra 2026-12-25).",
+    "ko": "근로기준법 기준이며 일부 소규모 사업장은 특례가 있을 수 있어요 — 근무표·급여명세서를 보관하세요 (2026-12-25 확인)."
    },
    "kw": [
     "weekly holiday",
@@ -2965,10 +2965,10 @@ window.KP_GENUI = {
     "ko": "계약서·급여명세서·근무표를 보관하고, 임금 체불이 있으면 그만두기 전에 먼저 전화하세요."
    },
    "verify": {
-    "en": "1350 is a paid call, weekdays 09:00–18:00 with English and Chinese support; 1577-0071 runs 365 days 09:00–18:00 (checked 2026-12-24).",
-    "zh": "1350 是付费电话，工作日 09:00–18:00，有英中文；1577-0071 全年 365 天 09:00–18:00（2026-12-24）。",
-    "vi": "1350 là cuộc gọi tính phí, ngày thường 09:00–18:00, có tiếng Anh/Trung; 1577-0071 hoạt động 365 ngày 09:00–18:00 (kiểm tra 2026-12-24).",
-    "ko": "1350은 유료, 평일 09:00~18:00, 영어·중국어 상담 가능 · 1577-0071은 365일 09:00~18:00 (2026-12-24 확인)."
+    "en": "1350 is a paid call, weekdays 09:00–18:00 with English and Chinese support; 1577-0071 runs 365 days 09:00–18:00 (checked 2026-12-25).",
+    "zh": "1350 是付费电话，工作日 09:00–18:00，有英中文；1577-0071 全年 365 天 09:00–18:00（2026-12-25）。",
+    "vi": "1350 là cuộc gọi tính phí, ngày thường 09:00–18:00, có tiếng Anh/Trung; 1577-0071 hoạt động 365 ngày 09:00–18:00 (kiểm tra 2026-12-25).",
+    "ko": "1350은 유료, 평일 09:00~18:00, 영어·중국어 상담 가능 · 1577-0071은 365일 09:00~18:00 (2026-12-25 확인)."
    },
    "kw": [
     "1350",
@@ -3032,10 +3032,10 @@ window.KP_GENUI = {
     "ko": "SEOUL_Secure는 아이디·비밀번호 모두 seoul — 공공 와이파이에서 은행·결제는 피하고, 지도는 데이터 eSIM으로 쓰세요."
    },
    "verify": {
-    "en": "Coverage and SSIDs differ by city and district; signal is weak inside some buildings (checked 2026-12-24).",
-    "zh": "覆盖和网络名因城市、区而异；部分建筑内信号弱（2026-12-24）。",
-    "vi": "Độ phủ và tên mạng khác theo thành phố, quận; trong một số tòa nhà sóng yếu (kiểm tra 2026-12-24).",
-    "ko": "설치 장소·네트워크 이름은 도시·구청별로 다르고, 일부 건물 안은 신호가 약해요 (2026-12-24 확인)."
+    "en": "Coverage and SSIDs differ by city and district; signal is weak inside some buildings (checked 2026-12-25).",
+    "zh": "覆盖和网络名因城市、区而异；部分建筑内信号弱（2026-12-25）。",
+    "vi": "Độ phủ và tên mạng khác theo thành phố, quận; trong một số tòa nhà sóng yếu (kiểm tra 2026-12-25).",
+    "ko": "설치 장소·네트워크 이름은 도시·구청별로 다르고, 일부 건물 안은 신호가 약해요 (2026-12-25 확인)."
    },
    "kw": [
     "wifi",
@@ -3079,10 +3079,10 @@ window.KP_GENUI = {
     "ko": "데이터 전용 eSIM은 문자를 못 받아요 — 은행·앱 인증 문자용으로 본국 유심을 살려 두세요."
    },
    "verify": {
-    "en": "eSIM support depends on your phone model and carrier; airport SIM counters also sell travel SIMs with a passport (checked 2026-12-24).",
-    "zh": "eSIM 支持看手机型号和运营商；机场 SIM 柜台也可用护照买旅行卡（2026-12-24）。",
-    "vi": "Hỗ trợ eSIM tùy mẫu điện thoại và nhà mạng; quầy SIM sân bay cũng bán SIM du lịch bằng hộ chiếu (kiểm tra 2026-12-24).",
-    "ko": "eSIM 지원 여부는 휴대폰 기종·통신사별로 다르고, 공항 SIM 부스에서 여권으로 여행용 유심을 살 수 있어요 (2026-12-24 확인)."
+    "en": "eSIM support depends on your phone model and carrier; airport SIM counters also sell travel SIMs with a passport (checked 2026-12-25).",
+    "zh": "eSIM 支持看手机型号和运营商；机场 SIM 柜台也可用护照买旅行卡（2026-12-25）。",
+    "vi": "Hỗ trợ eSIM tùy mẫu điện thoại và nhà mạng; quầy SIM sân bay cũng bán SIM du lịch bằng hộ chiếu (kiểm tra 2026-12-25).",
+    "ko": "eSIM 지원 여부는 휴대폰 기종·통신사별로 다르고, 공항 SIM 부스에서 여권으로 여행용 유심을 살 수 있어요 (2026-12-25 확인)."
    },
    "kw": [
     "esim",
@@ -3129,10 +3129,10 @@ window.KP_GENUI = {
     "ko": "아직 개통이 부담되면 본국 유심으로 문자를 받고 데이터 eSIM을 쓰세요. 1330·1345는 한국 번호 없이도 전화됩니다."
    },
    "verify": {
-    "en": "Carriers and shops differ; prepaid plans registered with a passport usually cannot pass Korean identity checks (checked 2026-12-24).",
-    "zh": "各运营商、门店要求不同；用护照登记的预付费号码通常无法通过韩国身份验证（2026-12-24）。",
-    "vi": "Nhà mạng và cửa hàng khác nhau; số trả trước đăng ký bằng hộ chiếu thường không qua được xác minh danh tính Hàn (kiểm tra 2026-12-24).",
-    "ko": "통신사·대리점별로 달라요. 여권으로 등록한 선불 번호는 한국 본인인증을 통과하지 못하는 경우가 많아요 (2026-12-24 확인)."
+    "en": "Carriers and shops differ; prepaid plans registered with a passport usually cannot pass Korean identity checks (checked 2026-12-25).",
+    "zh": "各运营商、门店要求不同；用护照登记的预付费号码通常无法通过韩国身份验证（2026-12-25）。",
+    "vi": "Nhà mạng và cửa hàng khác nhau; số trả trước đăng ký bằng hộ chiếu thường không qua được xác minh danh tính Hàn (kiểm tra 2026-12-25).",
+    "ko": "통신사·대리점별로 달라요. 여권으로 등록한 선불 번호는 한국 본인인증을 통과하지 못하는 경우가 많아요 (2026-12-25 확인)."
    },
    "kw": [
     "phone",
@@ -3187,10 +3187,10 @@ window.KP_GENUI = {
     "ko": "ARC와 본인 명의 한국 번호가 모두 있으면 열려요"
    },
    "verify": {
-    "en": "Each app and carrier supports different verification methods — try the alternative route the app offers (checked 2026-12-24).",
-    "zh": "各 App、运营商支持的验证方式不同 — 先试 App 提供的替代验证（2026-12-24）。",
-    "vi": "Mỗi app và nhà mạng hỗ trợ cách xác minh khác nhau — thử phương án thay thế app đưa ra (kiểm tra 2026-12-24).",
-    "ko": "앱·통신사별로 지원 방식이 달라요 — 앱이 제공하는 대체 인증을 먼저 시도해 보세요 (2026-12-24 확인)."
+    "en": "Each app and carrier supports different verification methods — try the alternative route the app offers (checked 2026-12-25).",
+    "zh": "各 App、运营商支持的验证方式不同 — 先试 App 提供的替代验证（2026-12-25）。",
+    "vi": "Mỗi app và nhà mạng hỗ trợ cách xác minh khác nhau — thử phương án thay thế app đưa ra (kiểm tra 2026-12-25).",
+    "ko": "앱·통신사별로 지원 방식이 달라요 — 앱이 제공하는 대체 인증을 먼저 시도해 보세요 (2026-12-25 확인)."
    },
    "kw": [
     "pass",

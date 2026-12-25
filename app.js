@@ -141,6 +141,7 @@
     });
   }
   function L(obj) { return obj ? (obj[S.lang] || obj.en || obj.ko || '') : ''; }
+  function exText(v) { return (v && typeof v === 'object') ? L(v) : v; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function todayStart() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
@@ -584,7 +585,7 @@ function renderTools() {
     var ls = (c.langs || []).filter(function (l) { return l !== 'ko'; }).map(function (l) { return l === 'en' ? 'EN' : l === 'zh' ? '中文' : l === 'vi' ? 'VI' : l; });
     if (ls.length) b.push('<span class="b b-mut">' + iconSvg('globe', 11) + esc(ls.join(' · ')) + (c.langs.indexOf('ko') >= 0 ? ' · KO' : '') + '</span>');
     else b.push('<span class="b b-mut">' + esc(t('guide.koOnly')) + '</span>');
-    b.push('<span class="b b-mut">' + iconSvg('check', 11) + esc(compact ? '2026-12-24' : t('common.verified')) + '</span>');
+    b.push('<span class="b b-mut">' + iconSvg('check', 11) + esc(compact ? '2026-12-25' : t('common.verified')) + '</span>');
     return b.join('');
   }
   function guideCard(c) {
@@ -856,7 +857,7 @@ function renderTools() {
     var body = '<div class="gc-badges" style="margin-top:0"><span class="badge ' + (n.tag === 'important' ? 'imp' : 'inf') + '">' + esc(t(n.tag === 'important' ? 'badge.important' : 'badge.info')) + '</span><span class="b b-mut">' + iconSvg('check', 11) + esc(t('common.verified')) + '</span></div>'
       + '<h3 style="font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin:10px 0 8px">' + esc(L(n.title)) + '</h3>'
       + '<p style="font-size:13.5px;line-height:1.65;margin:0 0 12px">' + esc(L(n.body)) + '</p>'
-      + '<div class="sheet-sub" style="margin-bottom:10px">' + esc(t('notice.source')) + ': ' + esc(L(D.src[n.srcKey])) + ' · ' + esc(t('notice.checked')) + ' 2026-12-24</div>'
+      + '<div class="sheet-sub" style="margin-bottom:10px">' + esc(t('notice.source')) + ': ' + esc(L(D.src[n.srcKey])) + ' · ' + esc(t('notice.checked')) + ' 2026-12-25</div>'
       + '<a class="btn btn-pri btn-block" href="' + esc(n.srcUrl) + '" target="_blank" rel="noopener"><span>' + esc(t('notice.open')) + '</span>' + arrowSvg + '</a>';
     showSheet('notice', t('home.news'), body);
   }
@@ -2312,7 +2313,12 @@ function renderTools() {
     return arr.length ? arr[0] : null;
   }
   function radarHomeHtml() {
-    var it = radarTop();
+    /* v7.1 — default state (no radar dates entered yet): show the calm "add dates" prompt instead of the
+       red NHIS day-25 alert. Date maths is unchanged; once any date is saved (or NHIS marked paid) the
+       strip picks the most urgent item exactly as before. */
+    var r0 = v7State().radar;
+    var engaged = !!(r0.arcExpiry || r0.moveIn || r0.travel || r0.nhisDone);
+    var it = engaged ? radarTop() : null;
     if (!it) {
       return '<button type="button" class="v7-rs is-empty" id="v7RadarStrip" data-act="v7-radar-open">'
         + '<span class="v7-rs-dot"></span><span class="v7-rs-lbl">' + esc(t('v7.radar.label')) + '</span>'
@@ -2393,7 +2399,7 @@ function renderTools() {
     for (var f = 0; f < ea.fields.length; f++) {
       var fl = ea.fields[f];
       h += '<div class="v7-field"><div class="v7-field-ko">' + esc(fl.ko) + '</div><div class="v7-field-mean">' + esc(L(fl.mean)) + '</div>'
-        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(fl.ex) + '</div></div>';
+        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(exText(fl.ex)) + '</div></div>';
     }
     h += '</div></section>';
     /* 5 — mistakes */
@@ -2453,7 +2459,7 @@ function renderTools() {
     for (i = 0; i < f.fields.length; i++) {
       var fl = f.fields[i];
       h += '<div class="v7-field"><div class="v7-field-ko">' + esc(fl.ko) + '</div><div class="v7-field-mean">' + esc(L(fl.mean)) + '</div>'
-        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(fl.ex) + '</div></div>';
+        + '<div class="v7-field-ex"><span>' + esc(t('v7.ea.fields.ex')) + '</span> ' + esc(exText(fl.ex)) + '</div></div>';
     }
     h += '</div></section>';
     /* 3 — show at the counter (big Korean + TTS) */

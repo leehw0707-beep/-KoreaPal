@@ -3,7 +3,15 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
-**v7 — the Top 3 killer upgrades (cache `koreapal-v7.0.0`).**
+**v7.1 (cache `koreapal-v7.1.0`) — ZH real-use bug fixes + a CNY-payment guide card.**
+- `a11y.skip` now translated in EN / ZH / VI / KO (no raw key in the skip link).
+- WOWPASS ZH prepaid-card wording corrected to `预付卡` (was a mistyped character).
+- e-Arrival “Save to My Pocket” no longer mixes English: ZH `保存到我的口袋`, VI `Lưu vào Ví của tôi`; GenUI `My Pocket` leaks in ZH/VI/KO fixed.
+- e-Arrival field examples per language: ZH `中国 / +86 138 0013 8000`, EN `United States / +1 202 555 0123`, VI `Việt Nam / +84 90 123 4567` (plus localized purpose/occupation examples).
+- All “verified / checked” dates unified to `2026-12-25` (i18n, 31 guide cards, 45 GenUI notes, notice sheet).
+- **New Guide card — `Alipay+ · WeChat Pay · UnionPay`** in Guides › Money (and Unified Search: 알리페이 / 위챗페이 / 은련 / Alipay / WeChat / 支付宝 / 微信 / 银联). Covers where they work (ZeroPay & Alipay+ shops, convenience stores, Olive Young, department stores, duty-free, Seoul taxis; UnionPay cards & ATMs) and the limits (small restaurants, markets, stalls, cash-only T-money top-up machines, app settings / exchange rate / fees). Sources: VisitKorea Mobile Pay (vcontsId=228311), Alipay+ Dec 2025 Korea briefing, UnionPay cardholder page for Korea — checked 2026-12-25.
+
+**v7 — the Top 3 killer upgrades (cache used: `koreapal-v7.0.0`).**
 1. **e-Arrival Card — 3-minute pack** — 30-second exemption checker (ARC / valid K-ETA / crew / none → Required),
    D-3 submission-window + 72-hour validity helper (arrival date → submit-from date, saved to My Pocket D-days),
    offline 4-item prep checklist, 13-field plain-language guide, top mistakes, a prominent 4-language
@@ -110,7 +118,7 @@ python3 -m http.server 8099
 - `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (45-item matrix × 4 languages, UI strings, 72h plan templates, short visa labels `vs.*` + `v.h1`), `data/v7.js` (e-Arrival fields/mistakes/checklist, Paper Decoder 4 forms, v7 search entries — all 4 languages)
 - `functions/api/qa.js`, `functions/api/admin/qa.js` (Pages Functions)
 - `migrations/0001_qa.sql`
-- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v7.0.0`)
+- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v7.1.0`)
 - `icons/`, `fonts/` (Inter / Inter Tight, self-hosted)
 - `og-koreapal-1200x630.png` — Open Graph share thumbnail
 
