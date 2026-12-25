@@ -387,7 +387,7 @@ window.KP_GENUI = {
    "ko": "이 비자(체류자격)로는 할 수 없어요"
   },
   "hs.phone": {
-   "en": "Number",
+   "en": "Phone",
    "zh": "号码",
    "vi": "Số ĐT",
    "ko": "번호"

@@ -8,7 +8,8 @@ Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiến
 - **Korean admin terms glossed in EN / VI** — `주민센터 (neighborhood community center)` / `주민센터 (trung tâm hành chính phường)` and `관리실 (building management office)` across situation plans, items, Paper Decoder (address change) and the Gov24 card; VI `ban quản lý tòa nhà` unified.
 - **EN wording** — “Moved home?” → “Moving home?” (situation plan + Paper Decoder).
 - **Unified search false positive fixed** — Latin queries now match at word boundaries (`gPhrase`), so `e-Arrival` no longer returns NAVER Map (“live arrival times”), `ARC` no longer hits “search”, `SIM` no longer hits “simple”; CJK and Vietnamese queries still match.
-- **VI clipping & phrasing** — toggle label `hs.bank` → `TK` (`TK · Không` fits), day chip “Trên 90 ngày” fits (`.genui-grid4 .genui-chip` padding 6→4 px), guide search placeholder shortened to “Tìm trong 31 liên kết (vd: ARC, bản đồ)”, and `tool.big` Chữ lớn · `tool.wage` Lương làm thêm · `big.title` Cho họ xem câu tiếng Hàn · `big.customKoPh` …muốn cho họ xem.
+- **Toggle chips fit in every state** — VI `hs.bank` → `TK` (`TK · Không`), EN `hs.phone` “Number” → “Phone” (`Phone · Yes` no longer clipped when the tick shows); `.g-toggle` padding 4→3 px, gap 4→2 px; day chip “Trên 90 ngày” fits (`.genui-grid4 .genui-chip` padding 6→4 px).
+- **VI phrasing** — guide search placeholder shortened to “Tìm trong 31 liên kết (vd: ARC, bản đồ)”, and `tool.big` Chữ lớn · `tool.wage` Lương làm thêm · `big.title` Cho họ xem câu tiếng Hàn · `big.customKoPh` …muốn cho họ xem.
 - `sw.js` cache bumped to `koreapal-v7.3.0`; i18n keys stay 578 × 4; banned words 0. (Q&A board verified date stays 2026-12-24 until D1 is updated with `ADMIN_TOKEN`.)
 
 **v7.2 (cache `koreapal-v7.2.0`) — “📲 Add to Home Screen” (PWA install nudge) in EN / ZH / VI / KO.**
