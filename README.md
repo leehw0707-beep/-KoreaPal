@@ -3,6 +3,14 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
+**v7.3 (cache `koreapal-v7.3.0`) — EN · VI real-use polish (final 4-language pass before Thai).**
+- **Substitute-holiday duplicate removed (EN/ZH/VI/KO)** — holiday rows no longer append a second “Substitute / 替代 / Nghỉ bù / 대체” badge, because the `hol.n.*Sub` names already carry it (and 9.16 Chuseok is a regular holiday day, not a substitute day).
+- **Korean admin terms glossed in EN / VI** — `주민센터 (neighborhood community center)` / `주민센터 (trung tâm hành chính phường)` and `관리실 (building management office)` across situation plans, items, Paper Decoder (address change) and the Gov24 card; VI `ban quản lý tòa nhà` unified.
+- **EN wording** — “Moved home?” → “Moving home?” (situation plan + Paper Decoder).
+- **Unified search false positive fixed** — Latin queries now match at word boundaries (`gPhrase`), so `e-Arrival` no longer returns NAVER Map (“live arrival times”), `ARC` no longer hits “search”, `SIM` no longer hits “simple”; CJK and Vietnamese queries still match.
+- **VI clipping & phrasing** — toggle label `hs.bank` → `TK` (`TK · Không` fits), day chip “Trên 90 ngày” fits (`.genui-grid4 .genui-chip` padding 6→4 px), guide search placeholder shortened to “Tìm trong 31 liên kết (vd: ARC, bản đồ)”, and `tool.big` Chữ lớn · `tool.wage` Lương làm thêm · `big.title` Cho họ xem câu tiếng Hàn · `big.customKoPh` …muốn cho họ xem.
+- `sw.js` cache bumped to `koreapal-v7.3.0`; i18n keys stay 578 × 4; banned words 0. (Q&A board verified date stays 2026-12-24 until D1 is updated with `ADMIN_TOKEN`.)
+
 **v7.2 (cache `koreapal-v7.2.0`) — “📲 Add to Home Screen” (PWA install nudge) in EN / ZH / VI / KO.**
 - **My Pocket tab, top 1-row card** — `📲 Add to Home Screen` / `📲 添加到主屏幕` / `📲 Thêm vào màn hình chính` / `📲 홈 화면에 추가` + one-line subtitle (“open it offline from your home screen icon”). The Home 3-block layout is untouched.
 - **Auto-hides** when already installed / opened as an app (`display-mode: standalone` or `navigator.standalone === true`), and after install (`appinstalled` → card disappears + thank-you toast).
@@ -125,7 +133,7 @@ python3 -m http.server 8099
 - `data/i18n.js`, `data/cards.js`, `data/cards.json`, `data/qa-seed.js`, `data/genui.js` (45-item matrix × 4 languages, UI strings, 72h plan templates, short visa labels `vs.*` + `v.h1`), `data/v7.js` (e-Arrival fields/mistakes/checklist, Paper Decoder 4 forms, v7 search entries — all 4 languages)
 - `functions/api/qa.js`, `functions/api/admin/qa.js` (Pages Functions)
 - `migrations/0001_qa.sql`
-- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v7.1.0`)
+- `manifest.webmanifest`, `sw.js` (network-first service worker, offline fallback, cache `koreapal-v7.3.0`)
 - `icons/`, `fonts/` (Inter / Inter Tight, self-hosted)
 - `og-koreapal-1200x630.png` — Open Graph share thumbnail
 

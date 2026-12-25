@@ -401,7 +401,7 @@ window.KP_GENUI = {
   "hs.bank": {
    "en": "Bank",
    "zh": "账户",
-   "vi": "Ngân hàng",
+   "vi": "TK",
    "ko": "계좌"
   },
   "need.permit": {
@@ -647,9 +647,9 @@ window.KP_GENUI = {
    "ko": "NHIS 가입 여부를 확인하세요(033-811-2000) — 가입되면 병원에서 ARC를 보여 주고 본인부담금만 내면 됩니다."
   },
   "address-change": {
-   "en": "Moved home? Report the new address within 15 days at the 주민센터 or on HiKorea — late reports can be fined.",
+   "en": "Moving home? Report the new address within 15 days at the 주민센터 (neighborhood community center) or on HiKorea — late reports can be fined.",
    "zh": "搬家后 15 天内到居民中心或 HiKorea 申报新住址（迁入申报）— 逾期可能罚款。",
-   "vi": "Chuyển nhà? Khai báo địa chỉ mới trong 15 ngày tại 주민센터 hoặc HiKorea — muộn có thể bị phạt.",
+   "vi": "Chuyển nhà? Khai báo địa chỉ mới trong 15 ngày tại 주민센터 (trung tâm hành chính phường) hoặc HiKorea — muộn có thể bị phạt.",
    "ko": "이사했으면 15일 이내 주민센터·HiKorea에서 체류지 변경(전입신고) — 늦으면 과태료 대상."
   },
   "fallback-pocket": {
@@ -2387,9 +2387,9 @@ window.KP_GENUI = {
     "ko": "전입신고 (체류지 변경)"
    },
    "desc": {
-    "en": "If you move, report the new address within 15 days at the 주민센터, immigration office or on HiKorea — free.",
+    "en": "If you move, report the new address within 15 days at the 주민센터 (neighborhood community center), immigration office or on HiKorea — free.",
     "zh": "搬家后 15 天内到居民中心、出入境或 HiKorea 申报新地址 — 免费。",
-    "vi": "Nếu chuyển nhà, khai báo địa chỉ mới trong 15 ngày tại 주민센터, cơ quan xuất nhập cảnh hoặc HiKorea — miễn phí.",
+    "vi": "Nếu chuyển nhà, khai báo địa chỉ mới trong 15 ngày tại 주민센터 (trung tâm hành chính phường), cơ quan xuất nhập cảnh hoặc HiKorea — miễn phí.",
     "ko": "이사하면 15일 이내 주민센터·출입국·HiKorea에서 새 주소를 신고해요 — 무료."
    },
    "wa": {
@@ -2523,9 +2523,9 @@ window.KP_GENUI = {
     "ko": "돈을 내기 전에: 건물주 확인, 주변 시세와 보증금 비교, 모든 결제 영수증 받기, 계약서 보관."
    },
    "wa": {
-    "en": "After moving in with an ARC, do the 주민센터 paperwork (address report and date-stamp) so the deposit is protected — ask 1345 or the Global Seoul Center if unsure.",
+    "en": "After moving in with an ARC, go to the 주민센터 (neighborhood community center) for the address report and date-stamp so the deposit is protected — ask 1345 or the Global Seoul Center if unsure.",
     "zh": "拿到 ARC 入住后，去居民中心办住址申报和日期确认以保护押金 — 不懂就问 1345 或 Global Seoul Center。",
-    "vi": "Sau khi vào ở với ARC, làm thủ tục tại 주민센터 (khai báo địa chỉ, đóng dấu ngày) để bảo vệ tiền cọc — hỏi 1345 hoặc Global Seoul Center nếu chưa rõ.",
+    "vi": "Sau khi vào ở với ARC, làm thủ tục tại 주민센터 (trung tâm hành chính phường) — khai báo địa chỉ, đóng dấu ngày — để bảo vệ tiền cọc; hỏi 1345 hoặc Global Seoul Center nếu chưa rõ.",
     "ko": "ARC가 있는 상태로 입주하면 주민센터에서 전입신고·확정일자를 챙겨 보증금을 보호하세요. 모르겠으면 1345·Global Seoul Center에 문의."
    },
    "verify": {
@@ -2582,9 +2582,9 @@ window.KP_GENUI = {
     "ko": "일반 쓰레기는 구청 종량제 봉투에 담고, 캔·병·종이·플라스틱을 요일별로 분리해요."
    },
    "wa": {
-    "en": "Buy the bag at a convenience store; ask your landlord or 관리실 for the pickup days and spot — rules and fines differ by district.",
+    "en": "Buy the bag at a convenience store; ask your landlord or 관리실 (building management office) for the pickup days and spot — rules and fines differ by district.",
     "zh": "在便利店买垃圾袋；向房东或管理处问清投放日和地点 — 规定和罚款各区不同。",
-    "vi": "Mua túi ở cửa hàng tiện lợi; hỏi chủ nhà hoặc ban quản lý ngày và nơi bỏ — quy định và phạt khác theo quận.",
+    "vi": "Mua túi ở cửa hàng tiện lợi; hỏi chủ nhà hoặc ban quản lý tòa nhà về ngày và nơi bỏ — quy định và phạt khác theo quận.",
     "ko": "편의점에서 봉투를 사고, 배출 요일·장소는 집주인·관리실에 물어보세요. 규정·과태료는 지자체별로 다릅니다."
    },
    "verify": {

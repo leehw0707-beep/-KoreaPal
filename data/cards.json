@@ -721,9 +721,9 @@
     "ko": "전입신고·각종 증명서 발급"
    },
    "desc": {
-    "en": "The government one-stop portal. Report a new address after moving (전입신고) and get official certificates. Online steps usually need Korean ID verification — your local 주민센터 office can help in person.",
+    "en": "The government one-stop portal. Report a new address after moving (전입신고) and get official certificates. Online steps usually need Korean ID verification — your local 주민센터 (neighborhood community center) can help in person.",
     "zh": "韩国政府一站式门户。搬家后申报新地址（전입신고）并开具各类证明。网上办理通常需要韩国身份认证，也可到当地주민센터现场办理。",
-    "vi": "Cổng dịch vụ công một cửa của Chính phủ. Khai báo địa chỉ mới sau khi chuyển nhà (전입신고) và xin giấy tờ. Thủ tục trực tuyến thường cần xác thực danh tính Hàn Quốc — có thể đến 주민센터 địa phương.",
+    "vi": "Cổng dịch vụ công một cửa của Chính phủ. Khai báo địa chỉ mới sau khi chuyển nhà (전입신고) và xin giấy tờ. Thủ tục trực tuyến thường cần xác thực danh tính Hàn Quốc — có thể đến 주민센터 (trung tâm hành chính phường) địa phương.",
     "ko": "정부24 원스톱 포털. 이사 후 전입신고와 각종 증명서 발급을 할 수 있어요. 온라인 신청은 보통 본인인증이 필요하고, 동 주민센터에서도 도와줘요."
    },
    "guideCats": [

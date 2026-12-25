@@ -1094,7 +1094,7 @@ function renderTools() {
       var isNext = nh && nh.date === hh.date;
       var d = parseISO(hh.date);
       return '<div class="hol-row' + (isNext ? ' is-next' : '') + '"><div class="hol-date"><b>' + (d.getMonth() + 1) + '.' + d.getDate() + '</b><span>' + esc(fmtWeekday(hh.date)) + '</span></div>'
-        + '<div class="hol-name">' + esc(t(hh.k)) + (/Sub$/.test(hh.k) ? ' <span class="b b-mut">' + esc(t('hol.substitute')) + '</span>' : '') + '</div></div>';
+        + '<div class="hol-name">' + esc(t(hh.k)) + '</div></div>';
     }).join('');
     body += '<div class="sheet-sub" style="margin-top:12px">' + esc(t('hol.note')) + '</div>';
     showSheet('holidays', t('hol.title'), body);
@@ -1664,8 +1664,8 @@ function renderTools() {
       var c = C.cards[i];
       var hay = [c.id, c.name, c.sub && c.sub.en, c.sub && c.sub[S.lang], c.desc && c.desc.en, c.desc && c.desc[S.lang], (c.langs || []).join(' ')].join(' ');
       var hn = gNorm(hay), nn = gNorm(c.name), sc = 0;
-      if (nn.indexOf(qn) >= 0) sc = 100;
-      else if (hn.indexOf(qn) >= 0) sc = 60;
+      if (gPhrase(nn, qn)) sc = 100;
+      else if (gPhrase(hn, qn)) sc = 60;
       else { var ss = gTokScore(qn, nn); if (ss >= 60) sc = ss; }
       if (sc) out.push({ c: c, sc: sc });
     }
@@ -1677,7 +1677,7 @@ function renderTools() {
     var rows = qaRows(), out = [];
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      if (gNorm([r.q, r.a, r.cat].join(' ')).indexOf(qn) >= 0) out.push(r);
+      if (gPhrase(gNorm([r.q, r.a, r.cat].join(' ')), qn)) out.push(r);
     }
     return out;
   }
@@ -1827,6 +1827,13 @@ function renderTools() {
     return s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
   }
   function gIsCjk(t) { return /^[\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff]+$/.test(t || ''); }
+  /* phrase match: CJK queries match anywhere; Latin queries must start at a word boundary
+     ("e arrival" must not hit "live arrival", "arc" must not hit "search") */
+  function gPhrase(h, q) {
+    if (!q || h.indexOf(q) < 0) return false;
+    if (!/^[a-z0-9 ]+$/.test(q)) return true;
+    return (' ' + h).indexOf(' ' + q) >= 0;
+  }
   function gLevenshtein(a, b) {
     if (a === b) return 0;
     if (Math.abs(a.length - b.length) > 2) return 9;
@@ -2745,8 +2752,8 @@ function renderTools() {
       var s = list[i], ttl = gL(s.title);
       var hay = [s.id, s.title && s.title.en, s.title && s.title[S.lang], s.sub && s.sub.en, s.sub && s.sub[S.lang], (s.kw || []).join(' ')].join(' ');
       var hn = gNorm(hay), nn = gNorm(ttl), sc = 0;
-      if (nn.indexOf(qn) >= 0) sc = 110;
-      else if (hn.indexOf(qn) >= 0) sc = 70;
+      if (gPhrase(nn, qn)) sc = 110;
+      else if (gPhrase(hn, qn)) sc = 70;
       else { var ss = gTokScore(qn, nn); if (ss >= 60) sc = ss; }
       if (sc) out.push({ s: s, sc: sc });
     }
