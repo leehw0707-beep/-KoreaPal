@@ -16,6 +16,41 @@
   var LANGCODE = { en: 'EN', zh: '中文', vi: 'VI', ko: '한국어' };
   var TABS = ['home', 'tools', 'guides', 'pocket', 'sos'];
 
+  /* ---------------- PWA add to Home Screen (v7.2) ---------------- */
+  var PWA = { deferred: null, installed: false, standalone: false };
+  function pwaStandalone() {
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function pwaUA() { return String(navigator.userAgent || ''); }
+  function pwaInApp() {
+    return /KAKAOTALK|MicroMessenger|WeChat|Line\/|Instagram|FBAN|FBAV|FB_IAB|FBIOS|Twitter|TikTok|BytedanceWebview|musical_ly|Snapchat|NAVER\(inapp/i.test(pwaUA());
+  }
+  function pwaIOS() {
+    var ua = pwaUA();
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    return /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1; /* iPadOS 13+ reports as Mac */
+  }
+  function pwaHidden() { return PWA.standalone || PWA.installed; }
+  PWA.standalone = pwaStandalone();
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    PWA.deferred = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    PWA.deferred = null; PWA.installed = true;
+    if (sheetType === 'pwa') closeSheet();
+    if (S.tab === 'pocket') renderPocket();
+    toast(t('pwa.toast.installed'));
+  });
+  try {
+    var pwaMQ = window.matchMedia && window.matchMedia('(display-mode: standalone)');
+    if (pwaMQ && pwaMQ.addEventListener) pwaMQ.addEventListener('change', function () {
+      PWA.standalone = pwaStandalone();
+      if (S.tab === 'pocket') renderPocket();
+    });
+  } catch (e) {}
+
   /* ---------------- state ---------------- */
   /* My Status — ONE object drives GenUI cards, guides order, Q&A default chip and the checklist.
      visa: d4 (D-2/D-4 student) · e9 (E-9/E-7) · h1 (H-1 working holiday) · tour · other */
@@ -195,6 +230,8 @@ var ICONS = {
   lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>',
   globe: '<circle cx="12" cy="12" r="8.8"/><path d="M3.5 12h17M12 3.2c2.5 2.6 3.8 5.6 3.8 8.8s-1.3 6.2-3.8 8.8c-2.5-2.6-3.8-5.6-3.8-8.8S9.5 5.8 12 3.2z"/>',
   phone: '<path d="M5.2 4.6h3l1.4 3.6-1.9 1.2a12.8 12.8 0 0 0 5.9 5.9l1.2-1.9 3.6 1.4v3a1.9 1.9 0 0 1-2.1 1.9A15.6 15.6 0 0 1 3.3 6.7a1.9 1.9 0 0 1 1.9-2.1z" class="ic-fill"/><path d="M5.2 4.6h3l1.4 3.6-1.9 1.2a12.8 12.8 0 0 0 5.9 5.9l1.2-1.9 3.6 1.4v3a1.9 1.9 0 0 1-2.1 1.9A15.6 15.6 0 0 1 3.3 6.7a1.9 1.9 0 0 1 1.9-2.1z"/>',
+  phoneAdd: '<rect x="6" y="2.8" width="12" height="18.4" rx="3"/><path d="M6 16.8h12"/><path d="M12 8v5M9.5 10.5h5"/>',
+
   mapPin: '<path d="M12 21s6.5-5.5 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/>',
   alertCircle: '<circle cx="12" cy="12" r="8.8"/><path d="M12 7.5v5.2"/><circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none"/>',
   alert: '<path d="M12 3.5L2.8 19.8a.9.9 0 0 0 .8 1.4h16.8a.9.9 0 0 0 .8-1.4z" class="ic-fill"/><path d="M12 3.5L2.8 19.8a.9.9 0 0 0 .8 1.4h16.8a.9.9 0 0 0 .8-1.4z"/><path d="M12 9.3v4.8"/><circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/>',
@@ -275,7 +312,7 @@ var TONES = {
   headset: 'sky', translate: 'teal', heart: 'rose', chat: 'teal', siren: 'rose', police: 'rose', flame: 'rose',
   calendar: 'blue', clock: 'amber', holiday: 'rose', lock: 'teal', school: 'amber', house: 'teal', home: 'teal',
   drawer: 'violet', wallet: 'teal', big: 'amber', ruler: 'green', hospital2: 'rose',
-  expand: 'slate', share: 'teal', reset: 'slate', store: 'green', wifi: 'sky', scissors: 'violet'
+  expand: 'slate', share: 'teal', reset: 'slate', store: 'green', wifi: 'sky', scissors: 'violet', phoneAdd: 'teal'
 };
 
 function toneOf(name) { return TONES[name] || 'teal'; }
@@ -634,12 +671,55 @@ function renderTools() {
     s.innerHTML = h;
   }
 
+  /* ---------------- PWA add to Home Screen (v7.2) ---------------- */
+  function pwaCardHtml() {
+    if (pwaHidden()) return '';
+    return '<button type="button" class="pwa-add" id="pwaAddBtn" data-act="pwa-add" aria-label="' + esc(t('pwa.add.title') + ' — ' + t('pwa.add.sub')) + '">'
+      + '<span class="pwa-add-ic" aria-hidden="true">' + iconSvg('phoneAdd', 20) + '</span>'
+      + '<span class="pwa-add-main"><span class="pwa-add-t">' + esc(t('pwa.add.title')) + '</span><span class="pwa-add-s">' + esc(t('pwa.add.sub')) + '</span></span>'
+      + '<span class="pwa-add-go" aria-hidden="true">' + iconSvg('chev', 16) + '</span></button>';
+  }
+  function pwaStepHtml(n, text) {
+    return '<li class="pwa-step"><span class="pwa-step-n" aria-hidden="true">' + n + '</span><span class="pwa-step-x">' + esc(text) + '</span></li>';
+  }
+  function pwaSheetBodyHtml() {
+    var inApp = pwaInApp(), ios = pwaIOS();
+    var touch = ios || /Android|Mobile/i.test(pwaUA());
+    var h = '';
+    if (inApp) h += '<div class="pwa-sheet-warn" role="note"><span class="pwa-sheet-warn-ic">' + iconSvg('alert', 18) + '</span><span>' + esc(t('pwa.sheet.inapp')) + '</span></div>';
+    h += '<div class="pwa-sheet-head">' + esc(t('pwa.sheet.howto')) + '</div><ol class="pwa-steps">';
+    if (ios) h += pwaStepHtml(1, t('pwa.sheet.iosShare')) + pwaStepHtml(2, t('pwa.sheet.iosAdd'));
+    else if (touch) h += pwaStepHtml(1, t('pwa.sheet.menuOpen')) + pwaStepHtml(2, t('pwa.sheet.menuAdd'));
+    else h += pwaStepHtml(1, t('pwa.sheet.desktopMenu')) + pwaStepHtml(2, t('pwa.sheet.desktopInstall'));
+    h += '</ol><div class="pwa-sheet-tip">' + iconSvg('sparkle', 14) + '<span>' + esc(t('pwa.sheet.tip')) + '</span></div>'
+      + '<div class="sheet-foot"><button type="button" class="btn btn-pri" data-act="close-sheet">' + esc(t('pwa.sheet.ok')) + '</button></div>';
+    return h;
+  }
+  function openPwaSheet() { showSheet('pwa', t('pwa.sheet.title'), pwaSheetBodyHtml()); }
+  function pwaAddClick() {
+    PWA.standalone = pwaStandalone();
+    if (pwaHidden()) { if (S.tab === 'pocket') renderPocket(); return; }
+    var ev = PWA.deferred;
+    if (ev && typeof ev.prompt === 'function' && !pwaInApp()) {
+      PWA.deferred = null;
+      try {
+        var r = ev.prompt();
+        if (r && typeof r.then === 'function') r.then(function () { return ev.userChoice; }).catch(function () {});
+      } catch (e) { PWA.deferred = ev; openPwaSheet(); }
+      return;
+    }
+    openPwaSheet();
+  }
+
   /* ---------------- POCKET ---------------- */
   function renderPocket() {
     var s = el('tab-pocket');
     var h = '';
     h += '<div class="sec-head first"><h2 class="sec-title" style="font-size:18px;font-weight:800;letter-spacing:-.02em">' + esc(t('pocket.title')) + '</h2></div>';
     h += '<span class="privacy-pill">' + iconSvg('lock', 13) + '<span>' + esc(t('pocket.private')) + '</span></span>';
+
+    // v7.2 — Add to Home Screen card (auto-hides in standalone / after install)
+    h += pwaCardHtml();
 
     // v7 — Deadline Radar · Paper Decoder · e-Arrival Card (all local, offline)
     h += pocketV7Html();
@@ -2779,6 +2859,7 @@ function renderTools() {
       case 'home-works-toggle': homeWorksAll = !homeWorksAll; var hw = el('homeWorks'); if (hw) hw.innerHTML = homeWorksHtml(); break;
       case 'qa-open-one': openQASheet({ open: lt.getAttribute('data-key'), cat: 'all', query: '' }); break;
       case 'go-pocket-chk': switchTab('pocket'); setTimeout(function () { var c = el('v6Checklist'); if (c) { try { c.scrollIntoView({ block: 'start' }); } catch (e) {} } }, 60); break;
+      case 'pwa-add': pwaAddClick(); break;
       /* ---- v7 actions ---- */
       case 'v7-ea-open': openEArrivalSheet(); break;
       case 'v7-ea-exempt': V7UI.eaExempt = lt.getAttribute('data-v'); v7State().eaExempt = V7UI.eaExempt; save(); v7SheetRefresh(earrivalBodyHtml()); break;

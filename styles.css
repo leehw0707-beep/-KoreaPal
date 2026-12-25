@@ -1395,3 +1395,22 @@ select.field { appearance: none; -webkit-appearance: none; background-image: url
 .v7-prd.t-urgent .v7-dday, .v7-prd.t-bad .v7-dday { background: #FEE2E2; color: #B91C1C; }
 .v7-prd.t-done .v7-dday { background: #EEF2F4; color: #475569; }
 .v7-rs-main b { font-weight: 800; }
+
+/* ---------- v7.2 PWA add to Home Screen ---------- */
+.pwa-add { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 12px 0 2px; padding: 10px 12px; border-radius: 18px; border: 1px solid #BFE5DF; background: linear-gradient(135deg, #E9F8F5 0%, #FFFFFF 72%); box-shadow: var(--shadow-soft); color: var(--ink); transition: transform .12s ease; }
+.pwa-add:active { transform: scale(.99); }
+.pwa-add-ic { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--brand); color: #fff; box-shadow: 0 4px 10px rgba(11, 122, 112, .25); }
+.pwa-add-main { flex: 1; min-width: 0; }
+.pwa-add-t { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+.pwa-add-s { display: block; font-size: 11px; color: var(--ink2); line-height: 1.4; margin-top: 2px; }
+.pwa-add-go { flex: none; color: var(--brand); display: grid; place-items: center; }
+
+.pwa-sheet-warn { display: flex; gap: 9px; align-items: flex-start; padding: 11px 12px; margin-bottom: 12px; border-radius: 14px; background: #FFF4E5; border: 1px solid #FFD9A8; color: #7A4A06; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.pwa-sheet-warn-ic { flex: none; color: #C2740A; margin-top: 1px; }
+.pwa-sheet-head { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: var(--muted); margin: 2px 2px 8px; }
+.pwa-steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pwa-step { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border-radius: 14px; background: #F5F8F9; border: 1px solid var(--line); }
+.pwa-step-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; font-family: var(--font-num); }
+.pwa-step-x { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.pwa-sheet-tip { display: flex; gap: 7px; align-items: center; font-size: 12px; color: var(--brand-700); background: var(--brand-50); border-radius: 12px; padding: 9px 11px; line-height: 1.45; }
+.pwa-sheet-tip .kp-ic { flex: none; }

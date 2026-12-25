@@ -3,6 +3,13 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
 
+**v7.2 (cache `koreapal-v7.2.0`) — “📲 Add to Home Screen” (PWA install nudge) in EN / ZH / VI / KO.**
+- **My Pocket tab, top 1-row card** — `📲 Add to Home Screen` / `📲 添加到主屏幕` / `📲 Thêm vào màn hình chính` / `📲 홈 화면에 추가` + one-line subtitle (“open it offline from your home screen icon”). The Home 3-block layout is untouched.
+- **Auto-hides** when already installed / opened as an app (`display-mode: standalone` or `navigator.standalone === true`), and after install (`appinstalled` → card disappears + thank-you toast).
+- **Per-device flow** — Android/desktop Chrome: tap → native install popup via the captured `beforeinstallprompt` (`prompt()`). iPhone/iPad: 2-step bottom sheet (Share □↑ → Add to Home Screen). In-app browsers (KakaoTalk, WeChat, LINE, Instagram, Facebook…): amber banner first — “open in browser (Safari / Chrome) from the ⋯/⋮ menu”. Other browsers: manual steps (browser menu → Add to Home screen / Install app).
+- All copy lives in `data/i18n.js` (14 new `pwa.*` keys × 4 languages → 578 keys per language, equal counts, 0 empty). Banned-word check: 0 hits.
+- `index.html` links `manifest.webmanifest`, `apple-touch-icon`, 192/512 icons; `sw.js` cache bumped to `koreapal-v7.2.0`.
+
 **v7.1 (cache `koreapal-v7.1.0`) — ZH real-use bug fixes + a CNY-payment guide card.**
 - `a11y.skip` now translated in EN / ZH / VI / KO (no raw key in the skip link).
 - WOWPASS ZH prepaid-card wording corrected to `预付卡` (was a mistyped character).

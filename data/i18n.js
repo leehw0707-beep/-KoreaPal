@@ -564,7 +564,21 @@ window.KP_I18N = {
     "v7.ea.maint.title": "e-Arrival site maintenance — until Jan 6, 2027",
     "v7.ea.maint.body": "e-arrivalcard.go.kr is under system maintenance 2026-12-14 21:30 – 2027-01-06 (KST). Arriving during this period? Fill out a paper arrival card on the flight or at the airport / seaport. Free online filing resumes after maintenance.",
     "v7.ea.maint.short": "Online filing paused until Jan 6 — use a paper card",
-    "v7.ea.maint.again": "Until Jan 6, 2027: fill out a paper arrival card — free online filing resumes after maintenance."
+    "v7.ea.maint.again": "Until Jan 6, 2027: fill out a paper arrival card — free online filing resumes after maintenance.",
+    "pwa.add.title": "📲 Add to Home Screen",
+    "pwa.add.sub": "Open it offline from your home screen icon",
+    "pwa.sheet.title": "Add KoreaPal to your Home Screen",
+    "pwa.sheet.inapp": "You're in an app's built-in browser. Tap the menu (⋯/⋮) at the top right and choose 'Open in browser' (Safari / Chrome) first.",
+    "pwa.sheet.howto": "How to add",
+    "pwa.sheet.iosShare": "Tap the Share icon (□↑) at the bottom of Safari",
+    "pwa.sheet.iosAdd": "Scroll down and choose 'Add to Home Screen'",
+    "pwa.sheet.menuOpen": "Open the browser menu (⋮) at the top right",
+    "pwa.sheet.menuAdd": "Choose 'Add to Home screen' or 'Install app'",
+    "pwa.sheet.desktopMenu": "Click the install icon in the address bar, or open the browser menu (⋮)",
+    "pwa.sheet.desktopInstall": "Choose 'Install KoreaPal'",
+    "pwa.sheet.tip": "Free · no app store · works offline once added",
+    "pwa.sheet.ok": "Got it",
+    "pwa.toast.installed": "Added! KoreaPal is on your Home Screen 🎉"
   },
   "zh": {
     "app.tagline": "韩国生活，装进口袋",
@@ -1130,7 +1144,21 @@ window.KP_I18N = {
     "v7.ea.maint.title": "e-Arrival 网站维护中 — 至 2027年1月6日",
     "v7.ea.maint.body": "e-arrivalcard.go.kr 正在进行系统维护：2026-12-14 21:30 ~ 2027-01-06（韩国时间）。这段时间入境？请在机上或机场/港口填写纸质入境卡。维护结束后恢复免费在线申报。",
     "v7.ea.maint.short": "在线申报暂停至 1月6日 — 请填纸质入境卡",
-    "v7.ea.maint.again": "2027年1月6日前：请填写纸质入境卡 — 维护结束后恢复免费在线申报。"
+    "v7.ea.maint.again": "2027年1月6日前：请填写纸质入境卡 — 维护结束后恢复免费在线申报。",
+    "pwa.add.title": "📲 添加到主屏幕",
+    "pwa.add.sub": "没网也能从主屏幕图标直接打开",
+    "pwa.sheet.title": "把 KoreaPal 添加到主屏幕",
+    "pwa.sheet.inapp": "你正在 App 内置浏览器里。请先点右上角菜单（⋯/⋮），选择“在浏览器中打开”（Safari / Chrome）。",
+    "pwa.sheet.howto": "添加方法",
+    "pwa.sheet.iosShare": "点 Safari 底部的分享图标（□↑）",
+    "pwa.sheet.iosAdd": "往下滑，选择“添加到主屏幕”",
+    "pwa.sheet.menuOpen": "点右上角的浏览器菜单（⋮）",
+    "pwa.sheet.menuAdd": "选择“添加到主屏幕”或“安装应用”",
+    "pwa.sheet.desktopMenu": "点地址栏里的安装图标，或打开浏览器菜单（⋮）",
+    "pwa.sheet.desktopInstall": "选择“安装 KoreaPal”",
+    "pwa.sheet.tip": "免费 · 不用应用商店 · 添加后离线也能用",
+    "pwa.sheet.ok": "知道了",
+    "pwa.toast.installed": "已添加！KoreaPal 已放到主屏幕 🎉"
   },
   "vi": {
     "app.tagline": "Sống ở Hàn, gọn trong túi",
@@ -1696,7 +1724,21 @@ window.KP_I18N = {
     "v7.ea.maint.title": "Trang e-Arrival bảo trì — đến hết 6/1/2027",
     "v7.ea.maint.body": "e-arrivalcard.go.kr đang bảo trì hệ thống từ 21:30 ngày 14/12/2026 đến hết ngày 06/01/2027 (giờ Hàn Quốc). Nếu bạn nhập cảnh trong thời gian này, hãy điền thẻ nhập cảnh bằng giấy trên máy bay hoặc tại sân bay / cảng. Khai báo trực tuyến miễn phí sẽ mở lại sau đợt bảo trì.",
     "v7.ea.maint.short": "Khai trực tuyến tạm dừng đến 6/1 — dùng thẻ giấy",
-    "v7.ea.maint.again": "Đến hết 6/1/2027: hãy điền thẻ nhập cảnh bằng giấy — khai trực tuyến miễn phí sẽ mở lại sau bảo trì."
+    "v7.ea.maint.again": "Đến hết 6/1/2027: hãy điền thẻ nhập cảnh bằng giấy — khai trực tuyến miễn phí sẽ mở lại sau bảo trì.",
+    "pwa.add.title": "📲 Thêm vào màn hình chính",
+    "pwa.add.sub": "Mở ngay từ biểu tượng, kể cả khi không có mạng",
+    "pwa.sheet.title": "Thêm KoreaPal vào màn hình chính",
+    "pwa.sheet.inapp": "Bạn đang ở trình duyệt trong ứng dụng. Hãy chạm menu (⋯/⋮) ở góc trên bên phải và chọn “Mở trong trình duyệt” (Safari / Chrome) trước.",
+    "pwa.sheet.howto": "Cách thêm",
+    "pwa.sheet.iosShare": "Chạm biểu tượng Chia sẻ (□↑) ở thanh dưới của Safari",
+    "pwa.sheet.iosAdd": "Kéo xuống và chọn “Thêm vào màn hình chính”",
+    "pwa.sheet.menuOpen": "Mở menu trình duyệt (⋮) ở góc trên bên phải",
+    "pwa.sheet.menuAdd": "Chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”",
+    "pwa.sheet.desktopMenu": "Nhấp biểu tượng cài đặt trên thanh địa chỉ, hoặc mở menu trình duyệt (⋮)",
+    "pwa.sheet.desktopInstall": "Chọn “Cài đặt KoreaPal”",
+    "pwa.sheet.tip": "Miễn phí · không cần cửa hàng ứng dụng · thêm xong dùng được khi không có mạng",
+    "pwa.sheet.ok": "Đã hiểu",
+    "pwa.toast.installed": "Đã thêm! KoreaPal đã có trên màn hình chính 🎉"
   },
   "ko": {
     "app.tagline": "한국 생활, 주머니에 쏙",
@@ -2262,7 +2304,21 @@ window.KP_I18N = {
     "v7.ea.maint.title": "e-Arrival 사이트 점검 중 — 2027년 1월 6일까지",
     "v7.ea.maint.body": "e-arrivalcard.go.kr는 2026-12-14 21:30 ~ 2027-01-06(한국 시간) 시스템 점검 중이에요. 이 기간에 입국한다면 기내에서 또는 공항·항만에서 종이 입국신고서를 작성하세요. 무료 온라인 신고는 점검 후 다시 됩니다.",
     "v7.ea.maint.short": "온라인 신고는 1월 6일까지 중단 — 종이 입국신고서로",
-    "v7.ea.maint.again": "2027년 1월 6일까지: 종이 입국신고서를 작성하세요 — 무료 온라인 신고는 점검 후 다시 됩니다."
+    "v7.ea.maint.again": "2027년 1월 6일까지: 종이 입국신고서를 작성하세요 — 무료 온라인 신고는 점검 후 다시 됩니다.",
+    "pwa.add.title": "📲 홈 화면에 추가",
+    "pwa.add.sub": "오프라인에서도 아이콘으로 바로 열기",
+    "pwa.sheet.title": "KoreaPal 홈 화면에 추가",
+    "pwa.sheet.inapp": "지금은 앱 안 브라우저예요. 오른쪽 위 메뉴(⋯/⋮)에서 '브라우저로 열기'(Safari/Chrome)를 먼저 눌러 주세요.",
+    "pwa.sheet.howto": "추가 방법",
+    "pwa.sheet.iosShare": "Safari 하단의 공유 아이콘(□↑)을 누르세요",
+    "pwa.sheet.iosAdd": "아래로 내려 '홈 화면에 추가'를 선택하세요",
+    "pwa.sheet.menuOpen": "오른쪽 위 브라우저 메뉴(⋮)를 여세요",
+    "pwa.sheet.menuAdd": "'홈 화면에 추가' 또는 '앱 설치'를 선택하세요",
+    "pwa.sheet.desktopMenu": "주소창의 설치 아이콘을 누르거나 브라우저 메뉴(⋮)를 여세요",
+    "pwa.sheet.desktopInstall": "'KoreaPal 설치'를 선택하세요",
+    "pwa.sheet.tip": "무료 · 앱스토어 불필요 · 추가하면 오프라인에서도 열려요",
+    "pwa.sheet.ok": "확인",
+    "pwa.toast.installed": "추가 완료! KoreaPal이 홈 화면에 생겼어요 🎉"
   }
 };
 
