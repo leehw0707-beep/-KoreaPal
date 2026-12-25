@@ -1,7 +1,15 @@
 # KoreaPal — Korea life, in your pocket
 
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
-Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt and 한국어.
+Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt, 한국어 and ภาษาไทย (5 languages).
+
+**v8.0.0 (cache `koreapal-v8.0.0`) — Thai (th, ภาษาไทย) added as the 5th language.**
+- **578/578 i18n keys × 5 languages** (en / zh / vi / ko / th): 0 missing, 0 empty, 0 raw keys; plus **KP_DATA 38 Thai fields** (5 notices title+body, embassies, 8 medicine sentences, 5 source names), **genui.js** (`ui` 83 + `quick` 5 + `plan` 20 + 197 item fields + 186 Thai search keywords), **cards** (31 × sub/desc, 30 × showcard `tr.th` + `tip.th`), **v7.js** 145 localized objects (e-Arrival pack, Paper Decoder ×4, Deadline Radar, search), **qa-seed.js** +6 Thai rows (ids 25–30), `functions/api/qa.js` `LANGS` + `th`.
+- **Thai search** — `gNorm()` keeps `\u0E00-\u0E7F` and `gIsCjk()` treats Thai as a phrase script, so `เงิน` · `รถไฟ` · `วีซ่า` · `ธนาคาร` match across action cards, guides and Q&A.
+- **Gregorian year** — `LOCALE.th = 'th-TH-u-ca-gregory'` (plain `th-TH` would print Buddhist year 2570); `TTS_BCP47.th = 'th-TH'`; `html lang="th"`; `detectLang()` maps `th*` → `th`.
+- **Self-hosted Noto Sans Thai** — `fonts/noto-sans-thai.woff2` (26,924 B, variable wght 100–900, Thai subset U+0E01–0E5B) with `@font-face` + `unicode-range`; `:lang(th)` typography neutralises negative letter-spacing, sets `word-break: normal` / `overflow-wrap: anywhere` and line-height 1.62 so Thai tone marks are not clipped; file added to `sw.js` `ASSETS`.
+- **Language menu** — 5th button `ภาษาไทย / ไทย`; `lang.soon` drops ไทย in all languages; `index.html` meta/og/twitter say “5 languages”.
+- **Existing 4 languages untouched** — only `lang.soon` changed (ไทย removed); everything else byte-identical. Banned words 0. (D1 `qa_items` Thai rows need `ADMIN_TOKEN`; `migrations/0002_qa_th.sql` is prepared, and the app serves Thai seeds locally until then.)
 
 **v7.3 (cache `koreapal-v7.3.0`) — EN · VI real-use polish (final 4-language pass before Thai).**
 - **Substitute-holiday duplicate removed (EN/ZH/VI/KO)** — holiday rows no longer append a second “Substitute / 替代 / Nghỉ bù / 대체” badge, because the `hol.n.*Sub` names already carry it (and 9.16 Chuseok is a regular holiday day, not a substitute day).

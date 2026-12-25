@@ -4,7 +4,7 @@
    Nothing here reveals or accepts an admin token; see /api/admin/qa. */
 
 const CATS = ['nophone', 'arrival', 'visa', 'hospital', 'work', 'other'];
-const LANGS = ['en', 'zh', 'vi', 'ko'];
+const LANGS = ['en', 'zh', 'vi', 'ko', 'th'];
 const LIMIT_DEFAULT = 50;
 const LIMIT_MAX = 100;
 const RATE_WINDOW_SEC = 600;   // 10 minutes

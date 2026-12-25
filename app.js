@@ -6,14 +6,15 @@
   var I18N = window.KP_I18N, D = window.KP_DATA, C = window.KP_CARDS;
   var QASEED = window.KP_QA_SEED || { items: [], verified: '' };
   var V7 = window.KP_V7 || { ea: { fields: [], mistakes: [], checkKeys: [], checks: [], url: '' }, forms: [], search: [] };
-  var LANGS = ['en', 'zh', 'vi', 'ko'];
+  var LANGS = ['en', 'zh', 'vi', 'ko', 'th'];
   var STORE = 'kp3.v1';            /* same key as v5 → existing D-days / addresses / memos / checks survive */
   var REPORTS_KEY = 'kp_reports_v6';
   /* D1 wiring on deploy: set REPORT_API_ENDPOINT to '/api/reports' (Pages Function + D1 table).
      v6.0.0 keeps it '' → reports stay on this device and NO network POST is ever sent. */
   var REPORT_API_ENDPOINT = '';
-  var LOCALE = { en: 'en-US', zh: 'zh-CN', vi: 'vi-VN', ko: 'ko-KR' };
-  var LANGCODE = { en: 'EN', zh: '中文', vi: 'VI', ko: '한국어' };
+  /* th-TH-u-ca-gregory forces the Gregorian year (2026/2027); plain 'th-TH' would print Buddhist 2570 */
+  var LOCALE = { en: 'en-US', zh: 'zh-CN', vi: 'vi-VN', ko: 'ko-KR', th: 'th-TH-u-ca-gregory' };
+  var LANGCODE = { en: 'EN', zh: '中文', vi: 'VI', ko: '한국어', th: 'ไทย' };
   var TABS = ['home', 'tools', 'guides', 'pocket', 'sos'];
 
   /* ---------------- PWA add to Home Screen (v7.2) ---------------- */
@@ -83,6 +84,7 @@
     if (n.indexOf('ko') === 0) return 'ko';
     if (n.indexOf('zh') === 0) return 'zh';
     if (n.indexOf('vi') === 0) return 'vi';
+    if (n.indexOf('th') === 0) return 'th';
     return 'en';
   }
   function defaultV7() {
@@ -365,7 +367,7 @@ function subwaySvg() {
 
 /* ---------------- static text ---------------- */
   function applyStatic() {
-    document.documentElement.lang = ({ en: 'en', zh: 'zh-CN', vi: 'vi', ko: 'ko' })[S.lang];
+    document.documentElement.lang = ({ en: 'en', zh: 'zh-CN', vi: 'vi', ko: 'ko', th: 'th' })[S.lang];
     document.title = 'KoreaPal — ' + t('app.tagline');
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
@@ -619,7 +621,7 @@ function renderTools() {
     var b = [];
     b.push('<span class="b ' + (c.phoneBadge === 'none' ? 'b-ok' : c.phoneBadge === 'helpful' ? 'b-help' : 'b-warn') + '">' + esc(t('phone.' + c.phoneBadge)) + '</span>');
     b.push('<span class="b ' + (c.cardBadge === 'ok' ? 'b-ok' : c.cardBadge === 'kr_only' ? 'b-warn' : 'b-mut') + '">' + esc(t('card.' + c.cardBadge)) + '</span>');
-    var ls = (c.langs || []).filter(function (l) { return l !== 'ko'; }).map(function (l) { return l === 'en' ? 'EN' : l === 'zh' ? '中文' : l === 'vi' ? 'VI' : l; });
+    var ls = (c.langs || []).filter(function (l) { return l !== 'ko'; }).map(function (l) { return l === 'en' ? 'EN' : l === 'zh' ? '中文' : l === 'vi' ? 'VI' : l === 'th' ? 'ไทย' : l; });
     if (ls.length) b.push('<span class="b b-mut">' + iconSvg('globe', 11) + esc(ls.join(' · ')) + (c.langs.indexOf('ko') >= 0 ? ' · KO' : '') + '</span>');
     else b.push('<span class="b b-mut">' + esc(t('guide.koOnly')) + '</span>');
     b.push('<span class="b b-mut">' + iconSvg('check', 11) + esc(compact ? '2026-12-25' : t('common.verified')) + '</span>');
@@ -1192,7 +1194,7 @@ function renderTools() {
     var c = cardById(id); if (!c) return;
     var sub = c.sub[S.lang] || c.sub.en || '';
     var desc = c.desc[S.lang] || c.desc.en || '';
-    var langsTxt = (c.langs || []).map(function (l) { return l === 'en' ? 'English' : l === 'zh' ? '中文' : l === 'vi' ? 'Tiếng Việt' : l === 'ko' ? '한국어' : l; }).join(' · ');
+    var langsTxt = (c.langs || []).map(function (l) { return l === 'en' ? 'English' : l === 'zh' ? '中文' : l === 'vi' ? 'Tiếng Việt' : l === 'ko' ? '한국어' : l === 'th' ? 'ภาษาไทย' : l; }).join(' · ');
     var body = '<div class="sheet-sub" style="margin-bottom:8px">' + esc(sub) + '</div>'
       + '<p style="font-size:13.5px;line-height:1.65;margin:0 0 10px">' + esc(desc) + '</p>'
       + '<div class="gc-badges" style="margin-top:0">' + guideBadges(c) + '</div>'
@@ -1443,7 +1445,7 @@ function renderTools() {
     syncScrollLock();
   }
   /* ---------------- TTS (speechSynthesis) — exact BCP-47 codes + graceful fallback ---------------- */
-  var TTS_BCP47 = { en: 'en-US', zh: 'zh-CN', vi: 'vi-VN', ko: 'ko-KR' };
+  var TTS_BCP47 = { en: 'en-US', zh: 'zh-CN', vi: 'vi-VN', ko: 'ko-KR', th: 'th-TH' };
   var TTS_VOICE_EVENT = false;
   function ttsCode(lang) { return TTS_BCP47[lang] || TTS_BCP47[S.lang] || 'en-US'; }
   function ttsVoiceFor(code) {
@@ -1818,15 +1820,16 @@ function renderTools() {
   function gLinkLabel(l) { return (l && typeof l === 'object') ? (l[S.lang] || l.en || l.ko || '') : String(l || ''); }
   function gItem(id) { var it = GENUI.items || []; for (var i = 0; i < it.length; i++) if (it[i].id === id) return it[i]; return null; }
 
-  /* --- text normalisation + fuzzy match (typo tolerant, 4 languages) --- */
+  /* --- text normalisation + fuzzy match (typo tolerant, 5 languages incl. Thai U+0E00–0E7F) --- */
   function gNorm(s) {
     s = String(s == null ? '' : s).toLowerCase();
     try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
     s = s.replace(/\u0111/g, 'd');
-    s = s.replace(/[^a-z0-9\u00c0-\u1ef9\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff]+/g, ' ');
+    s = s.replace(/[^a-z0-9\u00c0-\u1ef9\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff\u0e00-\u0e7f]+/g, ' ');
     return s.replace(/\s+/g, ' ').replace(/^ | $/g, '');
   }
-  function gIsCjk(t) { return /^[\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff]+$/.test(t || ''); }
+  /* CJK + Thai (no spaces between words) match anywhere inside a phrase */
+  function gIsCjk(t) { return /^[\uac00-\ud7a3\u3400-\u9fff\u3040-\u30ff\u0e00-\u0e7f]+$/.test(t || ''); }
   /* phrase match: CJK queries match anywhere; Latin queries must start at a word boundary
      ("e arrival" must not hit "live arrival", "arc" must not hit "search") */
   function gPhrase(h, q) {
