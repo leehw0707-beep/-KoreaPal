@@ -99,7 +99,9 @@ Korean number / ARC / bank), type one word in any of the 4 languages (synonyms, 
 accepted) and the screen reassembles: what works right now, what is still blocked (why + when it opens),
 the workaround, and a 72-hour plan for that exact state. Share button puts the state in the URL
 (`?v=d4&d=1&p=0&a=0&b=0&q=delivery&lang=en`) — nothing is stored on a server. Powered by
-`document.startViewTransition` (CSS fade fallback), a 44-item verified matrix (`data/genui.js`) and
+`document.startViewTransition` was removed in v8.1.1 (it lifted the `view-transition-name` boards above the open
+`#sheetRoot` in the top layer on Android Chrome Custom Tab and made the My Status sheet flash away; the boards now
+get a light CSS `genui-pop` only when no overlay is open), a 45-item verified matrix (`data/genui.js`) and
 custom SVG icons.
 
 Live: https://koreapal.pages.dev/
