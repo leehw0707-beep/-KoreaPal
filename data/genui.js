@@ -3,7 +3,7 @@
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "7.0.0",
+  "version": "8.1.0",
   "verified": "2026-12-25",
   "languages": [
    "en",
@@ -16,18 +16,18 @@ window.KP_GENUI = {
  },
  "ui": {
   "eyebrow": {
-   "en": "LIVE · ASSEMBLED FOR YOU",
-   "zh": "实时 · 按你的情况组装",
-   "vi": "TRỰC TIẾP · GHÉP THEO BẠN",
-   "ko": "실시간 · 내 상황 맞춤 조립",
-   "th": "เรียลไทม์ · ประกอบให้คุณแล้ว"
+   "en": "LIVE · MY STATUS",
+   "zh": "实时 · 我的状态",
+   "vi": "TRỰC TIẾP · TRẠNG THÁI",
+   "ko": "실시간 · 내 상태",
+   "th": "เรียลไทม์ · สถานะของฉัน"
   },
   "title": {
-   "en": "Your Korea, assembled live",
-   "zh": "按你的情况，实时组装",
-   "vi": "Hàn Quốc của bạn, ghép ngay",
-   "ko": "지금 내 상황, 바로 조립",
-   "th": "เกาหลีของคุณ ประกอบสด ๆ"
+   "en": "Your Korea, right now",
+   "zh": "你现在的韩国，一看就懂",
+   "vi": "Hàn Quốc của bạn, ngay lúc này",
+   "ko": "지금 내 상태, 바로 보기",
+   "th": "เกาหลีของคุณ ตอนนี้เลย"
   },
   "sub": {
    "en": "Tap your status, type one word — what works now, what's blocked and the workaround reshuffle live.",
@@ -44,11 +44,11 @@ window.KP_GENUI = {
    "th": "เปิดเต็มจอ"
   },
   "sheetTitle": {
-   "en": "Situation assembler",
-   "zh": "情况组装器",
-   "vi": "Bộ ghép tình huống",
-   "ko": "상황 조립기",
-   "th": "ตัวจัดสถานการณ์"
+   "en": "My Status",
+   "zh": "我的状态",
+   "vi": "Trạng thái của tôi",
+   "ko": "내 상태",
+   "th": "สถานะของฉัน"
   },
   "lbl.visa": {
    "en": "Purpose / visa",
@@ -240,11 +240,11 @@ window.KP_GENUI = {
    "th": "ทำได้ตอนนี้"
   },
   "sec.needs": {
-   "en": "Needs Korean phone / ARC",
-   "zh": "还不行（缺号码/ARC）",
-   "vi": "Còn kẹt (thiếu số/ARC)",
+   "en": "Not yet",
+   "zh": "还不行",
+   "vi": "Chưa được",
    "ko": "아직 막힘",
-   "th": "ต้องมีเบอร์เกาหลี / ARC"
+   "th": "ยังไม่ได้"
   },
   "sec.work": {
    "en": "Workaround",
@@ -576,11 +576,11 @@ window.KP_GENUI = {
    "th": "เมื่อมีบัญชีหรือบัตรเกาหลี"
   },
   "tool.title": {
-   "en": "Situation assembler",
-   "zh": "按情况实时组装",
-   "vi": "Bộ ghép theo tình huống",
-   "ko": "내 상황 맞춤 조립기",
-   "th": "ตัวจัดสถานการณ์"
+   "en": "My Status",
+   "zh": "我的状态",
+   "vi": "Trạng thái của tôi",
+   "ko": "내 상태",
+   "th": "สถานะของฉัน"
   },
   "tool.sub": {
    "en": "3 taps + one word: what works, what's blocked, the workaround",
@@ -590,11 +590,11 @@ window.KP_GENUI = {
    "th": "แตะ 3 ครั้ง + หนึ่งคำ: ทำได้อะไร ติดอะไร ทางเลี่ยงคืออะไร"
   },
   "aria.live": {
-   "en": "Live assembled result",
-   "zh": "实时组装结果",
-   "vi": "Kết quả ghép trực tiếp",
-   "ko": "실시간 재조립 결과",
-   "th": "ผลลัพธ์ที่จัดสด ๆ"
+   "en": "Live result for your status",
+   "zh": "根据你的状态实时显示的结果",
+   "vi": "Kết quả trực tiếp theo trạng thái của bạn",
+   "ko": "내 상태에 맞춘 실시간 결과",
+   "th": "ผลลัพธ์สดตามสถานะของคุณ"
   },
   "quick": {
    "en": [
@@ -632,6 +632,20 @@ window.KP_GENUI = {
     "แท็กซี่",
     "พาร์ทไทม์"
    ]
+  },
+  "moreN": {
+   "en": "Show {n} more",
+   "zh": "再看 {n} 个",
+   "vi": "Xem thêm {n}",
+   "ko": "더 보기 · {n}개 더",
+   "th": "ดูเพิ่มอีก {n}"
+  },
+  "less": {
+   "en": "Show less",
+   "zh": "收起",
+   "vi": "Thu gọn",
+   "ko": "접기",
+   "th": "ย่อ"
   }
  },
  "plan": {

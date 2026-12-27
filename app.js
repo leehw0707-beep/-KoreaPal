@@ -1,4 +1,4 @@
-/* KoreaPal v7 local preview — v6 core + e-Arrival Card 3-minute pack,
+/* KoreaPal v8.1.0 — v6 core + e-Arrival Card 3-minute pack,
    Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step. */
 (function () {
   'use strict';
@@ -153,6 +153,14 @@
   function statusMode() {
     var st = S.status || defaultStatus();
     return (st.modeOverride === 'living' || st.modeOverride === 'visit') ? st.modeOverride : deriveMode(st.visa);
+  }
+  /* v8.1 — ONE visa the whole app agrees on (cards, checklist, Q&A, guides, e-Arrival, radar).
+     "Visit" mode makes any visa behave as tourist; a tourist visa + "Living" override behaves as long-stay (other). */
+  function effectiveVisa() {
+    var st = S.status || defaultStatus();
+    if (statusMode() === 'visit') return 'tour';
+    if (st.visa === 'tour') return 'other';
+    return st.visa;
   }
   function statusSync() {
     if (!S.status) S.status = defaultStatus();
@@ -431,35 +439,39 @@ var homeWorksAll = false;
 function renderHome() {
   var s = el('tab-home');
   var h = '';
-  /* ---- BLOCK 1: My Status 1-line bar + Unified Search + Works right now ---- */
+  /* ---- v8.1 order: My Status → Works right now → e-Arrival (when relevant) → Search → Pocket → Q&A/News → Deadline Radar last ---- */
   h += '<section class="v6-block v6-b1">';
   h += '<button type="button" class="v6-statusbar" id="v6StatusBar" data-act="open-status" aria-label="' + esc(t('v6.status.title') + ' — ' + t('v6.status.tap')) + '">' + statusChipsInner() + '</button>';
-  h += '<div id="v7HomeRadar" class="v7-hr">' + radarHomeHtml() + '</div>';
+  h += '<div id="homeWorks" class="v6-works">' + homeWorksHtml() + '</div>';
+  h += '<div id="v7HomeEa">' + earrivalHomeHtml() + '</div>';
   h += '<button type="button" class="v6-searchbar" id="v6HomeSearch" data-act="search-open" aria-label="' + esc(t('v6.search.bar')) + '">' + iconSvg('search', 18)
     + '<span class="' + (G.q ? 'v6-searchbar-q' : 'v6-searchbar-ph') + '">' + esc(G.q || t('v6.search.bar')) + '</span>'
     + (G.q ? '<span class="v6-searchbar-go">' + iconSvg('x', 14) + '</span>' : '') + '</button>';
-  h += '<div id="v7HomeEa">' + earrivalHomeHtml() + '</div>';
-  h += '<div id="homeWorks" class="v6-works">' + homeWorksHtml() + '</div>';
   h += '</section>';
   /* ---- BLOCK 2: My Pocket wallet ---- */
   h += '<section class="v6-block v6-b2">' + walletHtml() + '</section>';
   /* ---- BLOCK 3: Q&A + News compact card ---- */
   h += '<section class="v6-block v6-b3" id="homeQaNews">' + homeQaNewsHtml() + '</section>';
+  /* ---- BLOCK 4: Deadline Radar — advanced setup, kept at the very bottom ---- */
+  h += '<section class="v6-block v6-b4"><div id="v7HomeRadar" class="v7-hr">' + radarHomeHtml() + '</div></section>';
   s.innerHTML = h;
 }
 
 function statusChipsInner() {
   var st = S.status;
-  var h = '<span class="v6-st-lbl">' + iconSvg('sparkle', 13) + '<span>' + esc(t('v6.status.label')) + '</span></span>';
+  var h = '<span class="v6-st-top"><span class="v6-st-lbl">' + iconSvg('sparkle', 13) + '<span>' + esc(t('v6.status.label')) + '</span></span>';
   h += '<span class="v6-st-chips">';
   h += '<span class="v6-st-chip is-visa">' + esc(gt('vs.' + st.visa)) + '</span>';
   h += '<span class="v6-st-chip">' + esc(gt('d.' + st.day)) + '</span>';
-  var ic = [['phone', st.phone, 'hs.phone'], ['idCard', st.arc, 'hs.arc'], ['bank', st.bank, 'hs.bank']];
-  for (var i = 0; i < ic.length; i++) {
-    h += '<span class="v6-st-ic' + (ic[i][1] ? ' on' : '') + '" aria-label="' + esc(gt(ic[i][2]) + ': ' + gt(ic[i][1] ? 'on' : 'off')) + '">' + iconSvg(ic[i][0], 11) + '<i class="v6-dot"></i></span>';
-  }
   if (S.status.modeOverride) h += '<span class="v6-st-chip is-mode">' + esc(t(statusMode() === 'visit' ? 'pocket.visitShort' : 'pocket.livingShort')) + '</span>';
-  h += '</span><span class="v6-st-edit">' + iconSvg('chev', 14) + '</span>';
+  h += '</span><span class="v6-st-edit">' + iconSvg('chev', 14) + '</span></span>';
+  /* v8.1 — the three "what you have" icons get short labels (Phone · ARC · Bank) so they read at first glance */
+  var ic = [['phone', st.phone, 'hs.phone'], ['idCard', st.arc, 'hs.arc'], ['bank', st.bank, 'hs.bank']];
+  h += '<span class="v6-st-have">';
+  for (var i = 0; i < ic.length; i++) {
+    h += '<span class="v6-st-ic' + (ic[i][1] ? ' on' : '') + '" aria-label="' + esc(gt(ic[i][2]) + ': ' + gt(ic[i][1] ? 'on' : 'off')) + '">' + iconSvg(ic[i][0], 12) + '<span class="v6-st-iclbl">' + esc(gt(ic[i][2])) + '</span><i class="v6-dot"></i></span>';
+  }
+  h += '</span>';
   return h;
 }
 function homeWorksHtml() {
@@ -570,14 +582,6 @@ function renderTools() {
   if (nh) h += '<button type="button" class="chip-tag" data-act="open-holidays" style="font-family:inherit">' + iconSvg('holiday', 14) + esc(t('tool.holiday')) + '&nbsp;<b>' + esc(dday(nh.date)) + '</b></button>';
   h += '</div>';
 
-  h += genuiToolCardHtml();
-
-  h += '<button type="button" class="subway-card" data-act="open-subway">'
-    + '<span class="subway-top"><span style="min-width:0"><span class="subway-title" style="display:block">' + esc(t('tools.subwayTitle')) + '</span><span class="subway-sub" style="display:block">' + esc(t('tools.subwaySub')) + '</span></span><span class="sec-link">' + esc(t('common.more')) + chev + '</span></span>'
-    + '<span class="city-row">' + D.cities.map(function (c) { return '<span class="city-chip">' + esc(t('city.' + c.id)) + '</span>'; }).join('') + '</span>'
-    + '<span class="subway-map">' + subwaySvg() + '</span>'
-    + '</button>';
-
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('tools.life')) + '</h2></div>';
   h += '<div class="tool-grid">'
     + toolTile('exchange', t('tool.fx'), 'open-fx', 'teal')
@@ -588,6 +592,12 @@ function renderTools() {
     + toolTile('receipt', t('tool.wage'), 'open-wage', 'violet')
     + '</div>';
 
+  /* v8.1 — subway collapsed to a 1-line summary (city chips only; the map lives inside the sheet) */
+  h += '<button type="button" class="subway-card subway-mini" data-act="open-subway">'
+    + '<span class="subway-top"><span style="min-width:0"><span class="subway-title" style="display:block">' + esc(t('tools.subwayTitle')) + '</span><span class="subway-sub" style="display:block">' + esc(t('tools.subwaySub')) + '</span></span><span class="sec-link">' + esc(t('common.more')) + chev + '</span></span>'
+    + '<span class="city-row">' + D.cities.map(function (c) { return '<span class="city-chip">' + esc(t('city.' + c.id)) + '</span>'; }).join('') + '</span>'
+    + '</button>';
+
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('tools.kcards')) + '</h2></div>';
   h += '<button type="button" class="searchbar" data-act="open-kcards">' + searchSvg + '<span>' + esc(t('tools.kcardsPh')) + '</span></button>';
   h += '<div class="kcard-grid">'
@@ -596,6 +606,9 @@ function renderTools() {
     + kcardTile('taxi', t('kcard.taxi'), 'kcard-taxi', 'amber')
     + kcardTile('dining', t('kcard.restaurant'), 'kcard-food', 'green')
     + '</div>';
+
+  /* banner (My Status shortcut) moved to the bottom */
+  h += '<div class="tools-banner">' + genuiToolCardHtml() + '</div>';
 
   s.innerHTML = h;
 }
@@ -614,7 +627,7 @@ function renderTools() {
   };
   function guideCatOrder() {
     var all = D.guideCats.map(function (c) { return c.id; });
-    var pref = GUIDE_ORDER[S.status.visa] || GUIDE_ORDER.other;
+    var pref = GUIDE_ORDER[effectiveVisa()] || GUIDE_ORDER.other;
     return pref.filter(function (id) { return all.indexOf(id) >= 0; });
   }
   function guideBadges(c, compact) {
@@ -665,11 +678,13 @@ function renderTools() {
       return '<button type="button" class="gchip' + (id === S.guideCat && !S.guideQuery ? ' on' : '') + '" data-act="guide-cat" data-cat="' + id + '">' + esc(t(c.k)) + '</button>';
     }).join('') + '</div>';
     h += '<div class="gsearch">' + searchSvgSm + '<input id="guideSearch" type="search" autocomplete="off" placeholder="' + esc(t('guides.searchPh')) + '" value="' + esc(S.guideQuery) + '" aria-label="' + esc(t('guides.searchPh')) + '"></div>';
+    /* v8.1 — urgent first: the guide cards for this category, then e-Arrival, then decoder · radar · Q&A at the bottom */
+    h += '<div id="guideResults">' + guideResultsHtml() + '</div>';
+    h += v7GuidesHtml('ea');
+    h += v7GuidesHtml('rest');
     h += '<div class="qa-banner">' + iconDisc('chat', 'teal', 40, 'qa-b-ic')
       + '<button type="button" class="qa-b-main" data-act="open-qa"><span class="qa-b-title">' + esc(t('qa.title')) + '</span><span class="qa-b-sub">' + esc(t('qa.bannerSub')) + '</span></button>'
       + '<button type="button" class="qa-b-ask" data-act="qa-ask">' + esc(t('qa.askShort')) + '</button></div>';
-    h += v7GuidesHtml();
-    h += '<div id="guideResults">' + guideResultsHtml() + '</div>';
     s.innerHTML = h;
   }
 
@@ -720,11 +735,17 @@ function renderTools() {
     h += '<div class="sec-head first"><h2 class="sec-title" style="font-size:18px;font-weight:800;letter-spacing:-.02em">' + esc(t('pocket.title')) + '</h2></div>';
     h += '<span class="privacy-pill">' + iconSvg('lock', 13) + '<span>' + esc(t('pocket.private')) + '</span></span>';
 
-    // v7.2 — Add to Home Screen card (auto-hides in standalone / after install)
-    h += pwaCardHtml();
+    /* v8.1 order: checklist → My Status → D-day → address → radar → decoder → e-Arrival → install tip last */
+    // Checklist (visa-aware through effectiveVisa + phone/arc/bank)
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.check')) + '</h2><button type="button" class="sec-link" data-act="open-status">' + esc(t('v6.status.label')) + chev + '</button></div>';
+    h += '<div id="v6Checklist">' + checklistHtml() + '</div>';
 
-    // v7 — Deadline Radar · Paper Decoder · e-Arrival Card (all local, offline)
-    h += pocketV7Html();
+    // My Status (one synchronized state)
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.mode')) + '</h2></div>';
+    h += '<div class="card mode-card v6-statuscard">'
+      + '<button type="button" class="v6-statusbar v6-statusbar-card" data-act="open-status">' + statusChipsInner() + '</button>'
+      + '<div class="mode-note">' + esc(t('v6.chk.statusHint')) + '</div>'
+      + '</div>';
 
     // D-day list
     h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.dday')) + '</h2></div>';
@@ -754,16 +775,13 @@ function renderTools() {
       h += '</div>';
     });
 
-    // Checklist (v6 — visa-aware, keyed to S.status.visa + phone/arc/bank)
-    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.check')) + '</h2><button type="button" class="sec-link" data-act="open-status">' + esc(t('v6.status.label')) + chev + '</button></div>';
-    h += '<div id="v6Checklist">' + checklistHtml() + '</div>';
+    // v7 — Deadline Radar · Paper Decoder · e-Arrival Card (all local, offline)
+    h += pocketRadarHtml();
+    h += pocketDecoderHtml();
+    h += pocketEaHtml();
 
-    // My Status (replaces the old Living / Visit mode card — one synchronized state)
-    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('pocket.mode')) + '</h2></div>';
-    h += '<div class="card mode-card v6-statuscard">'
-      + '<button type="button" class="v6-statusbar v6-statusbar-card" data-act="open-status">' + statusChipsInner() + '</button>'
-      + '<div class="mode-note">' + esc(t('v6.chk.statusHint')) + '</div>'
-      + '</div>';
+    // v7.2 — Add to Home Screen (install tip) kept at the very bottom
+    h += pwaCardHtml();
 
     h += '<div class="foot-note">' + esc(t('pocket.foot')) + '</div>';
     s.innerHTML = h;
@@ -830,12 +848,13 @@ function renderTools() {
 
   /* ---------------- sheets ---------------- */
   var sheetType = null;
-  function showSheet(type, title, bodyHtml) {
+  function showSheet(type, title, bodyHtml, opts) {
     sheetType = type;
+    var backBtn = (opts && opts.back) ? '<button type="button" class="sheet-back" data-act="' + esc(opts.back) + '" aria-label="' + esc(t('common.back')) + '">' + iconSvg('chev', 16) + '</button>' : '';
     var sr = el('sheetRoot');
     sr.innerHTML = '<div class="sheet-backdrop" data-act="close-sheet"></div>'
       + '<div class="sheet-panel" role="dialog" aria-modal="true">'
-      + '<div class="sheet-head"><button type="button" class="sheet-close" data-act="close-sheet" aria-label="' + esc(t('common.close')) + '">' + xsvg + '</button><div class="sheet-title">' + esc(title) + '</div></div>'
+      + '<div class="sheet-head">' + backBtn + '<button type="button" class="sheet-close" data-act="close-sheet" aria-label="' + esc(t('common.close')) + '">' + xsvg + '</button><div class="sheet-title">' + esc(title) + '</div></div>'
       + '<div class="sheet-body">' + bodyHtml + '</div></div>';
     sr.classList.add('open');
     sr.querySelector('.sheet-panel').scrollTop = 0;
@@ -941,7 +960,7 @@ function renderTools() {
       + '<p style="font-size:13.5px;line-height:1.65;margin:0 0 12px">' + esc(L(n.body)) + '</p>'
       + '<div class="sheet-sub" style="margin-bottom:10px">' + esc(t('notice.source')) + ': ' + esc(L(D.src[n.srcKey])) + ' · ' + esc(t('notice.checked')) + ' 2026-12-25</div>'
       + '<a class="btn btn-pri btn-block" href="' + esc(n.srcUrl) + '" target="_blank" rel="noopener"><span>' + esc(t('notice.open')) + '</span>' + arrowSvg + '</a>';
-    showSheet('notice', t('home.news'), body);
+    showSheet('notice', L(n.title), body);
   }
 
   /* ----- FX ----- */
@@ -1232,7 +1251,7 @@ function renderTools() {
   /* ---------------- Q&A board (Cloudflare D1 + Pages Functions) ---------------- */
   var QA_CATS = ['all', 'nophone', 'arrival', 'visa', 'hospital', 'work'];
   var QA_TONE = { nophone: 'amber', arrival: 'teal', visa: 'blue', hospital: 'rose', work: 'violet', other: 'slate' };
-  var QA = { cat: 'all', query: '', open: null, items: null, live: false, loading: false, failed: false };
+  var QA = { cat: 'all', tempCat: null, query: '', open: null, items: null, live: false, loading: false, failed: false, userCat: false };
 
   function qaNorm(x, seed) {
     return {
@@ -1261,8 +1280,9 @@ function renderTools() {
   }
   function qaFiltered() {
     var q = QA.query.trim().toLowerCase();
+    var cat = QA.tempCat || QA.cat;
     return qaRows().filter(function (r) {
-      if (QA.cat !== 'all' && r.cat !== QA.cat) return false;
+      if (cat !== 'all' && r.cat !== cat) return false;
       if (q && (r.q + ' ' + r.a + ' ' + (r.nickname || '')).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -1317,7 +1337,8 @@ function renderTools() {
   }
   function openQASheet(opts) {
     opts = opts || {};
-    if (opts.cat) QA.cat = opts.cat;
+    if (opts.cat) { QA.cat = opts.cat; QA.userCat = true; }
+    QA.tempCat = opts.tempCat || null;   /* one-off filter (e.g. show the featured question) without touching the default chip */
     if (opts.userCat) QA.userCat = true;
     QA.open = opts.open || null;
     QA.query = opts.query || '';
@@ -1502,7 +1523,8 @@ function renderTools() {
   var CHK_AUTO = { 'arc-apply': 'arc', 'phone': 'phone', 'bank': 'bank' };
   function chkModel() {
     var st = S.status;
-    var ids = CHK_BY_VISA[st.visa] || CHK_BY_VISA.other;
+    var visa = effectiveVisa();
+    var ids = CHK_BY_VISA[visa] || CHK_BY_VISA.other;
     var items = [], done = 0, next = null;
     for (var i = 0; i < ids.length; i++) {
       var id = ids[i], auto = !!(CHK_AUTO[id] && st[CHK_AUTO[id]] === 1), manual = !!S.checks[id];
@@ -1511,7 +1533,7 @@ function renderTools() {
       if (!on && !next) next = id;
       items.push({ id: id, auto: auto, manual: manual, on: on });
     }
-    return { visa: st.visa, items: items, done: done, total: items.length, next: next };
+    return { visa: visa, items: items, done: done, total: items.length, next: next };
   }
   function checklistHtml() {
     var m = chkModel();
@@ -1586,19 +1608,21 @@ function renderTools() {
 
   /* ---------------- My Status — sheet + sync ---------------- */
   function statusQaCat() {
-    var map = { d4: 'visa', e9: 'work', h1: 'work', tour: 'arrival', other: 'visa' };
-    return map[S.status.visa] || 'visa';
+    /* E-9 / H-1 used to land on 'work' (a D-2 student question) — map them to the visa Q&A instead */
+    var map = { d4: 'visa', e9: 'visa', h1: 'visa', tour: 'arrival', other: 'visa' };
+    return map[effectiveVisa()] || 'visa';
   }
   function modeRowHtml() {
     var cur = statusMode(), ov = S.status.modeOverride;
     var h = '<div class="v6-mode-row"><div class="v6-mode-top"><span class="genui-lbl">' + esc(t('pocket.mode')) + '</span>';
     if (ov) h += '<button type="button" class="v6-mode-auto" data-act="status-mode" data-m="auto">' + iconSvg('reset', 12) + '<span>' + esc(t('v6.status.auto')) + '</span></button>';
-    else h += '<span class="v6-mode-note">' + esc(t('v6.status.modeAuto')) + '</span>';
     h += '</div><div class="seg v6-mode-seg">'
       + '<button type="button" class="' + (cur === 'living' ? 'on' : '') + '" data-act="status-mode" data-m="living">' + esc(t('pocket.livingShort')) + '</button>'
       + '<button type="button" class="' + (cur === 'visit' ? 'on' : '') + '" data-act="status-mode" data-m="visit">' + esc(t('pocket.visitShort')) + '</button>'
       + '</div>';
-    if (ov) h += '<div class="v6-mode-note v6-mode-warn">' + esc(t('v6.status.modeManual')) + '</div>';
+    /* v8.1 — one plain line instead of the old jargon note */
+    var one = ov ? t('v6.status.modeManual', { m: t(cur === 'visit' ? 'pocket.visitShort' : 'pocket.livingShort') }) : t('v6.status.modeAuto');
+    h += '<div class="v6-mode-note' + (ov ? ' v6-mode-warn' : '') + '">' + esc(one) + '</div>';
     h += '</div>';
     return h;
   }
@@ -1617,7 +1641,7 @@ function renderTools() {
     h += '<p class="genui-sub genui-sub-sheet">' + esc(t('v6.status.sub')) + '</p>';
     h += '<div class="genui-deck" data-g-deck>' + genuiDeckRowsHtml() + '</div>';
     h += '<div class="v6-status-extra" data-g-extra>' + statusExtraHtml() + '</div>';
-    h += '<button type="button" class="genui-share-btn v6-status-more" data-act="open-genui">' + iconSvg('sparkle', 16) + '<span>' + esc(t('v6.status.fullPlan')) + '</span></button>';
+    h += '<button type="button" class="genui-share-btn v6-status-more" data-act="open-genui" data-back="open-status">' + iconSvg('sparkle', 16) + '<span>' + esc(t('v6.status.fullPlan')) + '</span></button>';
     h += '</div>';
     return h;
   }
@@ -1633,10 +1657,19 @@ function renderTools() {
     else if (m === 'living' || m === 'visit') st.modeOverride = (m === deriveMode(st.visa)) ? null : m;
     statusChanged(true);
   }
+  var lastStatusKey = null;
   function statusChanged(vt) {
     if (S.status.modeOverride === deriveMode(S.status.visa)) S.status.modeOverride = null;
-    S.guideCatUser = false; S.guideCat = guideCatOrder()[0];
-    QA.cat = statusQaCat(); QA.userCat = false; QA.open = null; QA.query = '';
+    var ev = effectiveVisa();
+    if (lastStatusKey === null) lastStatusKey = ev;
+    /* v8.1 — only a real visa/mode change resets the guide category the user picked */
+    if (ev !== lastStatusKey) {
+      lastStatusKey = ev;
+      S.guideCatUser = false; S.guideCat = guideCatOrder()[0];
+      QA.userCat = false;
+    }
+    if (!QA.userCat) QA.cat = statusQaCat();
+    QA.tempCat = null; QA.open = null; QA.query = '';
     G.touched = true;
     save();
     genuiSyncUrl();
@@ -1924,9 +1957,10 @@ function renderTools() {
 
   /* --- state evaluation --- */
   function gVisaGroup(v) { return VISA_GROUP[v] || v; }
+  function gVisaNow() { return gVisaGroup(effectiveVisa()); }
   function gEval(it, g) {
     var miss = [];
-    if (it.visa && it.visa.indexOf(gVisaGroup(g.v)) < 0) {
+    if (it.visa && it.visa.indexOf(gVisaNow()) < 0) {
       return { blocked: true, visa: true, miss: ['visa'], why: gt('need.visa'), when: gt('when.visa') };
     }
     if (it.p && !g.p) miss.push('phone');
@@ -1947,11 +1981,33 @@ function renderTools() {
   }
   function gStateScore(it, g, ev) {
     var s = it.pri;
-    var gv = gVisaGroup(g.v);
+    var gv = gVisaNow();
     if (gv === 'tour' && !ev.blocked) {
       /* tourists: demote long-stay admin, promote travel/daily items */
       if (it.id === 'arc' || it.id === 'hikorea-booking' || it.id === 'nhis' || it.id === 'bank-account' || it.id === 'debit-card' || it.id === 'address-change' || it.id === 're-entry-permit' || it.id === 'pass-identity' || it.id === 'lease' || it.id === 'deposit' || it.id === 'garbage' || it.id === 'phone-number' || it.id === 'minwage' || it.id === 'weekly-allowance' || it.id === 'labor-counsel' || it.id === 'part-time' || it.id === 'time-work-permit' || it.id === 'activity-permit') s -= 80;
       if (it.id === 'tmoney' || it.id === 'wowpass' || it.id === 'exchange' || it.id === 'delivery' || it.id === 'shuttle-delivery' || it.id === 'cvs' || it.id === 'foreign-card' || it.id === 'atm-cash' || it.id === 'kride' || it.id === 'uber' || it.id === 'naver-map' || it.id === 'kakao-map' || it.id === 'roaming-esim' || it.id === 'call-1330' || it.id === 'subway-bus' || it.id === 'cvs-parcel' || it.id === 'daiso') s += 25;
+    }
+    /* v8.1 — arrival stage really reshuffles the cards (0 = 0–3d · 1 = 4–14d · 2 = 15–90d · 3 = 90d+) */
+    if (gv !== 'tour') {
+      if (g.d === 0 && !ev.blocked) {
+        if (it.id === 'tmoney' || it.id === 'wowpass' || it.id === 'delivery' || it.id === 'cvs' || it.id === 'call-119' || it.id === 'foreign-card' || it.id === 'exchange') s += 12;
+      } else if (g.d === 1) {
+        if (it.id === 'phone-number' && g.p === 0) s += 45;
+        if (it.id === 'roaming-esim' && !ev.blocked && g.p === 0) s += 35;
+        if (it.id === 'public-wifi' && !ev.blocked && g.p === 0) s += 30;
+        if (it.id === 'nhis' && g.a === 1) s += 30;
+        if (it.id === 'address-change' && g.a === 1) s += 20;
+      } else if (g.d === 2) {
+        if (it.id === 'phone-number' && g.p === 0) s += 20;
+        if (it.id === 'hikorea-booking' && !ev.blocked && g.a === 0) s += 40;
+        if (it.id === 'nhis' || it.id === 'bank-account' || it.id === 'address-change') s += 35;
+      } else if (g.d === 3) {
+        if (it.id === 'hikorea-booking' && !ev.blocked && g.a === 0) s += 55;
+        if (it.id === 'address-change') s += 55;
+        if (it.id === 'nhis' || it.id === 'bank-account') s += 40;
+        if (it.id === 're-entry-permit') s += 25;
+        if (it.id === 'part-time' || it.id === 'time-work-permit') s += 30;
+      }
     }
     if (ev.blocked) {
       if (gv === 'tour') {
@@ -1965,6 +2021,9 @@ function renderTools() {
       return s;
     }
     if (it.id === 'arc') { if (g.a === 0) s += 60; else s -= 25; }
+    if (gv !== 'tour' && it.id === 'arc' && g.a === 0) {
+      if (g.d === 1) s += 25; else if (g.d === 2) s += 140; else if (g.d === 3) s += 180;
+    }
     if (g.a === 0 && g.d <= 1 && (it.id === 'tmoney' || it.id === 'wowpass')) s += 20;
     if (g.a === 1 && (it.id === 'wowpass' || it.id === 'tmoney')) s -= 25;
     if (gv !== 'tour' && g.a === 1 && g.p === 0 && it.id === 'phone-number') s += 40;
@@ -1999,19 +2058,22 @@ function renderTools() {
     }
     return { q: qq, works: works, blocked: blocked };
   }
+  var G_MORE = { works: false, blocked: false };
   function genuiModel(full) {
     var e = genuiAllEntries(G.q);
     var fullMode = arguments.length > 0 ? !!arguments[0] : false;
     var capW = e.q ? 6 : (fullMode ? 7 : 3);
     var capB = e.q ? 6 : (fullMode ? 5 : 2);
+    if (fullMode && G_MORE.works) capW = 9999;
+    if (fullMode && G_MORE.blocked) capB = 9999;
     return {
       q: e.q, total: e.works.length + e.blocked.length,
       works: e.works.slice(0, capW), blocked: e.blocked.slice(0, capB),
-      allBlocked: e.blocked, allWorks: e.works
+      allBlocked: e.blocked, allWorks: e.works, full: fullMode
     };
   }
   function genuiPlan(m) {
-    var g = G, gv = gVisaGroup(g.v), hits = [];
+    var g = G, gv = gVisaNow(), hits = [];
     function R(id, cond, pri, item) { if (cond) hits.push({ id: id, pri: pri, item: item || null }); }
     if (m.q && m.allWorks.length) hits.push({ id: 'q-works', pri: 130, item: m.allWorks[0].it.id, vars: { title: gL(m.allWorks[0].it.title) } });
     if (m.q && m.allBlocked.length) hits.push({ id: 'q-blocked', pri: 125, item: m.allBlocked[0].it.id, vars: { title: gL(m.allBlocked[0].it.title) } });
@@ -2090,12 +2152,13 @@ function renderTools() {
     var h = '<div class="genui-sum">';
     h += '<div class="genui-sum-tags">';
     h += '<span class="genui-tag t-visa">' + esc(gt('v.' + G.v)) + '</span>';
+    if (S.status.modeOverride) h += '<span class="genui-tag t-mode">' + esc(t(statusMode() === 'visit' ? 'pocket.visitShort' : 'pocket.livingShort')) + '</span>';
     h += '<span class="genui-tag">' + esc(gt('d.' + G.d)) + '</span>';
     h += '<span class="genui-tag ' + (G.p ? 'is-on' : '') + '">' + esc(gt('hs.phone')) + ' ' + esc(gt(G.p ? 'on' : 'off')) + '</span>';
     h += '<span class="genui-tag ' + (G.a ? 'is-on' : '') + '">ARC ' + esc(gt(G.a ? 'on' : 'off')) + '</span>';
     h += '<span class="genui-tag ' + (G.b ? 'is-on' : '') + '">' + esc(gt('hs.bank')) + ' ' + esc(gt(G.b ? 'on' : 'off')) + '</span>';
     h += '</div>';
-    var changed = G.q || G.v !== 'd4' || G.d !== 0 || G.p || G.a || G.b;
+    var changed = G.q || G.v !== 'd4' || G.d !== 0 || G.p || G.a || G.b || S.status.modeOverride;
     if (changed) h += '<button type="button" class="genui-reset" data-act="g-reset">' + iconSvg('reset', 12) + '<span>' + esc(gt('reset')) + '</span></button>';
     h += '</div>';
     h += '<div class="genui-headline">';
@@ -2114,7 +2177,7 @@ function renderTools() {
       h += '<div class="genui-why"><span class="genui-k">' + esc(gt('why')) + '</span><span class="genui-v">' + esc(ev.why) + '</span></div>';
       h += '<div class="genui-when"><span class="genui-k">' + esc(gt('when')) + '</span><span class="genui-v">' + esc(ev.when) + '</span></div>';
     }
-    if (!compact) h += '<div class="genui-note">' + iconSvg('check', 11) + '<span>' + esc(gL(it.verify)) + '</span></div>';
+    if (!compact) h += '';   /* v8.1 — the long check-note lives inside "자세히" (openGenItem) so the buttons come first */
     h += '<div class="genui-acts">';
     var links = it.links || [];
     if (links.length && links[0][0]) h += gLinkOpen(links[0][0], gt('open') + ' · ' + gLinkLabel(links[0][1]), 'genui-act genui-act-pri', 'data-g-link="' + esc(it.id) + '"');
@@ -2159,6 +2222,13 @@ function renderTools() {
       + '<div class="genui-share-note">' + iconSvg('lock', 12) + '<span>' + esc(gt('shareSub')) + '</span></div>'
       + '</div>';
   }
+  function genuiMoreHtml(k, total, shown, full) {
+    if (!full || !G_MORE.hasOwnProperty(k)) return '';
+    if (!G_MORE[k] && total <= shown) return '';
+    var less = G_MORE[k];
+    return '<button type="button" class="genui-more" data-act="g-more" data-k="' + k + '" aria-expanded="' + (less ? 'true' : 'false') + '">'
+      + '<span>' + esc(less ? gt('less') : gt('moreN', { n: total - shown })) + '</span>' + iconSvg('chev', 14) + '</button>';
+  }
   function genuiBoardHtml(full) {
     var m = genuiModel(!!full);
     var plan = genuiPlan(m);
@@ -2171,17 +2241,17 @@ function renderTools() {
       return h;
     }
     if (m.works.length) {
-      h += '<section class="genui-sec genui-sec-works"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('check', 14) + '</span><h3>' + esc(gt('sec.works')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.works.length })) + '</span></div><div class="genui-list">';
+      h += '<section class="genui-sec genui-sec-works"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('check', 14) + '</span><h3>' + esc(gt('sec.works')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.allWorks.length })) + '</span></div><div class="genui-list">';
       for (var i = 0; i < m.works.length; i++) h += genuiCardHtml(m.works[i], 'works');
-      h += '</div></section>';
+      h += '</div>' + genuiMoreHtml('works', m.allWorks.length, m.works.length, m.full) + '</section>';
     }
     if (m.blocked.length) {
-      h += '<section class="genui-sec genui-sec-needs"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('lock', 14) + '</span><h3>' + esc(gt('sec.needs')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.blocked.length })) + '</span></div><div class="genui-list">';
+      h += '<section class="genui-sec genui-sec-needs"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('lock', 14) + '</span><h3>' + esc(gt('sec.needs')) + '</h3><span class="genui-sec-n">' + esc(gt('count', { n: m.allBlocked.length })) + '</span></div><div class="genui-list">';
       for (var j = 0; j < m.blocked.length; j++) h += genuiCardHtml(m.blocked[j], 'needs');
-      h += '</div></section>';
+      h += '</div>' + genuiMoreHtml('blocked', m.allBlocked.length, m.blocked.length, m.full) + '</section>';
     }
     if (m.works.length || m.blocked.length) {
-      h += '<section class="genui-sec genui-sec-work"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('swap', 14) + '</span><h3>' + esc(gt('sec.work')) + '</h3>' + (m.blocked.length ? '<span class="genui-sec-n">' + esc(gt('count', { n: m.blocked.length })) + '</span>' : '') + '</div>';
+      h += '<section class="genui-sec genui-sec-work"><div class="genui-sec-head"><span class="genui-sec-ic">' + iconSvg('swap', 14) + '</span><h3>' + esc(gt('sec.work')) + '</h3>' + (m.blocked.length ? '<span class="genui-sec-n">' + esc(gt('count', { n: m.allBlocked.length })) + '</span>' : '') + '</div>';
       if (m.blocked.length) {
         h += '<div class="genui-list">';
         for (var k = 0; k < m.blocked.length; k++) h += genuiWorkHtml(m.blocked[k]);
@@ -2215,7 +2285,7 @@ function renderTools() {
   /* --- GenUI actions / state --- */
   function genuiQueryString() {
     var q = (G.q || '').trim();
-    return 'v=' + G.v + '&d=' + G.d + '&p=' + G.p + '&a=' + G.a + '&b=' + G.b + (q ? '&q=' + encodeURIComponent(q) : '') + '&lang=' + S.lang;
+    return 'v=' + S.status.visa + '&d=' + G.d + '&p=' + G.p + '&a=' + G.a + '&b=' + G.b + '&m=' + statusMode() + (q ? '&q=' + encodeURIComponent(q) : '') + '&lang=' + S.lang;
   }
   function genuiShareUrl() {
     var base = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0].split('#')[0];
@@ -2232,7 +2302,7 @@ function renderTools() {
     var p = null;
     try { p = new URLSearchParams(location.search || ''); } catch (e) {}
     if (!p) return out;
-    if (p.has('lang')) { var lg = p.get('lang'); if (LANGS.indexOf(lg) >= 0) { S.lang = lg; out.shared = true; } }
+    if (p.has('lang')) { var lg = p.get('lang'); if (LANGS.indexOf(lg) >= 0) S.lang = lg; }   /* ?lang= alone is not a shared status link */
     if (p.has('v') && G_VISAS.indexOf(p.get('v')) >= 0) { G.v = p.get('v'); out.shared = true; }
     if (p.has('d') && ['0', '1', '2', '3'].indexOf(p.get('d')) >= 0) { G.d = +p.get('d'); out.shared = true; }
     var keys = ['p', 'a', 'b'];
@@ -2243,7 +2313,13 @@ function renderTools() {
       var q = String(p.get('q') || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
       G.q = q; out.shared = true;
     }
-    if (p.has('v')) S.status.modeOverride = null;
+    if (p.has('m')) {
+      var mv = p.get('m');
+      if (mv === 'living' || mv === 'visit') {
+        S.status.modeOverride = (mv === deriveMode(S.status.visa)) ? null : mv;
+        out.shared = true;
+      }
+    }
     if (out.shared) G.touched = true;
     return out;
   }
@@ -2270,6 +2346,7 @@ function renderTools() {
     if (vt && !reduce && typeof document.startViewTransition === 'function') {
       try {
         var tr = document.startViewTransition(update);
+        if (tr && tr.ready && tr.ready.catch) tr.ready.catch(function () {});
         if (tr && tr.finished && tr.finished.catch) tr.finished.catch(function () {});
       } catch (e3) { update(); }
     } else {
@@ -2301,8 +2378,8 @@ function renderTools() {
       navigator.clipboard.writeText(url).then(function () { toast(gt('shareDone')); }, fallback);
     } else fallback();
   }
-  function openGenUISheet() {
-    showSheet('genui', gt('sheetTitle'), genuiSheetBody());
+  function openGenUISheet(back) {
+    showSheet('genui', gt('sheetTitle'), genuiSheetBody(), back ? { back: back } : null);
   }
   function openGenCard(id) {
     var it = gItem(id); if (!it || !it.card) return;
@@ -2363,9 +2440,14 @@ function renderTools() {
     var e = parseISO(expISO);
     return ymd(new Date(e.getFullYear(), e.getMonth() - 4, e.getDate()));
   }
+  function radarKeys() {
+    /* v8.1 — a visitor/tourist has no ARC extension and no NHIS premium: hide those two cards */
+    return effectiveVisa() === 'tour' ? ['address', 'travel'] : ['arc', 'address', 'travel', 'nhis'];
+  }
   function radarItems() {
     var r = v7State().radar, out = [];
-    if (isISO(r.arcExpiry)) {
+    var isTour = effectiveVisa() === 'tour';
+    if (!isTour && isISO(r.arcExpiry)) {
       var dn = daysTo(r.arcExpiry), openIso = arcOpenISO(r.arcExpiry), isOpen = daysTo(openIso) <= 0;
       var atone = dn < 0 ? 'bad' : (dn <= 30 ? 'urgent' : (isOpen ? 'warn' : 'ok'));
       out.push({ key: 'arc', icon: 'idCard', title: t('v7.radar.arc.title'), date: r.arcExpiry, dday: dday(r.arcExpiry), tone: atone,
@@ -2389,12 +2471,14 @@ function renderTools() {
       var ttone = tn < 0 ? 'done' : (tn <= 7 ? 'warn' : 'ok');
       out.push({ key: 'travel', icon: 'plane', title: t('v7.radar.travel.title'), date: r.travel, dday: dday(r.travel), tone: ttone,
         sub: tn < 0 ? t('v7.radar.travel.past') : t('v7.radar.travel.by', { d: fmtDate(ymd(back)) }),
-        sort: tn < 0 ? 9999 : (tn + 400), active: tn >= 0 });
+        sort: tn < 0 ? 9999 : tn, active: tn >= 0 });
     }
-    var nIso = ymd(nhisNextDue()), nn = daysTo(nIso);
-    out.push({ key: 'nhis', icon: 'stethoscope', title: t('v7.radar.nhis.title'), date: nIso, dday: dday(nIso),
-      tone: nn <= 3 ? 'urgent' : (nn <= 7 ? 'warn' : 'ok'),
-      sub: t('v7.radar.nhis.due', { d: fmtDate(nIso) }), sort: nn, active: true });
+    if (!isTour) {
+      var nIso = ymd(nhisNextDue()), nn = daysTo(nIso);
+      out.push({ key: 'nhis', icon: 'stethoscope', title: t('v7.radar.nhis.title'), date: nIso, dday: dday(nIso),
+        tone: nn <= 3 ? 'urgent' : (nn <= 7 ? 'warn' : 'ok'),
+        sub: t('v7.radar.nhis.due', { d: fmtDate(nIso) }), sort: nn, active: true });
+    }
     return out;
   }
   function radarTop() {
@@ -2421,7 +2505,7 @@ function renderTools() {
   }
   function earrivalHomeHtml() {
     var st = S.status;
-    var show = statusMode() === 'visit' || (st.arc === 0 && (st.day === 0 || st.day === 1));
+    var show = effectiveVisa() === 'tour' || (st.arc === 0 && (st.day === 0 || st.day === 1));
     if (!show) return '';
     return '<button type="button" class="v7-ea-home" id="v7EaCard" data-act="v7-ea-open">'
       + '<span class="v7-ea-ic">' + iconDisc('planeLanding', 'teal', 40, '') + '</span>'
@@ -2645,7 +2729,7 @@ function renderTools() {
   }
   function radarSheetBodyHtml() {
     var h = '<p class="v7-pd-sub">' + esc(t('v7.radar.sub')) + '</p><div class="v7-rd-list">';
-    var keys = ['arc', 'address', 'travel', 'nhis'];
+    var keys = radarKeys();
     for (var i = 0; i < keys.length; i++) h += radarSheetCard(keys[i]);
     h += '</div><div class="v7-hint v7-rd-note">' + iconSvg('lock', 13) + '<span>' + esc(t('v7.radar.privateNote')) + '</span></div>';
     return h;
@@ -2706,15 +2790,19 @@ function renderTools() {
       + '<span class="v7-prd-main"><span class="v7-prd-t">' + esc(item ? item.title : defs.title) + '</span><span class="v7-prd-s">' + esc(item ? item.sub : defs.sub) + '</span></span>'
       + '<span class="v7-dday' + (item ? '' : ' is-none') + '">' + esc(badge) + '</span>' + iconSvg('chev', 14) + '</button>';
   }
-  function pocketV7Html() {
+  function pocketRadarHtml() {
     var h = '', byKey = {}, i;
     var items = radarItems();
     for (i = 0; i < items.length; i++) byKey[items[i].key] = items[i];
     h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.radar.title')) + '</h2><button type="button" class="sec-link" data-act="v7-radar-open">' + esc(t('v7.radar.editDates')) + chev + '</button></div>';
     h += '<div class="v7-prd-list">';
-    var keys = ['arc', 'address', 'travel', 'nhis'];
+    var keys = radarKeys();
     for (i = 0; i < keys.length; i++) h += pocketRadarCard(keys[i], byKey[keys[i]] || null);
     h += '</div>';
+    return h;
+  }
+  function pocketDecoderHtml() {
+    var h = '', i;
     /* Paper Decoder */
     h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.pd.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.pd.badge')) + '</span></div><div class="v7-pd-list">';
     var forms = V7.forms || [];
@@ -2724,23 +2812,32 @@ function renderTools() {
         + '<span class="v7-pd-row-main"><span class="v7-pd-row-t">' + esc(L(f.title)) + '</span><span class="v7-pd-row-s">' + esc(L(f.oneline)) + '</span></span>' + chev + '</button>';
     }
     h += '</div>';
+    return h;
+  }
+  function pocketEaHtml() {
     /* e-Arrival Card */
-    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.ea.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.ea.pack')) + '</span></div>';
+    var h = '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.ea.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.ea.pack')) + '</span></div>';
     h += '<button type="button" class="v7-pd-row v7-ea-row" data-act="v7-ea-open">' + iconDisc('planeLanding', 'teal', 40, 'v7-pd-row-ic')
       + '<span class="v7-pd-row-main"><span class="v7-pd-row-t">' + esc(t('v7.ea.homeTitle')) + '</span><span class="v7-pd-row-s">' + esc(t('v7.ea.homeSub')) + '</span></span>' + chev + '</button>';
     return h;
   }
 
   /* ---- Guides tab tiles ---- */
-  function v7GuidesHtml() {
+  function v7GuidesHtml(part) {
     function tile(act, id, icon, tone, title, sub) {
       return '<button type="button" class="v7-tile" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '>'
         + '<span class="v7-tile-ic ic-disc tone-' + tone + '">' + iconSvg(icon, 24) + '</span>'
         + '<span class="v7-tile-main"><span class="v7-tile-t">' + esc(title) + '</span><span class="v7-tile-s">' + esc(sub) + '</span></span>'
         + '<span class="chev">' + iconSvg('chev', 15) + '</span></button>';
     }
-    var h = '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.guides.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.badge.new')) + '</span></div><div class="v7-tiles">';
-    h += tile('v7-ea-open', '', 'planeLanding', 'teal', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), t('v7.guides.eaSub'));
+    var h = '';
+    if (part === 'ea') {
+      h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.ea.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.ea.pack')) + '</span></div><div class="v7-tiles">';
+      h += tile('v7-ea-open', '', 'planeLanding', 'teal', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), t('v7.guides.eaSub'));
+      h += '</div>';
+      return h;
+    }
+    h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('v7.guides.title')) + '</h2><span class="v7-newpill">' + esc(t('v7.badge.new')) + '</span></div><div class="v7-tiles">';
     h += tile('v7-pd-open', 'arc', 'clipboard', 'violet', t('v7.pd.title') + ' · ' + t('v7.pd.badge'), t('v7.guides.pdSub'));
     h += tile('v7-radar-open', '', 'calendar', 'amber', t('v7.radar.label'), t('v7.guides.rdSub'));
     h += '</div>';
@@ -2817,7 +2914,7 @@ function renderTools() {
       case 'open-qa': openQASheet(); break;
       case 'qa-ask': openAskSheet(); break;
       case 'qa-cat': {
-        QA.cat = lt.getAttribute('data-cat') || 'all'; QA.userCat = true; QA.open = null;
+        QA.cat = lt.getAttribute('data-cat') || 'all'; QA.tempCat = null; QA.userCat = true; QA.open = null;
         var qc = document.querySelectorAll('#sheetRoot .qa-chips .gchip');
         for (var qi = 0; qi < qc.length; qi++) qc[qi].classList.toggle('on', qc[qi].getAttribute('data-cat') === QA.cat);
         refreshQAList(); break;
@@ -2847,10 +2944,11 @@ function renderTools() {
       case 'card-close': closeCard(); break;
       case 'card-billboard': el('cardRoot').classList.toggle('billboard'); break;
       case 'card-listen': if (curCard) speak(curCard.ko, 'ko'); break;
-      case 'open-genui': openGenUISheet(); break;
+      case 'open-genui': openGenUISheet(lt.getAttribute('data-back')); break;
       case 'g-set': { var gk = lt.getAttribute('data-k'); var gval = lt.getAttribute('data-v'); if (gk === 'v' && G_VISAS.indexOf(gval) >= 0) G.v = gval; if (gk === 'd') G.d = (+gval) || 0; G.touched = true; statusChanged(true); break; }
       case 'g-toggle': { var tk = lt.getAttribute('data-k'); if (tk === 'p' || tk === 'a' || tk === 'b') G[tk] = G[tk] ? 0 : 1; G.touched = true; statusChanged(true); break; }
       case 'g-quick': { var qi = +lt.getAttribute('data-i'); var ql = (GENUI.ui.quick && (GENUI.ui.quick[S.lang] || GENUI.ui.quick.en)) || []; if (ql[qi]) { G.q = gNorm(G.q) === gNorm(ql[qi]) ? '' : ql[qi]; G.touched = true; queryAfterChange(true); } break; }
+      case 'g-more': { var mk = lt.getAttribute('data-k'); if (mk === 'works' || mk === 'blocked') G_MORE[mk] = !G_MORE[mk]; var sb1 = el('sgResults'); if (sb1) sb1.innerHTML = genuiBoardHtml(true); break; }
       case 'g-clear': G.q = ''; G.touched = true; queryAfterChange(true); break;
       case 'g-reset': G.v = 'd4'; G.d = 0; G.p = 0; G.a = 0; G.b = 0; G.q = ''; S.status.modeOverride = null; G.touched = true; statusChanged(false); break;
       case 'g-share': genuiShare(lt); break;
@@ -2865,9 +2963,9 @@ function renderTools() {
       case 'sr-quick': setSearchQuery(lt.getAttribute('data-q')); break;
       case 'sr-card': openGenItem(lt.getAttribute('data-id')); break;
       case 'sr-guide': openGuideDetail(lt.getAttribute('data-id')); break;
-      case 'sr-qa': openQASheet({ open: lt.getAttribute('data-key'), cat: 'all', query: '' }); break;
+      case 'sr-qa': openQASheet({ open: lt.getAttribute('data-key'), tempCat: 'all', query: '' }); break;
       case 'home-works-toggle': homeWorksAll = !homeWorksAll; var hw = el('homeWorks'); if (hw) hw.innerHTML = homeWorksHtml(); break;
-      case 'qa-open-one': openQASheet({ open: lt.getAttribute('data-key'), cat: 'all', query: '' }); break;
+      case 'qa-open-one': openQASheet({ open: lt.getAttribute('data-key'), tempCat: 'all', query: '' }); break;
       case 'go-pocket-chk': switchTab('pocket'); setTimeout(function () { var c = el('v6Checklist'); if (c) { try { c.scrollIntoView({ block: 'start' }); } catch (e) {} } }, 60); break;
       case 'pwa-add': pwaAddClick(); break;
       /* ---- v7 actions ---- */
@@ -2948,8 +3046,10 @@ function renderTools() {
     if (genuiShared.shared) save();
     applyStatic();
     QA.cat = statusQaCat(); /* Q&A default chip follows My Status */
+    lastStatusKey = effectiveVisa();
     var hash = (location.hash || '').replace('#', '');
-    switchTab(genuiShared.shared ? 'home' : (TABS.indexOf(hash) >= 0 ? hash : 'home'));
+    /* v8.1 — an explicit tab hash (#pocket …) always wins, even after state is in the URL */
+    switchTab(TABS.indexOf(hash) >= 0 ? hash : 'home');
     if (genuiShared.shared && (G.q || '').trim()) setTimeout(function () { if (S.tab === 'home') openSearchOverlay(G.q, true); }, 160);
     if (!S.fxCache || (Date.now() - S.fxCache.ts) > 6 * 3600 * 1000) loadFx();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

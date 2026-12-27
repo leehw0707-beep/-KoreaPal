@@ -1,5 +1,5 @@
-/* KoreaPal v8.0.0 — service worker (network-first, offline fallback) · 5 languages */
-const CACHE = 'koreapal-v8.0.0';
+/* KoreaPal v8.1.0 — service worker (network-first, offline fallback) · 5 languages */
+const CACHE = 'koreapal-v8.1.0';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js',
   './data/i18n.js', './data/cards.js', './data/cards.json', './data/qa-seed.js', './data/genui.js', './data/v7.js',
