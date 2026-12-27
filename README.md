@@ -3,6 +3,9 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt, 한국어 and ภาษาไทย (5 languages).
 
+**v8.2.4 (cache `koreapal-v8.2.4`) — Naver Search Advisor ownership meta tag (2026-12-27).**
+- `index.html` `<head>`: added `<meta name="naver-site-verification" content="4713ef28cce494a675841fbdd0519759e0e381fe" />` right below the Google tag (token from user's Naver Search Advisor site-ownership screen for `https://koreapal.pages.dev`). No UI/data change. Version bump: `sw.js` cache `koreapal-v8.2.4`, `index.html` `?v=8.2.4`, `data/genui.js` meta `8.2.4`. Naver ownership check `[소유확인]` is the user's next click.
+
 **v8.2.3 (cache `koreapal-v8.2.3`) — Google Search Console ownership meta tag (2026-12-27).**
 - `index.html` `<head>`: added `<meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />` (same Google account-level token as the 3 telecom sites) → GSC property `https://koreapal.pages.dev/` verified 2026-12-27, `sitemap.xml` submitted. No UI/data change. Version bump: `sw.js` cache `koreapal-v8.2.3`, `index.html` `?v=8.2.3`, `data/genui.js` meta `8.2.3`. Naver Search Advisor tag: pending (needs user Naver login).
 

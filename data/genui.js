@@ -1,15 +1,16 @@
-/* KoreaPal v8.2.3 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
+/* KoreaPal v8.2.4 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
    Loaded before app.js. UI strings + 72h plan templates live here so the v4 i18n stays untouched.
    v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards.
    v8.2.1: phone-number + roaming-esim carry HelloUSIM (KakaoTalk chat / website) links first, with a 5-language transparency note.
    v8.2.2: link audit fixes — E-Gen emergency room / pharmacy / hospital maps (Korean, 1330 interpreter), Medical Korea EN,
    NHIS Guidance for foreigners, Seoul housing deep links + i-ros + Gov24, VisitKorea Shopping (Alipay+ / WeChat Pay / UnionPay),
    k.ride + Kakao T download / service links.
-   v8.2.3: Google Search Console ownership meta tag added in index.html (no UI or data change). */
+   v8.2.3: Google Search Console ownership meta tag added in index.html (no UI or data change).
+   v8.2.4: Naver Search Advisor ownership meta tag added in index.html (no UI or data change). */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.2.3",
+  "version": "8.2.4",
   "verified": "2026-12-25",
   "languages": [
    "en",
