@@ -1,11 +1,14 @@
-/* KoreaPal v8.2.0 — v6 core + e-Arrival Card 3-minute pack,
+/* KoreaPal v8.2.1 — v6 core + e-Arrival Card 3-minute pack,
    Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step.
    v8.1.1: removed document.startViewTransition from genuiPaint() — on Android Chrome Custom Tab /
    foldables the View Transition snapshot lifted #homeWorks/#sgResults above #sheetRoot and made the
    open My Status sheet flash and vanish on every chip tap. My Status now repaints in place.
    v8.2.0: solution-first My Status — the three dead number boxes became one "지금 딱 1개만" card
    (solModel / solCardHtml / solLinksHtml) with a real simulated unlock count, 3 deep links, a
-   solution line at the top of the Full plan sheet, and people wording in 5 languages. */
+   solution line at the top of the Full plan sheet, and people wording in 5 languages.
+   v8.2.1: phone-number + roaming-esim show HelloUSIM (KakaoTalk chat / website) buttons first and
+   render each item's 5-language transparency note (it.note) under the buttons — on the card and in
+   the detail sheet. No phone number is shown anywhere. */
 (function () {
   'use strict';
 
@@ -2355,6 +2358,8 @@ function renderTools() {
     if (it.card) h += '<button type="button" class="genui-act genui-act-card" data-act="g-card" data-id="' + esc(it.id) + '">' + iconSvg('speaker', 14) + '<span>' + esc(gt('cardBtn')) + '</span></button>';
     h += '<button type="button" class="genui-act genui-act-more" data-act="g-detail" data-id="' + esc(it.id) + '"><span>' + esc(gt('details')) + '</span>' + iconSvg('chev', 13) + '</button>';
     h += '</div>';
+    /* v8.2.1 — small transparency note right under the HelloUSIM buttons (5 languages, item data) */
+    if (it.note) h += '<div class="genui-note genui-note-card">' + iconSvg('lock', 11) + '<span>' + esc(gL(it.note)) + '</span></div>';
     /* Quiet meta footer row — always right-aligned on its own hairline row so it never dangles mid-wrap */
     h += '<div class="genui-footrow">' + reportBtnHtml(it.id, 'genui-report-foot') + '</div></article>';
     return h;
@@ -2586,6 +2591,8 @@ function renderTools() {
       body += '<a class="btn ' + (i === 0 ? 'btn-pri' : 'btn-out') + ' btn-block" href="' + esc(u) + '"' + (tel ? '' : ' target="_blank" rel="noopener"') + '>'
         + iconSvg(tel ? 'phone' : 'arrowUpRight', 15) + '<span>' + esc(lab) + '</span></a>';
     }
+    /* v8.2.1 — small transparency note right under the link buttons */
+    if (it.note) body += '<div class="genui-note genui-note-dt">' + iconSvg('lock', 12) + '<span>' + esc(gL(it.note)) + '</span></div>';
     if (it.card) body += '<button type="button" class="btn btn-soft btn-block" data-act="g-card" data-id="' + esc(it.id) + '">' + iconSvg('speaker', 15) + '<span>' + esc(gt('cardBtn')) + '</span></button>';
     if (PD_BY_GENUI[it.id]) body += '<button type="button" class="btn btn-soft btn-block" data-act="v7-pd-open" data-id="' + esc(PD_BY_GENUI[it.id]) + '">' + iconSvg('clipboard', 15) + '<span>' + esc(t('v7.pd.open')) + '</span></button>';
     body += '</div>';

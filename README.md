@@ -3,6 +3,13 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt, 한국어 and ภาษาไทย (5 languages).
 
+**v8.2.1 (cache `koreapal-v8.2.1`) — HelloUSIM buttons on the phone-number & roaming/eSIM cards.**
+- **`한국 번호 개통` (`phone-number`) and `로밍 · eSIM` (`roaming-esim`) now lead with two HelloUSIM buttons** — ① `헬로유심 카톡 상담` → `https://pf.kakao.com/_ZgTDX/chat` ② `헬로유심 홈페이지 (10개국어·요금제)` → `https://hello-usim.pages.dev/` (both checked HTTP 200; the site's language menu has 10 languages). The existing `1345` / `1330` call buttons and the Korean show-card stay below them on `phone-number`; every other card keeps its own official links.
+- **Transparency note in 5 languages** (`it.note`) right under the link buttons, on the action card and in the detail sheet: HelloUSIM is the foreigner prepaid-phone help channel run alongside this app; a prepaid SIM works with a passport, while identity verification and postpaid plans come after ARC.
+- **No phone number anywhere** — a repo-wide grep for the old mobile number digits → 0 hits. Links are HTTPS (KakaoTalk channel / website) and `tel:1345` / `tel:1330` only.
+- Link labels in `links[i][1]` are now 5-language objects (`gLinkLabel()` picks the current language); `data/genui.js` meta version `8.2.1`, `sw.js` cache `koreapal-v8.2.1`, `index.html` `?v=8.2.1`; `app.js` `genuiCardHtml()` / `openGenItem()` render `it.note`; `.genui-note` contrast raised to `#566970`. `document.startViewTransition` stays removed (v8.1.1).
+- Live QA: `saebom/koreapal-v821-live-check/` — 390×844 + 880×1000, no-phone branch → `한국 번호 개통` card & detail, HelloUSIM link click, 5-language overflow check, console errors 0.
+
 **v8.2.0 (cache `koreapal-v8.2.0`) — solution-first My Status: "지금 딱 1개만 하면 돼요" card.**
 - **My Status bottom — the three dead number boxes (works / blocked / checklist) are gone.** In their place one solution card is computed from the real state (`effectiveVisa()`, phone · ARC · bank, checklist, e-Arrival):
   ① no Korean number → *Get a Korean phone number first* ② number, no ARC → *Apply for your ARC* ③ number + ARC, no bank → *Open a bank account* ④ all three → the next unfinished checklist step ⑤ all done → *All set for your first days in Korea!* + 4 quick tools.

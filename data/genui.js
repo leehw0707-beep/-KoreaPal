@@ -1,10 +1,11 @@
-/* KoreaPal v8.2 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
+/* KoreaPal v8.2.1 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
    Loaded before app.js. UI strings + 72h plan templates live here so the v4 i18n stays untouched.
-   v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. */
+   v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards.
+   v8.2.1: phone-number + roaming-esim carry HelloUSIM (KakaoTalk chat / website) links first, with a 5-language transparency note. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.2.0",
+  "version": "8.2.1",
   "verified": "2026-12-25",
   "languages": [
    "en",
@@ -13,7 +14,7 @@ window.KP_GENUI = {
    "ko",
    "th"
   ],
-  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). v8.2: human wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. No telecom sales, no personal data stored."
+  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). v8.2: human wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. v8.2.1: phone-number and roaming-esim link to the HelloUSIM prepaid-SIM help channel (KakaoTalk chat / website) with a transparency note. No personal data stored."
  },
  "ui": {
   "eyebrow": {
@@ -3760,7 +3761,36 @@ window.KP_GENUI = {
     "ข้อมูล",
     "อินเทอร์เน็ต",
     "ซิมท่องเที่ยว"
-   ]
+   ],
+   "links": [
+    [
+     "https://pf.kakao.com/_ZgTDX/chat",
+     {
+      "ko": "헬로유심 카톡 상담",
+      "en": "HelloUSIM KakaoTalk Chat",
+      "zh": "HelloUSIM KakaoTalk 咨询",
+      "vi": "Chat KakaoTalk HelloUSIM",
+      "th": "แชท KakaoTalk HelloUSIM"
+     }
+    ],
+    [
+     "https://hello-usim.pages.dev/",
+     {
+      "ko": "헬로유심 홈페이지 (10개국어·요금제)",
+      "en": "HelloUSIM Website (Plans · 10 Languages)",
+      "zh": "HelloUSIM 官网 (套餐 · 10种语言)",
+      "vi": "Trang web HelloUSIM (Gói · 10 ngôn ngữ)",
+      "th": "เว็บไซต์ HelloUSIM (แพ็กเกจ · 10 ภาษา)"
+     }
+    ]
+   ],
+   "note": {
+    "ko": "HelloUSIM은 이 앱과 함께 운영하는 외국인 선불폰 안내 채널이에요. 여권만으로 선불 유심을 쓸 수 있고, 본인인증·후불 요금제는 ARC 발급 후에 가능해요.",
+    "en": "HelloUSIM is a prepaid-phone help channel for foreigners run alongside this app. A prepaid SIM works with your passport alone; identity verification and postpaid plans come after you get your ARC.",
+    "zh": "HelloUSIM 是与本 App 共同运营的外国人预付费手机咨询渠道。仅凭护照即可使用预付费 SIM；身份验证和后付费套餐需在领取 ARC 后办理。",
+    "vi": "HelloUSIM là kênh tư vấn SIM trả trước cho người nước ngoài, cùng vận hành với ứng dụng này. SIM trả trước chỉ cần hộ chiếu; xác minh danh tính và gói trả sau cần sau khi có ARC.",
+    "th": "HelloUSIM คือช่องทางให้คำปรึกษาเรื่องซิมเติมเงินสำหรับชาวต่างชาติที่ดำเนินการร่วมกับแอปนี้ ซิมเติมเงินใช้แค่หนังสือเดินทางก็ได้ ส่วนการยืนยันตัวตนและแพ็กเกจรายเดือนต้องทำหลังได้รับ ARC"
+   }
   },
   {
    "id": "phone-number",
@@ -3823,6 +3853,26 @@ window.KP_GENUI = {
    ],
    "links": [
     [
+     "https://pf.kakao.com/_ZgTDX/chat",
+     {
+      "ko": "헬로유심 카톡 상담",
+      "en": "HelloUSIM KakaoTalk Chat",
+      "zh": "HelloUSIM KakaoTalk 咨询",
+      "vi": "Chat KakaoTalk HelloUSIM",
+      "th": "แชท KakaoTalk HelloUSIM"
+     }
+    ],
+    [
+     "https://hello-usim.pages.dev/",
+     {
+      "ko": "헬로유심 홈페이지 (10개국어·요금제)",
+      "en": "HelloUSIM Website (Plans · 10 Languages)",
+      "zh": "HelloUSIM 官网 (套餐 · 10种语言)",
+      "vi": "Trang web HelloUSIM (Gói · 10 ngôn ngữ)",
+      "th": "เว็บไซต์ HelloUSIM (แพ็กเกจ · 10 ภาษา)"
+     }
+    ],
+    [
      "tel:1345",
      "1345"
     ],
@@ -3831,6 +3881,13 @@ window.KP_GENUI = {
      "1330"
     ]
    ],
+   "note": {
+    "ko": "HelloUSIM은 이 앱과 함께 운영하는 외국인 선불폰 안내 채널이에요. 여권만으로 선불 유심을 쓸 수 있고, 본인인증·후불 요금제는 ARC 발급 후에 가능해요.",
+    "en": "HelloUSIM is a prepaid-phone help channel for foreigners run alongside this app. A prepaid SIM works with your passport alone; identity verification and postpaid plans come after you get your ARC.",
+    "zh": "HelloUSIM 是与本 App 共同运营的外国人预付费手机咨询渠道。仅凭护照即可使用预付费 SIM；身份验证和后付费套餐需在领取 ARC 后办理。",
+    "vi": "HelloUSIM là kênh tư vấn SIM trả trước cho người nước ngoài, cùng vận hành với ứng dụng này. SIM trả trước chỉ cần hộ chiếu; xác minh danh tính và gói trả sau cần sau khi có ARC.",
+    "th": "HelloUSIM คือช่องทางให้คำปรึกษาเรื่องซิมเติมเงินสำหรับชาวต่างชาติที่ดำเนินการร่วมกับแอปนี้ ซิมเติมเงินใช้แค่หนังสือเดินทางก็ได้ ส่วนการยืนยันตัวตนและแพ็กเกจรายเดือนต้องทำหลังได้รับ ARC"
+   },
    "card": {
     "ko": "선불 유심으로 번호를 만들고 싶어요. 여권만 있는데 가능할까요?",
     "tr": {
