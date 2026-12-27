@@ -1323,7 +1323,7 @@ function renderTools() {
     var h = '<div class="sheet-sub qa-intro">' + esc(t('qa.bannerSub')) + '</div>';
     h += '<div class="gsearch qa-search">' + searchSvgSm + '<input id="qaSearch" type="search" autocomplete="off" placeholder="' + esc(t('qa.searchPh')) + '" value="' + esc(QA.query) + '" aria-label="' + esc(t('qa.searchPh')) + '"></div>';
     h += '<div class="chipbar qa-chips">' + QA_CATS.map(function (c) {
-      return '<button type="button" class="gchip' + (QA.cat === c ? ' on' : '') + '" data-act="qa-cat" data-cat="' + c + '">' + esc(t('qa.cat.' + c)) + '</button>';
+      return '<button type="button" class="gchip' + (!QA.tempCat && QA.cat === c ? ' on' : '') + '" data-act="qa-cat" data-cat="' + c + '">' + esc(t('qa.cat.' + c)) + '</button>';
     }).join('') + '</div>';
     h += '<button type="button" class="btn btn-pri btn-block qa-ask-btn" data-act="qa-ask">' + iconSvg('chat', 16) + '<span>' + esc(t('qa.askBtn')) + '</span></button>';
     h += '<div id="qaOffline">' + qaOfflineHtml() + '</div>';
@@ -1338,7 +1338,20 @@ function renderTools() {
   function openQASheet(opts) {
     opts = opts || {};
     if (opts.cat) { QA.cat = opts.cat; QA.userCat = true; }
-    QA.tempCat = opts.tempCat || null;   /* one-off filter (e.g. show the featured question) without touching the default chip */
+    QA.tempCat = null;
+    /* one-off filter (e.g. show a featured question) without touching the default chip —
+       only needed when that question is not already visible under the default chip */
+    if (opts.tempCat) {
+      var tc = opts.tempCat;
+      if (opts.open) {
+        var rows0 = qaRows();
+        for (var ri = 0; ri < rows0.length; ri++) if (rows0[ri].key === opts.open) {
+          if (QA.cat === 'all' || rows0[ri].cat === QA.cat) tc = null;
+          break;
+        }
+      }
+      QA.tempCat = tc;
+    }
     if (opts.userCat) QA.userCat = true;
     QA.open = opts.open || null;
     QA.query = opts.query || '';
@@ -1685,7 +1698,7 @@ function renderTools() {
   function queryAfterChange(vt) { saveGenui(); genuiSyncUrl(); genuiPaint(vt); }
   function refreshQASheetChips() {
     var chips = document.querySelectorAll('#sheetRoot .qa-chips .gchip');
-    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-cat') === QA.cat);
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', !QA.tempCat && chips[i].getAttribute('data-cat') === QA.cat);
     refreshQAList();
   }
 
