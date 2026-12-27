@@ -1,9 +1,10 @@
-/* KoreaPal v7 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
-   Loaded before app.js. UI strings + 72h plan templates live here so the 4-language v4 i18n stays untouched. */
+/* KoreaPal v8.2 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
+   Loaded before app.js. UI strings + 72h plan templates live here so the v4 i18n stays untouched.
+   v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.1.1",
+  "version": "8.2.0",
   "verified": "2026-12-25",
   "languages": [
    "en",
@@ -12,7 +13,7 @@ window.KP_GENUI = {
    "ko",
    "th"
   ],
-  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). No telecom sales, no personal data stored."
+  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). v8.2: human wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. No telecom sales, no personal data stored."
  },
  "ui": {
   "eyebrow": {
@@ -30,11 +31,11 @@ window.KP_GENUI = {
    "th": "เกาหลีของคุณ ตอนนี้เลย"
   },
   "sub": {
-   "en": "Tap your status, type one word — what works now, what's blocked and the workaround reshuffle live.",
-   "zh": "点选状态，输入一个词：现在能做的、还被卡住的、绕行办法马上重排。",
-   "vi": "Chọn trạng thái, nhập một từ — việc làm được ngay, việc còn kẹt và cách vòng tự sắp xếp lại.",
-   "ko": "상태 칩을 누르고 한 단어만 입력하세요. 되는 것·막힌 것·우회 루트가 바로 바뀝니다.",
-   "th": "แตะสถานะของคุณ พิมพ์หนึ่งคำ — ทำได้ตอนนี้ ติดอะไร และทางเลี่ยงจะจัดใหม่ทันที"
+   "en": "Tap your status, type one word — apps you can use now, apps you can't use yet and what to do instead reshuffle live.",
+   "zh": "点选状态，输入一个词：现在能用的 App、暂时不能用的 App、替代做法马上重排。",
+   "vi": "Chọn trạng thái, nhập một từ — ứng dụng dùng được ngay, ứng dụng chưa dùng được và cách thay thế tự sắp xếp lại.",
+   "ko": "상태 칩을 누르고 한 단어만 입력하세요. 지금 쓸 수 있는 앱·아직 못 쓰는 앱·대신 할 방법이 바로 바뀝니다.",
+   "th": "แตะสถานะของคุณ พิมพ์หนึ่งคำ — แอปที่ใช้ได้ตอนนี้ แอปที่ยังใช้ไม่ได้ และทางเลือกแทนจะจัดใหม่ทันที"
   },
   "openSheet": {
    "en": "Open full screen",
@@ -233,25 +234,25 @@ window.KP_GENUI = {
    "th": "ถามด่วน"
   },
   "sec.works": {
-   "en": "Works right now",
-   "zh": "现在就能用",
-   "vi": "Dùng được ngay",
-   "ko": "지금 당장 가능",
-   "th": "ทำได้ตอนนี้"
+   "en": "Apps you can use now",
+   "zh": "现在能用的 App",
+   "vi": "App dùng được ngay",
+   "ko": "지금 쓸 수 있는 앱",
+   "th": "แอปที่ใช้ได้ตอนนี้"
   },
   "sec.needs": {
-   "en": "Not yet",
-   "zh": "还不行",
-   "vi": "Chưa được",
-   "ko": "아직 막힘",
-   "th": "ยังไม่ได้"
+   "en": "Apps you can't use yet",
+   "zh": "暂时不能用的 App",
+   "vi": "App chưa dùng được",
+   "ko": "아직 못 쓰는 앱",
+   "th": "แอปที่ยังใช้ไม่ได้"
   },
   "sec.work": {
-   "en": "Workaround",
-   "zh": "绕行 / 替代方案",
-   "vi": "Cách vòng / thay thế",
-   "ko": "우회·대체 루트",
-   "th": "ทางเลี่ยง"
+   "en": "What to use instead",
+   "zh": "可以先用这些",
+   "vi": "Dùng tạm cách này",
+   "ko": "대신 이렇게 하세요",
+   "th": "ใช้ตัวนี้แทน"
   },
   "sec.plan": {
    "en": "Next 72 hours",
@@ -324,18 +325,18 @@ window.KP_GENUI = {
    "th": "การ์ดภาษาเกาหลี"
   },
   "when": {
-   "en": "Opens when",
-   "zh": "何时可用",
-   "vi": "Khi nào mở",
-   "ko": "열리는 시점",
-   "th": "จะเปิดเมื่อ"
+   "en": "When it works",
+   "zh": "什么时候能用",
+   "vi": "Khi nào dùng được",
+   "ko": "언제 열려요",
+   "th": "เมื่อไหร่จะใช้ได้"
   },
   "why": {
-   "en": "Why blocked",
-   "zh": "卡在哪里",
-   "vi": "Vì sao kẹt",
-   "ko": "막힌 이유",
-   "th": "ทำไมยังติด"
+   "en": "Why it's not ready yet",
+   "zh": "为什么还不能用",
+   "vi": "Vì sao chưa dùng được",
+   "ko": "왜 아직 안 되나요",
+   "th": "ทำไมยังใช้ไม่ได้"
   },
   "seeNote": {
    "en": "Check note",
@@ -478,11 +479,11 @@ window.KP_GENUI = {
    "th": "ใบอนุญาตทำงาน"
   },
   "st.open": {
-   "en": "Works right now",
+   "en": "You can use it now",
    "zh": "现在就能用",
    "vi": "Dùng được ngay",
-   "ko": "지금 바로 가능",
-   "th": "ทำได้ตอนนี้"
+   "ko": "지금 쓸 수 있어요",
+   "th": "ใช้ได้ตอนนี้เลย"
   },
   "st.needs_phone": {
    "en": "Needs a Korean number",
@@ -583,11 +584,11 @@ window.KP_GENUI = {
    "th": "สถานะของฉัน"
   },
   "tool.sub": {
-   "en": "3 taps + one word: what works, what's blocked, the workaround",
-   "zh": "3 次点选 + 一个词：能做、卡住、绕行",
-   "vi": "3 lần chạm + một từ: làm được, còn kẹt, cách vòng",
-   "ko": "칩 3개 + 한 단어로 되는 것·막힌 것·우회 루트",
-   "th": "แตะ 3 ครั้ง + หนึ่งคำ: ทำได้อะไร ติดอะไร ทางเลี่ยงคืออะไร"
+   "en": "Apps you can use now, what's blocking the rest and how to fix it",
+   "zh": "现在能用的 App、还不能用的原因和解决办法，一眼看懂",
+   "vi": "App dùng được ngay, lý do chưa dùng được và cách khắc phục",
+   "ko": "지금 쓸 수 있는 앱·못 쓰는 이유·해결 방법 한눈에",
+   "th": "แอปที่ใช้ได้ตอนนี้ ติดอะไร และแก้ยังไง"
   },
   "aria.live": {
    "en": "Live result for your status",
@@ -646,6 +647,174 @@ window.KP_GENUI = {
    "vi": "Thu gọn",
    "ko": "접기",
    "th": "ย่อ"
+  },
+  "sol.eyebrow": {
+   "ko": "지금 딱 1개만 하면 돼요",
+   "en": "Just one thing to do now",
+   "zh": "现在只要办 1 件事",
+   "vi": "Chỉ cần làm 1 việc ngay bây giờ",
+   "th": "ตอนนี้ทำแค่เรื่องเดียวพอ"
+  },
+  "sol.phone.title": {
+   "ko": "한국 휴대폰 번호 먼저 만들기",
+   "en": "Get a Korean phone number first",
+   "zh": "先办一个韩国手机号",
+   "vi": "Làm số điện thoại Hàn Quốc trước tiên",
+   "th": "ทำเบอร์มือถือเกาหลีก่อน"
+  },
+  "sol.arc.title": {
+   "ko": "외국인등록증(ARC) 신청하기",
+   "en": "Apply for your ARC",
+   "zh": "申请外国人登录证（ARC）",
+   "vi": "Nộp đơn xin Thẻ cư trú (ARC)",
+   "th": "ยื่นขอ ARC (บัตรต่างด้าว)"
+  },
+  "sol.bank.title": {
+   "ko": "은행 계좌 만들기",
+   "en": "Open a bank account",
+   "zh": "开一个银行账户",
+   "vi": "Mở tài khoản ngân hàng",
+   "th": "เปิดบัญชีธนาคาร"
+  },
+  "sol.ea.title": {
+   "ko": "전자입국신고 3분 완료하기",
+   "en": "Finish your e-Arrival Card (3 min)",
+   "zh": "3 分钟完成电子入境申报",
+   "vi": "Hoàn tất khai báo nhập cảnh điện tử (3 phút)",
+   "th": "กรอก e-Arrival Card ให้เสร็จใน 3 นาที"
+  },
+  "sol.arrive.title": {
+   "ko": "입국 직후 필수(교통·결제·유심) 바로 준비하기",
+   "en": "Set up transport, payment & SIM right after arrival",
+   "zh": "入境后马上备齐交通、支付和手机卡",
+   "vi": "Chuẩn bị ngay giao thông · thanh toán · SIM sau khi nhập cảnh",
+   "th": "เตรียมการเดินทาง การจ่ายเงิน และซิมทันทีหลังเข้าประเทศ"
+  },
+  "sol.unlock": {
+   "ko": "이것만 있으면 지금 못 쓰는 {n}개 앱이 열려요",
+   "en": "With just this, {n} apps you can't use yet will work",
+   "zh": "只要办好这个，现在还打不开的 {n} 个 App 就能用",
+   "vi": "Chỉ cần điều này, {n} ứng dụng chưa dùng được sẽ dùng được",
+   "th": "แค่มีสิ่งนี้ แอปที่ยังใช้ไม่ได้ {n} แอปจะใช้งานได้"
+  },
+  "sol.nextStep": {
+   "ko": "다음 필수 단계예요",
+   "en": "This is the next required step",
+   "zh": "这是下一步必办的事",
+   "vi": "Đây là bước bắt buộc tiếp theo",
+   "th": "นี่คือขั้นตอนจำเป็นถัดไป"
+  },
+  "sol.go": {
+   "ko": "지금 해결하기",
+   "en": "Do this now",
+   "zh": "现在去办",
+   "vi": "Làm ngay",
+   "th": "ไปทำเลย"
+  },
+  "sol.arrive.sub": {
+   "ko": "지금 쓸 수 있는 앱 {n}개 — 1순위 {title}부터",
+   "en": "{n} apps work right now — start with {title}",
+   "zh": "现在能用的 App {n} 个 — 先看 {title}",
+   "vi": "{n} ứng dụng dùng được ngay — bắt đầu với {title}",
+   "th": "มี {n} แอปที่ใช้ได้ตอนนี้ — เริ่มที่ {title}"
+  },
+  "sol.check.sub": {
+   "ko": "내 할 일 {done}/{total} — 다음 1순위예요",
+   "en": "My to-do {done}/{total} — next up",
+   "zh": "我的待办 {done}/{total} — 下一个优先事项",
+   "vi": "Việc cần làm {done}/{total} — ưu tiên tiếp theo",
+   "th": "สิ่งที่ต้องทำ {done}/{total} — สิ่งถัดไปที่ต้องทำ"
+  },
+  "sol.done.title": {
+   "ko": "입국 초기 필수 세팅 완료!",
+   "en": "All set for your first days in Korea!",
+   "zh": "入境初期必办事项全部完成！",
+   "vi": "Đã hoàn tất mọi thiết lập cần thiết khi mới nhập cảnh!",
+   "th": "ตั้งค่าจำเป็นช่วงแรกเข้าประเทศครบแล้ว!"
+  },
+  "sol.done.sub": {
+   "ko": "번호·ARC·계좌와 내 할 일 {total}/{total}까지 다 끝났어요.",
+   "en": "Phone, ARC, bank account and all {total} to-dos are done.",
+   "zh": "手机号、ARC、银行账户和 {total} 项待办全部完成。",
+   "vi": "Số điện thoại, ARC, tài khoản ngân hàng và cả {total} việc cần làm đều đã xong.",
+   "th": "เบอร์โทร ARC บัญชีธนาคาร และสิ่งที่ต้องทำครบทั้ง {total} ข้อแล้ว"
+  },
+  "sol.tools": {
+   "ko": "자주 쓰는 도구",
+   "en": "Quick tools",
+   "zh": "常用工具",
+   "vi": "Công cụ hay dùng",
+   "th": "เครื่องมือที่ใช้บ่อย"
+  },
+  "sol.tool.subway": {
+   "ko": "지하철",
+   "en": "Subway",
+   "zh": "地铁",
+   "vi": "Tàu điện",
+   "th": "รถไฟใต้ดิน"
+  },
+  "sol.links.works": {
+   "ko": "지금 쓸 수 있는 앱 {n}",
+   "en": "Apps you can use {n}",
+   "zh": "现在能用的 App {n}",
+   "vi": "App dùng được ngay {n}",
+   "th": "แอปที่ใช้ได้ตอนนี้ {n}"
+  },
+  "sol.links.needs": {
+   "ko": "아직 못 쓰는 앱 {n}",
+   "en": "Apps you can't use yet {n}",
+   "zh": "暂时不能用的 App {n}",
+   "vi": "App chưa dùng được {n}",
+   "th": "แอปที่ยังใช้ไม่ได้ {n}"
+  },
+  "sol.links.todo": {
+   "ko": "내 할 일 {done}/{total}",
+   "en": "My to-do {done}/{total}",
+   "zh": "我的待办 {done}/{total}",
+   "vi": "Việc cần làm {done}/{total}",
+   "th": "สิ่งที่ต้องทำ {done}/{total}"
+  },
+  "sol.plan.unlock": {
+   "ko": "{things}만 챙기면 {n}개 앱이 더 열려요",
+   "en": "Get {things} and {n} more apps will work",
+   "zh": "只要搞定{things}，就能多用 {n} 个 App",
+   "vi": "Chỉ cần có {things} là mở thêm {n} ứng dụng",
+   "th": "แค่ได้{things} ก็ใช้แอปเพิ่มได้อีก {n} แอป"
+  },
+  "sol.plan.check": {
+   "ko": "다음 할 일 1순위 — {item}",
+   "en": "Next to-do — {item}",
+   "zh": "待办第一优先 — {item}",
+   "vi": "Việc cần làm ưu tiên — {item}",
+   "th": "สิ่งที่ต้องทำก่อน — {item}"
+  },
+  "sol.have.phone": {
+   "ko": "번호",
+   "en": "a Korean number",
+   "zh": "手机号",
+   "vi": "số Hàn Quốc",
+   "th": "เบอร์เกาหลี"
+  },
+  "sol.have.arc": {
+   "ko": "ARC",
+   "en": "ARC",
+   "zh": "ARC",
+   "vi": "ARC",
+   "th": "ARC"
+  },
+  "sol.have.bank": {
+   "ko": "계좌",
+   "en": "a bank account",
+   "zh": "银行账户",
+   "vi": "tài khoản ngân hàng",
+   "th": "บัญชีธนาคาร"
+  },
+  "sol.join": {
+   "ko": "·",
+   "en": " + ",
+   "zh": " + ",
+   "vi": " + ",
+   "th": " + "
   }
  },
  "plan": {
@@ -657,11 +826,11 @@ window.KP_GENUI = {
    "th": "ตอนนี้: {title} — แตะ เปิด บนการ์ด"
   },
   "q-blocked": {
-   "en": "“{title}” is still blocked — use the workaround first, then unlock it.",
-   "zh": "“{title}”还不能用 — 先用绕行方案，解锁后再做。",
-   "vi": "“{title}” còn kẹt — dùng cách vòng trước, mở rồi hãy làm.",
-   "ko": "‘{title}’은 아직 막힘 — 우회 루트로 먼저 해결하고, 열리면 그때 하세요.",
-   "th": "“{title}” ยังติดอยู่ — ใช้ทางเลี่ยงก่อน แล้วค่อยปลดล็อก"
+   "en": "“{title}” isn't ready yet — use what works instead first, then unlock it.",
+   "zh": "“{title}”暂时还不能用 — 先用替代办法，等能用了再做。",
+   "vi": "“{title}” chưa dùng được — dùng cách thay thế trước, mở rồi hãy làm.",
+   "ko": "‘{title}’은 아직 못 쓰는 앱이에요 — 대신 할 방법으로 먼저 해결하고, 열리면 그때 하세요.",
+   "th": "“{title}” ยังใช้ไม่ได้ — ใช้ทางเลือกแทนก่อน แล้วค่อยปลดล็อก"
   },
   "arc-book": {
    "en": "Join HiKorea and book an immigration visit — ARC within 90 days of arrival.",
@@ -855,7 +1024,17 @@ window.KP_GENUI = {
     "ธนาคาร",
     "เปิดบัญชี",
     "บัญชี"
-   ]
+   ],
+   "card": {
+    "ko": "은행 계좌를 만들고 싶어요. ARC와 여권이 있습니다. 어떤 서류가 필요한가요?",
+    "tr": {
+     "en": "I'd like to open a bank account. I have my ARC and passport. What do I need to bring?",
+     "zh": "我想开一个银行账户。我有 ARC 和护照，需要带什么材料？",
+     "vi": "Tôi muốn mở tài khoản ngân hàng. Tôi có ARC và hộ chiếu. Cần mang giấy tờ gì?",
+     "ko": "은행 계좌를 만들고 싶어요. ARC와 여권이 있습니다. 어떤 서류가 필요한가요?",
+     "th": "我想要เปิดบัญชีธนาคาร มี ARC และหนังสือเดินทาง ต้องเตรียมอะไรบ้าง"
+    }
+   }
   },
   {
    "id": "debit-card",
@@ -3641,7 +3820,27 @@ window.KP_GENUI = {
     "เบอร์เกาหลี",
     "มือถือ",
     "เปิดเบอร์"
-   ]
+   ],
+   "links": [
+    [
+     "tel:1345",
+     "1345"
+    ],
+    [
+     "tel:1330",
+     "1330"
+    ]
+   ],
+   "card": {
+    "ko": "선불 유심으로 번호를 만들고 싶어요. 여권만 있는데 가능할까요?",
+    "tr": {
+     "en": "I'd like to get a prepaid SIM number. I only have my passport — is that possible?",
+     "zh": "我想办一张预付费 SIM 卡号码。我只有护照，可以办吗？",
+     "vi": "Tôi muốn làm số SIM trả trước. Tôi chỉ có hộ chiếu — có làm được không?",
+     "ko": "선불 유심으로 번호를 만들고 싶어요. 여권만 있는데 가능할까요?",
+     "th": "ขอทำเบอร์ซิมแบบเติมเงินครับ/ค่ะ มีแค่หนังสือเดินทาง ใช้ได้ไหม"
+    }
+   }
   },
   {
    "id": "pass-identity",

@@ -1,8 +1,11 @@
-/* KoreaPal v8.1.1 — v6 core + e-Arrival Card 3-minute pack,
+/* KoreaPal v8.2.0 — v6 core + e-Arrival Card 3-minute pack,
    Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step.
    v8.1.1: removed document.startViewTransition from genuiPaint() — on Android Chrome Custom Tab /
    foldables the View Transition snapshot lifted #homeWorks/#sgResults above #sheetRoot and made the
-   open My Status sheet flash and vanish on every chip tap. My Status now repaints in place. */
+   open My Status sheet flash and vanish on every chip tap. My Status now repaints in place.
+   v8.2.0: solution-first My Status — the three dead number boxes became one "지금 딱 1개만" card
+   (solModel / solCardHtml / solLinksHtml) with a real simulated unlock count, 3 deep links, a
+   solution line at the top of the Full plan sheet, and people wording in 5 languages. */
 (function () {
   'use strict';
 
@@ -482,7 +485,7 @@ function homeWorksHtml() {
   var works = e.works, total = works.length;
   if (!total) return '';
   var show = homeWorksAll ? works : works.slice(0, 2);
-  var h = '<div class="v6-works-head"><div class="v6-works-title"><span class="v6-works-dot"></span><h2>' + esc(gt('sec.works')) + '</h2><span class="v6-works-cnt">' + total + '</span></div>'
+  var h = '<div class="v6-works-head"><div class="v6-works-title"><span class="v6-works-dot"></span><h2>' + esc(gt('sec.works')) + '</h2><span class="v6-works-cnt">' + esc(gt('count', { n: total })) + '</span></div>'
     + '<button type="button" class="v6-works-plan" data-act="open-genui"><span>' + esc(t('v6.status.fullPlan')) + '</span>' + chev + '</button></div>';
   h += '<div class="v6-works-list genui-list">' + show.map(function (w) { return genuiCardHtml(w, 'works', true); }).join('') + '</div>';
   if (total > 2) {
@@ -1536,7 +1539,7 @@ function renderTools() {
     tour: ['save-numbers', 'esim', 'exchange', 'tmoney', 'wifi', 'map-app', 'taxi-app', 'call-1330', 'delivery-app', 'tax-refund'],
     other: ['save-numbers', 'tmoney', 'wifi', 'arc-book', 'arc-apply', 'phone', 'bank', 'nhis', 'address']
   };
-  var CHK_AUTO = { 'arc-apply': 'arc', 'phone': 'phone', 'bank': 'bank' };
+  var CHK_AUTO = { 'arc-apply': 'arc', 'arc-book': 'arc', 'phone': 'phone', 'bank': 'bank' };
   function chkModel() {
     var st = S.status;
     var visa = effectiveVisa();
@@ -1642,16 +1645,166 @@ function renderTools() {
     h += '</div>';
     return h;
   }
-  function statusSummaryHtml() {
-    var e = genuiAllEntries('');
-    var m = chkModel();
-    return '<div class="v6-status-live">'
-      + '<div class="v6-sl-item"><b>' + e.works.length + '</b><span>' + esc(gt('sec.works')) + '</span></div>'
-      + '<div class="v6-sl-item"><b>' + e.blocked.length + '</b><span>' + esc(gt('sec.needs')) + '</span></div>'
-      + '<div class="v6-sl-item"><b>' + m.done + '/' + m.total + '</b><span>' + esc(t('v6.wallet.check')) + '</span></div>'
+  /* ---------------- v8.2 — "지금 딱 1개만 하면 돼요" solution card (replaces the three dead number boxes) ---------------- */
+  function solUnlockCount(keys) {
+    /* real simulation: switch on ONLY these flags and count how many blocked apps open up */
+    var before = genuiAllEntries('').blocked.length;
+    var saved = {}, i;
+    for (i = 0; i < keys.length; i++) { saved[keys[i]] = S.status[keys[i]]; S.status[keys[i]] = 1; }
+    var after = genuiAllEntries('').blocked.length;
+    for (var k in saved) S.status[k] = saved[k];
+    return Math.max(0, before - after);
+  }
+  function solThings(keys) {
+    var out = [];
+    for (var i = 0; i < keys.length; i++) out.push(keys[i] === 'phone' ? gt('sol.have.phone') : keys[i] === 'arc' ? gt('sol.have.arc') : gt('sol.have.bank'));
+    return out.join(gt('sol.join'));
+  }
+  function eaNeedState() {
+    /* tour only: e-Arrival still to do / inside the D-3 window → 'todo' | 'window'; otherwise 'exempt' | 'past' */
+    var v = v7State();
+    if (v.eaExempt === 'arc' || v.eaExempt === 'keta' || v.eaExempt === 'crew') return 'exempt';
+    if (isISO(v.eaDate)) return daysTo(v.eaDate) >= -2 ? 'window' : 'past';
+    return S.status.day === 0 ? 'todo' : 'past';
+  }
+  /* checklist step → action card that actually has a link or Korean card (others land on the pocket checklist row) */
+  var SOL_CHK_ITEM = {
+    tmoney: 'tmoney', 'arc-book': 'hikorea-booking', 'arc-apply': 'arc', phone: 'phone-number', bank: 'bank-account',
+    nhis: 'nhis', address: 'address-change', 'part-time-permit': 'time-work-permit', 'wage-check': 'minwage',
+    'map-app': 'naver-map', 'taxi-app': 'kakaot', 'call-1330': 'call-1330', 'delivery-app': 'delivery'
+  };
+  function solModel() {
+    var visa = effectiveVisa(), st = S.status, m = chkModel();
+    var out = { visa: visa, kind: '', item: '', n: 0, done: m.done, total: m.total, next: m.next || '' };
+    if (visa === 'tour') {
+      var ea = eaNeedState();
+      if (ea === 'todo' || ea === 'window') { out.kind = 'ea'; return out; }
+      var ent = genuiAllEntries('');
+      out.kind = 'arrive';
+      out.n = ent.works.length;
+      out.item = ent.works.length ? ent.works[0].it.id : '';
+      return out;
+    }
+    if (!st.phone) { out.kind = 'phone'; out.item = 'phone-number'; out.n = solUnlockCount(['phone']); return out; }
+    if (!st.arc) { out.kind = 'arc'; out.item = 'arc'; out.n = solUnlockCount(['arc']); return out; }
+    if (!st.bank) { out.kind = 'bank'; out.item = 'bank-account'; out.n = solUnlockCount(['bank']); return out; }
+    if (m.next) { out.kind = 'check'; out.item = m.next; return out; }
+    out.kind = 'done';
+    return out;
+  }
+  function solToolsHtml() {
+    var tl = [
+      ['fx', 'exchange', t('tool.fx')], ['subway', 'subway', gt('sol.tool.subway')],
+      ['meds', 'hospital', t('v6.chip.med')], ['kcards', 'chat', t('v6.chip.kcards')]
+    ];
+    var h = '<div class="sol-tools-lbl">' + esc(gt('sol.tools')) + '</div><div class="sol-tools">';
+    for (var i = 0; i < tl.length; i++) {
+      h += '<button type="button" class="sol-tool" data-act="sol-tool" data-k="' + tl[i][0] + '">' + iconSvg(tl[i][1], 18) + '<span>' + esc(tl[i][2]) + '</span></button>';
+    }
+    return h + '</div>';
+  }
+  function solCardHtml() {
+    var s = solModel();
+    if (s.kind === 'done') {
+      return '<section class="sol-card is-done" data-sol="done">'
+        + '<div class="sol-eyebrow">' + iconSvg('check', 14) + '<span>' + esc(gt('sol.done.title')) + '</span></div>'
+        + '<div class="sol-sub">' + esc(gt('sol.done.sub', { total: s.total })) + '</div>'
+        + solToolsHtml() + '</section>';
+    }
+    var title = '', sub = '', ic = 'sparkle';
+    if (s.kind === 'phone') { ic = 'phone'; title = gt('sol.phone.title'); sub = s.n > 0 ? gt('sol.unlock', { n: s.n }) : gt('sol.nextStep'); }
+    else if (s.kind === 'arc') { ic = 'idCard'; title = gt('sol.arc.title'); sub = s.n > 0 ? gt('sol.unlock', { n: s.n }) : gt('sol.nextStep'); }
+    else if (s.kind === 'bank') { ic = 'bank'; title = gt('sol.bank.title'); sub = s.n > 0 ? gt('sol.unlock', { n: s.n }) : gt('sol.nextStep'); }
+    else if (s.kind === 'ea') { ic = 'planeLanding'; title = gt('sol.ea.title'); sub = t('v7.ea.maint.short'); }
+    else if (s.kind === 'arrive') {
+      ic = 'planeLanding'; title = gt('sol.arrive.title');
+      var top = s.item ? gItem(s.item) : null;
+      sub = gt('sol.arrive.sub', { n: s.n, title: top ? gL(top.title) : '' });
+    }
+    else if (s.kind === 'check') { ic = 'clipboard'; title = t('v6.chk.' + s.item); sub = gt('sol.check.sub', { done: s.done, total: s.total }); }
+    return '<section class="sol-card" data-sol="' + esc(s.kind) + '">'
+      + '<div class="sol-eyebrow">' + iconSvg(ic, 14) + '<span>' + esc(gt('sol.eyebrow')) + '</span></div>'
+      + '<div class="sol-title">' + esc(title) + '</div>'
+      + '<div class="sol-sub">' + esc(sub) + '</div>'
+      + '<button type="button" class="sol-btn" id="solGo" data-act="sol-go"><span>' + esc(gt('sol.go')) + '</span>' + iconSvg('chev', 16) + '</button>'
+      + '</section>';
+  }
+  function solLinksHtml() {
+    var e = genuiAllEntries(''), m = chkModel();
+    return '<div class="sol-links">'
+      + '<button type="button" class="sol-link" data-act="sol-plan" data-sec="works"><span>' + esc(gt('sol.links.works', { n: e.works.length })) + '</span>' + iconSvg('chev', 12) + '</button>'
+      + '<button type="button" class="sol-link" data-act="sol-plan" data-sec="blocked"><span>' + esc(gt('sol.links.needs', { n: e.blocked.length })) + '</span>' + iconSvg('chev', 12) + '</button>'
+      + '<button type="button" class="sol-link" data-act="sol-todo"><span>' + esc(gt('sol.links.todo', { done: m.done, total: m.total })) + '</span>' + iconSvg('chev', 12) + '</button>'
       + '</div>';
   }
-  function statusExtraHtml() { return modeRowHtml() + statusSummaryHtml(); }
+  /* one-line solution banner at the top of the Full plan sheet (replaces the bare "45 items" count) */
+  function solPlanLineHtml() {
+    var visa = effectiveVisa(), st = S.status, m = chkModel();
+    var txt = '', act = 'sol-go', ic = 'sparkle';
+    if (visa === 'tour') {
+      var ea = eaNeedState();
+      ic = 'planeLanding';
+      if (ea === 'todo' || ea === 'window') txt = gt('sol.ea.title');
+      else { var ent = genuiAllEntries(''); txt = ent.works.length ? gt('sol.arrive.sub', { n: ent.works.length, title: gL(ent.works[0].it.title) }) : gt('sol.arrive.title'); }
+    } else {
+      var miss = [];
+      if (!st.phone) miss.push('phone');
+      if (!st.arc) miss.push('arc');
+      if (!st.bank) miss.push('bank');
+      if (miss.length) {
+        var n = solUnlockCount(miss);
+        txt = n > 0 ? gt('sol.plan.unlock', { things: solThings(miss), n: n }) : gt('sol.nextStep');
+        ic = miss[0] === 'phone' ? 'phone' : (miss[0] === 'arc' ? 'idCard' : 'bank');
+      } else if (m.next) { txt = gt('sol.plan.check', { item: t('v6.chk.' + m.next) }); ic = 'clipboard'; }
+      else { txt = gt('sol.done.title'); ic = 'check'; act = ''; }
+    }
+    var inner = '<span class="sol-planline-ic">' + iconSvg(ic, 15) + '</span><span class="sol-planline-t">' + esc(txt) + '</span>'
+      + (act ? '<span class="sol-planline-go"><span>' + esc(gt('sol.go')) + '</span>' + iconSvg('chev', 14) + '</span>' : '');
+    if (act) return '<button type="button" class="sol-planline" data-act="' + act + '">' + inner + '</button>';
+    return '<div class="sol-planline is-done">' + inner + '</div>';
+  }
+  function solGo() {
+    var s = solModel();
+    var back = sheetType === 'status' ? 'open-status' : (sheetType === 'genui' ? 'genui-back' : '');
+    if (s.kind === 'ea') { openEArrivalSheet(back); return; }
+    if (s.kind === 'arrive') { if (s.item) openGenItem(s.item, back); return; }
+    if (s.kind === 'phone' || s.kind === 'arc' || s.kind === 'bank') { openGenItem(s.item, back); return; }
+    if (s.kind === 'check') {
+      var gi = SOL_CHK_ITEM[s.item] || '';
+      if (gi && gItem(gi)) { openGenItem(gi, back); return; }
+      solGoToPocket(s.item);
+      return;
+    }
+  }
+  function solOpenPlan(sec) {
+    if (sec === 'works') { G_MORE.works = true; G_MORE.blocked = false; }
+    else { G_MORE.blocked = true; G_MORE.works = false; }
+    openGenUISheet('open-status');
+    setTimeout(function () {
+      var p = document.querySelector('#sheetRoot .sheet-panel'); if (!p) return;
+      var tgt = p.querySelector(sec === 'works' ? '.genui-sec-works' : '.genui-sec-needs'); if (!tgt) return;
+      var hd = p.querySelector('.sheet-head');
+      var hh = hd ? hd.getBoundingClientRect().height : 0;
+      var top = tgt.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - hh - 8;
+      p.scrollTop = Math.max(0, top);
+    }, 70);
+  }
+  function solGoToPocket(chkId) {
+    closeSheet();
+    switchTab('pocket');
+    setTimeout(function () {
+      var c = el('v6Checklist'); if (!c) return;
+      var row = chkId ? c.querySelector('.chk-item[data-id="' + String(chkId).replace(/"/g, '') + '"]') : null;
+      if (row) {
+        try { row.scrollIntoView({ block: 'center' }); } catch (e) {}
+        row.classList.add('is-flash');
+        setTimeout(function () { row.classList.remove('is-flash'); }, 1900);
+      } else {
+        try { c.scrollIntoView({ block: 'start' }); } catch (e) {}
+      }
+    }, 80);
+  }
+  function statusExtraHtml() { return modeRowHtml() + solCardHtml() + solLinksHtml(); }
   function statusSheetBody() {
     var h = '<div class="genui-sheet v6-status-sheet" id="statusSheet" data-genui>';
     h += '<p class="genui-sub genui-sub-sheet">' + esc(t('v6.status.sub')) + '</p>';
@@ -2177,10 +2330,12 @@ function renderTools() {
     var changed = G.q || G.v !== 'd4' || G.d !== 0 || G.p || G.a || G.b || S.status.modeOverride;
     if (changed) h += '<button type="button" class="genui-reset" data-act="g-reset">' + iconSvg('reset', 12) + '<span>' + esc(gt('reset')) + '</span></button>';
     h += '</div>';
-    h += '<div class="genui-headline">';
-    if (m.q) h += '<span class="genui-for">' + esc(gt('forQuery', { q: m.q })) + '</span><span class="genui-cnt">' + esc(gt('matched', { n: m.total })) + '</span>';
-    else h += '<span class="genui-for">' + esc(gt('overview')) + '</span><span class="genui-cnt">' + esc(gt('itemsN', { n: m.allWorks.length + m.allBlocked.length })) + '</span>';
-    h += '</div>';
+    if (m.q) {
+      h += '<div class="genui-headline"><span class="genui-for">' + esc(gt('forQuery', { q: m.q })) + '</span><span class="genui-cnt">' + esc(gt('matched', { n: m.total })) + '</span></div>';
+    } else {
+      /* v8.2 — one-line solution instead of a bare item count */
+      h += solPlanLineHtml();
+    }
     return h;
   }
   function genuiCardHtml(entry, mode, compact) {
@@ -2397,7 +2552,9 @@ function renderTools() {
       navigator.clipboard.writeText(url).then(function () { toast(gt('shareDone')); }, fallback);
     } else fallback();
   }
+  var genuiBack = '';
   function openGenUISheet(back) {
+    genuiBack = back || '';
     showSheet('genui', gt('sheetTitle'), genuiSheetBody(), back ? { back: back } : null);
   }
   function openGenCard(id) {
@@ -2409,11 +2566,12 @@ function renderTools() {
     }
     openCard({ icon: it.icon, ko: it.card.ko, tr: S.lang === 'ko' ? '' : (it.card.tr[S.lang] || it.card.tr.en || ''), tip: '' });
   }
-  function openGenItem(id) {
+  function openGenItem(id, back) {
     var it = gItem(id); if (!it) return;
     var ev = gEval(it, G);
+    var bk = ev.blocked ? it.status : 'open';
     var body = '<div class="genui-dt-top">' + iconDisc(it.icon, toneOf(it.icon), 48, '')
-      + '<span class="genui-dt-badge st-' + esc(it.status) + '">' + esc(gt('st.' + it.status)) + '</span></div>'
+      + '<span class="genui-dt-badge st-' + esc(bk) + '">' + esc(gt('st.' + bk)) + '</span></div>'
       + '<p class="genui-dt-desc">' + esc(gL(it.desc)) + '</p>';
     if (ev.blocked) {
       body += '<div class="genui-dt-row"><span class="genui-k">' + esc(gt('why')) + '</span><span class="genui-v">' + esc(ev.why) + '</span></div>'
@@ -2432,7 +2590,7 @@ function renderTools() {
     if (PD_BY_GENUI[it.id]) body += '<button type="button" class="btn btn-soft btn-block" data-act="v7-pd-open" data-id="' + esc(PD_BY_GENUI[it.id]) + '">' + iconSvg('clipboard', 15) + '<span>' + esc(t('v7.pd.open')) + '</span></button>';
     body += '</div>';
     body += '<div class="v6-dt-foot">' + reportBtnHtml(it.id, 'genui-report-sheet') + '</div>';
-    showSheet('genitem', gL(it.title), body);
+    showSheet('genitem', gL(it.title), body, back ? { back: back } : null);
   }
 
   /* ---------------- v7: e-Arrival Card · Paper Decoder · Deadline Radar ---------------- */
@@ -2606,10 +2764,10 @@ function renderTools() {
       + '<div class="v7-foot-note">' + esc(t('v7.ea.bottom.note')) + '</div></div>';
     return h;
   }
-  function openEArrivalSheet() {
+  function openEArrivalSheet(back) {
     V7UI.eaExempt = v7State().eaExempt || null;
     V7UI.eaDate = v7State().eaDate || '';
-    showSheet('v7ea', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), earrivalBodyHtml());
+    showSheet('v7ea', t('v7.ea.title') + ' · ' + t('v7.ea.pack'), earrivalBodyHtml(), back ? { back: back } : null);
   }
   function toggleEaCheck(i) {
     var ea = V7.ea || { checkKeys: [] }, key = ea.checkKeys[i];
@@ -2964,6 +3122,19 @@ function renderTools() {
       case 'card-billboard': el('cardRoot').classList.toggle('billboard'); break;
       case 'card-listen': if (curCard) speak(curCard.ko, 'ko'); break;
       case 'open-genui': openGenUISheet(lt.getAttribute('data-back')); break;
+      case 'genui-back': openGenUISheet(genuiBack); break;
+      /* ---- v8.2 solution card ---- */
+      case 'sol-go': solGo(); break;
+      case 'sol-plan': solOpenPlan(lt.getAttribute('data-sec')); break;
+      case 'sol-todo': solGoToPocket(''); break;
+      case 'sol-tool': {
+        var stk = lt.getAttribute('data-k');
+        if (stk === 'fx') openFxSheet();
+        else if (stk === 'subway') openSubwaySheet('seoul');
+        else if (stk === 'meds') openMedSheet();
+        else if (stk === 'kcards') openKCardGallery('all');
+        break;
+      }
       case 'g-set': { var gk = lt.getAttribute('data-k'); var gval = lt.getAttribute('data-v'); if (gk === 'v' && G_VISAS.indexOf(gval) >= 0) G.v = gval; if (gk === 'd') G.d = (+gval) || 0; G.touched = true; statusChanged(true); break; }
       case 'g-toggle': { var tk = lt.getAttribute('data-k'); if (tk === 'p' || tk === 'a' || tk === 'b') G[tk] = G[tk] ? 0 : 1; G.touched = true; statusChanged(true); break; }
       case 'g-quick': { var qi = +lt.getAttribute('data-i'); var ql = (GENUI.ui.quick && (GENUI.ui.quick[S.lang] || GENUI.ui.quick.en)) || []; if (ql[qi]) { G.q = gNorm(G.q) === gNorm(ql[qi]) ? '' : ql[qi]; G.touched = true; queryAfterChange(true); } break; }
@@ -2971,7 +3142,7 @@ function renderTools() {
       case 'g-clear': G.q = ''; G.touched = true; queryAfterChange(true); break;
       case 'g-reset': G.v = 'd4'; G.d = 0; G.p = 0; G.a = 0; G.b = 0; G.q = ''; S.status.modeOverride = null; G.touched = true; statusChanged(false); break;
       case 'g-share': genuiShare(lt); break;
-      case 'g-detail': openGenItem(lt.getAttribute('data-id')); break;
+      case 'g-detail': openGenItem(lt.getAttribute('data-id'), sheetType === 'genui' ? 'genui-back' : null); break;
       case 'g-card': openGenCard(lt.getAttribute('data-id')); break;
       case 'g-report': reportOutdated(lt.getAttribute('data-id')); break;
       case 'open-status': openStatusSheet(); break;

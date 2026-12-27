@@ -1173,11 +1173,60 @@ select.field { appearance: none; -webkit-appearance: none; background-image: url
 .v6-mode-warn { margin-top: 6px; color: #92400E; }
 .v6-mode-auto { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line-2); background: #fff; color: var(--brand-700); font-size: 10.5px; font-weight: 700; }
 .v6-mode-seg { grid-template-columns: 1fr 1fr; }
-.v6-status-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
-.v6-sl-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: center; }
-.v6-sl-item b { font-family: var(--font-num); font-size: 17px; font-weight: 800; color: var(--brand-700); letter-spacing: -.02em; }
-.v6-sl-item span { font-size: 9.6px; font-weight: 700; color: var(--ink2); line-height: 1.3; }
-.v6-status-more { width: 100%; margin-top: 12px; }
+.v6-status-more { width: 100%; margin-top: 10px; }
+
+/* ---- v8.2 — "지금 딱 1개만" solution card + 3 small links (replaces the dead number boxes) ---- */
+.sol-card {
+  margin-top: 9px; padding: 14px 14px 13px; border-radius: 18px; color: #fff;
+  background: linear-gradient(150deg, #08504A 0%, #0B7A70 58%, #0E8C80 100%);
+  box-shadow: 0 8px 20px rgba(7, 62, 57, .2), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.sol-card.is-done { background: linear-gradient(150deg, #0B5E3F 0%, #137A46 60%, #1A9457 100%); }
+.sol-eyebrow { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .01em; color: #BFEDE6; line-height: 1.35; }
+.sol-eyebrow .kp-ic { width: 14px; height: 14px; flex: none; }
+.sol-title { font-size: 17.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.32; margin-top: 4px; overflow-wrap: anywhere; }
+.sol-sub { font-size: 12.5px; line-height: 1.5; color: #D5F3EE; margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.sol-btn {
+  display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 46px; margin-top: 11px;
+  border: 0; border-radius: 13px; background: #fff; color: var(--brand-700); font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12); transition: transform .12s ease;
+}
+.sol-btn:active { transform: scale(.99); }
+.sol-btn .kp-ic { width: 16px; height: 16px; }
+.sol-tools-lbl { font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, .74); margin-top: 11px; }
+.sol-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.sol-tool {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 2px 8px; border: 0; border-radius: 12px;
+  background: rgba(255, 255, 255, .14); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1.25; text-align: center; word-break: keep-all;
+}
+.sol-tool:active { background: rgba(255, 255, 255, .24); }
+.sol-tool .kp-ic { width: 18px; height: 18px; }
+.sol-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.sol-link {
+  display: flex; align-items: center; justify-content: center; gap: 1px; min-height: 36px; padding: 5px 3px; border-radius: 11px;
+  background: #fff; border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.25; text-align: center;
+  word-break: keep-all; transition: background .12s ease;
+}
+.sol-link span { min-width: 0; overflow-wrap: anywhere; }
+.sol-link .kp-ic { width: 12px; height: 12px; color: #9FB0B5; flex: none; }
+.sol-link:active { background: #EEF7F5; }
+
+/* full plan sheet header — solution banner */
+.sol-planline {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; margin-top: 11px; padding: 9px 10px;
+  border-radius: 14px; border: 1px solid rgba(11, 122, 112, .18); background: linear-gradient(140deg, #EDF8F6 0%, #D9F0EB 100%); color: var(--brand-900);
+}
+.sol-planline:active { transform: scale(.995); }
+.sol-planline.is-done { background: #EAF7F0; border-color: rgba(19, 122, 70, .18); }
+.sol-planline-ic { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: #fff; color: var(--brand); }
+.sol-planline-t { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; letter-spacing: -.015em; line-height: 1.4; overflow-wrap: anywhere; }
+.sol-planline-go { flex: none; display: inline-flex; align-items: center; gap: 1px; font-size: 11.5px; font-weight: 800; color: var(--brand-700); white-space: nowrap; }
+.sol-planline-go .kp-ic { width: 14px; height: 14px; }
+.chk-item.is-flash { animation: chkFlash 1.8s ease; }
+@keyframes chkFlash {
+  0%, 62% { background: #FFF3C4; box-shadow: inset 0 0 0 2px #E0A21B; }
+  100% { background: transparent; box-shadow: none; }
+}
 
 /* ---- First 14 Days checklist (v6) ---- */
 .v6-chk .chk-top { padding: 13px 0 9px; }
