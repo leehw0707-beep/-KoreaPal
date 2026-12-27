@@ -3,7 +3,7 @@
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.1.0",
+  "version": "8.1.1",
   "verified": "2026-12-25",
   "languages": [
    "en",

@@ -765,16 +765,8 @@ select.field { appearance: none; -webkit-appearance: none; background-image: url
 
 .genui-board { padding: 2px 14px 15px; }
 .genui-board-sheet { padding: 0 0 4px; }
-#genuiResults { view-transition-name: genui-board-home; }
-#sgResults { view-transition-name: genui-board-sheet; }
-::view-transition-old(genui-board-home), ::view-transition-new(genui-board-home),
-::view-transition-old(genui-board-sheet), ::view-transition-new(genui-board-sheet) {
-  animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .8, .2, 1);
-}
-::view-transition-old(genui-board-home), ::view-transition-old(genui-board-sheet) { animation-name: genuiVtOut; }
-::view-transition-new(genui-board-home), ::view-transition-new(genui-board-sheet) { animation-name: genuiVtIn; }
-@keyframes genuiVtOut { to { opacity: 0; transform: translateY(-6px) scale(.985); } }
-@keyframes genuiVtIn { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+/* v8.1.1 — View Transitions removed: view-transition-name lifted these boards above #sheetRoot
+   in the top layer on Android Chrome and made the open My Status sheet flash away. */
 .genui-pop { animation: genuiPop .3s cubic-bezier(.2, .8, .2, 1); }
 @keyframes genuiPop { from { opacity: .3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
@@ -1061,7 +1053,6 @@ select.field { appearance: none; -webkit-appearance: none; background-image: url
 .v6-works-all .kp-ic { width: 15px; height: 15px; }
 .genui-item--compact { padding: 10px 11px 9px; }
 .genui-item--compact .genui-item-d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-#homeWorks { view-transition-name: genui-board-home; }
 
 /* ---- Outdated? report button ---- */
 .genui-report {

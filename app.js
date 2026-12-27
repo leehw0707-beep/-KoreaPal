@@ -1,5 +1,8 @@
-/* KoreaPal v8.1.0 — v6 core + e-Arrival Card 3-minute pack,
-   Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step. */
+/* KoreaPal v8.1.1 — v6 core + e-Arrival Card 3-minute pack,
+   Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step.
+   v8.1.1: removed document.startViewTransition from genuiPaint() — on Android Chrome Custom Tab /
+   foldables the View Transition snapshot lifted #homeWorks/#sgResults above #sheetRoot and made the
+   open My Status sheet flash and vanish on every chip tap. My Status now repaints in place. */
 (function () {
   'use strict';
 
@@ -2354,17 +2357,20 @@ function renderTools() {
         var b = el('sgResults'); if (b) b.innerHTML = genuiBoardHtml(true);
       }
     }
-    var reduce = false;
-    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e2) {}
-    if (vt && !reduce && typeof document.startViewTransition === 'function') {
-      try {
-        var tr = document.startViewTransition(update);
-        if (tr && tr.ready && tr.ready.catch) tr.ready.catch(function () {});
-        if (tr && tr.finished && tr.finished.catch) tr.finished.catch(function () {});
-      } catch (e3) { update(); }
-    } else {
-      update();
-      if (vt) {
+    /* v8.1.1 — NEVER call document.startViewTransition here.
+       On Android Chrome Custom Tab / foldable tablets the transition snapshot pulled the named
+       #homeWorks / #sgResults layers (view-transition-name) into the top layer ABOVE the open
+       #sheetRoot, so tapping any My Status chip flashed the sheet away; rapid taps also hit
+       'Transition was skipped'. Repaint synchronously instead: no snapshot, no overlay remount. */
+    update();
+    if (vt) {
+      var reduce = false;
+      try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e2) {}
+      var srNow = el('sheetRoot'), crNow = el('cardRoot'), qrNow = el('searchRoot');
+      var overlayOpen = (srNow && srNow.classList.contains('open')) || (crNow && crNow.classList.contains('open')) || (!!qrNow && qrNow.classList.contains('open'));
+      /* Light pop ONLY on the boards behind the page — and only while no modal/card/search is open.
+         #sheetRoot / .sheet-panel are never animated or re-mounted by status changes. */
+      if (!reduce && !overlayOpen) {
         var boards = [el('homeWorks'), el('sgResults')];
         for (var n = 0; n < boards.length; n++) {
           if (boards[n]) { boards[n].classList.remove('genui-pop'); void boards[n].offsetWidth; boards[n].classList.add('genui-pop'); }
