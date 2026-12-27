@@ -3,6 +3,9 @@
 A free, sign-up-free pocket app (PWA) for living, studying, working and visiting Korea.
 Five tabs — Home, Tools, Guides, My Pocket, SOS — in English, 中文, Tiếng Việt, 한국어 and ภาษาไทย (5 languages).
 
+**v8.2.3 (cache `koreapal-v8.2.3`) — Google Search Console ownership meta tag (2026-12-27).**
+- `index.html` `<head>`: added `<meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />` (same Google account-level token as the 3 telecom sites) → GSC property `https://koreapal.pages.dev/` verified 2026-12-27, `sitemap.xml` submitted. No UI/data change. Version bump: `sw.js` cache `koreapal-v8.2.3`, `index.html` `?v=8.2.3`, `data/genui.js` meta `8.2.3`. Naver Search Advisor tag: pending (needs user Naver login).
+
 **v8.2.2 (cache `koreapal-v8.2.2`) — external link audit fixes (2026-12-27).**
 - **Emergency room · pharmacy · hospital map — real E-Gen maps (Korean)**: `er` → `https://www.e-gen.or.kr/egen/search_emergency_room.do` + `tel:119` + `tel:1330`; `pharmacy` → `https://www.e-gen.or.kr/egen/search_pharmacy.do` + `https://www.pharm114.or.kr/` (holiday & night pharmacies) + `tel:1330`; `clinic` → `https://www.medicalkorea.or.kr/en/index` + `tel:1330` + `https://www.e-gen.or.kr/egen/search_hospital.do`. The old `e-gen.or.kr/english/main.do` (an English intro page with no search) and the Korean medical-tourism registry URL are gone from every file. Every card/SOS line says the map is Korean only and 1330 interprets free (5 languages).
 - **NHIS** (`nhis`, card `nhis`, SOS) → `https://www.nhis.or.kr/english/wbheaa02900m01.do` ("Guidance for foreigners", English) instead of the old "Contact us" page.
