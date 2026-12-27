@@ -1,11 +1,14 @@
-/* KoreaPal v8.2.1 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
+/* KoreaPal v8.2.2 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
    Loaded before app.js. UI strings + 72h plan templates live here so the v4 i18n stays untouched.
    v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards.
-   v8.2.1: phone-number + roaming-esim carry HelloUSIM (KakaoTalk chat / website) links first, with a 5-language transparency note. */
+   v8.2.1: phone-number + roaming-esim carry HelloUSIM (KakaoTalk chat / website) links first, with a 5-language transparency note.
+   v8.2.2: link audit fixes — E-Gen emergency room / pharmacy / hospital maps (Korean, 1330 interpreter), Medical Korea EN,
+   NHIS Guidance for foreigners, Seoul housing deep links + i-ros + Gov24, VisitKorea Shopping (Alipay+ / WeChat Pay / UnionPay),
+   k.ride + Kakao T download / service links. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.2.1",
+  "version": "8.2.2",
   "verified": "2026-12-25",
   "languages": [
    "en",
@@ -14,7 +17,7 @@ window.KP_GENUI = {
    "ko",
    "th"
   ],
-  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). v8.2: human wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. v8.2.1: phone-number and roaming-esim link to the HelloUSIM prepaid-SIM help channel (KakaoTalk chat / website) with a transparency note. No personal data stored."
+  "note": "Generative UI situation matrix — verified 2026-12-25. 5 languages (en/zh/vi/ko/th). v8.2: human wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards. v8.2.1: phone-number and roaming-esim link to the HelloUSIM prepaid-SIM help channel (KakaoTalk chat / website) with a transparency note. No personal data stored. v8.2.2: link audit fixes — E-Gen emergency room / pharmacy maps (Korean, 1330 interpreter), Medical Korea English, NHIS Guidance for foreigners, Seoul housing deep links (Find Housing, Rental Contract Guide) + i-ros + Gov24, VisitKorea Shopping (Alipay+ / WeChat Pay / UnionPay), k.ride + Kakao T download / service links."
  },
  "ui": {
   "eyebrow": {
@@ -2120,11 +2123,11 @@ window.KP_GENUI = {
     "th": "ถ้า SMS ไม่มา ใช้ k.ride หรือ Uber — หรือโบกแท็กซี่ข้างทางแล้วโชว์การ์ดที่อยู่ภาษาเกาหลี"
    },
    "verify": {
-    "en": "A Kakao account and a one-off SMS are needed; foreign Visa/MC/JCB/Amex and pay-to-driver are supported (checked 2026-12-25).",
-    "zh": "需要 Kakao 账号和一次短信验证；支持海外 Visa/MC/JCB/Amex 和直接付司机（2026-12-25 核对）。",
-    "vi": "Cần tài khoản Kakao và một lần SMS; hỗ trợ Visa/MC/JCB/Amex nước ngoài và trả trực tiếp cho tài xế (kiểm tra 2026-12-25).",
-    "ko": "카카오 계정과 1회 SMS 인증 필요 · 해외 Visa·MC·JCB·Amex 및 기사님 직접 결제 지원 (2026-12-25 확인).",
-    "th": "ต้องมีบัญชี Kakao และ SMS ครั้งเดียว; รองรับ Visa/MC/JCB/Amex ต่างประเทศและการจ่ายตรงคนขับ (ตรวจสอบ 2026-12-25)"
+    "en": "A Kakao account and a one-off SMS are needed; foreign Visa/MC/JCB/Amex and pay-to-driver are supported (checked 2026-12-25). Kakao T's own pages are in Korean — k.ride is Kakao's English taxi app for visitors (checked 2026-12-27).",
+    "zh": "需要 Kakao 账号和一次短信验证；支持海外 Visa/MC/JCB/Amex 和直接付司机（2026-12-25 核对）。Kakao T 自己的页面只有韩语 — 面向访客的英文打车 App 是 k.ride（2026-12-27 核对）。",
+    "vi": "Cần tài khoản Kakao và một lần SMS; hỗ trợ Visa/MC/JCB/Amex nước ngoài và trả trực tiếp cho tài xế (kiểm tra 2026-12-25). Trang của Kakao T chỉ có tiếng Hàn — ứng dụng taxi tiếng Anh cho khách là k.ride (kiểm tra 2026-12-27).",
+    "ko": "카카오 계정과 1회 SMS 인증 필요 · 해외 Visa·MC·JCB·Amex 및 기사님 직접 결제 지원 (2026-12-25 확인). 카카오T 안내 페이지는 한국어만 있고, 외국인용 영문 택시 앱은 k.ride예요 (2026-12-27 확인).",
+    "th": "ต้องมีบัญชี Kakao และ SMS ครั้งเดียว; รองรับ Visa/MC/JCB/Amex ต่างประเทศและการจ่ายตรงคนขับ (ตรวจสอบ 2026-12-25) หน้าเว็บของ Kakao T มีเฉพาะภาษาเกาหลี — แอปแท็กซี่ภาษาอังกฤษสำหรับผู้เยี่ยมชมคือ k.ride (ตรวจสอบ 2026-12-27)"
    },
    "kw": [
     "taxi",
@@ -2142,8 +2145,34 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.kakaomobility.com/",
-     "Kakao Mobility"
+     "https://kride.kakaomobility.com/",
+     {
+      "en": "k.ride — Kakao's visitor taxi app (English)",
+      "zh": "k.ride — Kakao 面向访客的打车 App（英文）",
+      "vi": "k.ride — ứng dụng taxi cho khách của Kakao (tiếng Anh)",
+      "ko": "k.ride — 카카오 외국인 택시 앱 (영문)",
+      "th": "k.ride — แอปแท็กซี่สำหรับผู้เยี่ยมชมของ Kakao (ภาษาอังกฤษ)"
+     }
+    ],
+    [
+     "https://play.google.com/store/apps/details?id=com.kakao.taxi&hl=en",
+     {
+      "en": "Kakao T — app download (Google Play)",
+      "zh": "Kakao T — 官方 App 下载（Google Play）",
+      "vi": "Kakao T — tải ứng dụng chính thức (Google Play)",
+      "ko": "카카오T — 앱 다운로드 (Google Play)",
+      "th": "Kakao T — ดาวน์โหลดแอปทางการ (Google Play)"
+     }
+    ],
+    [
+     "https://www.kakaomobility.com/service-kakaot",
+     {
+      "en": "Kakao Mobility — Kakao T service guide (Korean)",
+      "zh": "Kakao Mobility — Kakao T 服务介绍（韩语）",
+      "vi": "Kakao Mobility — trang dịch vụ Kakao T (tiếng Hàn)",
+      "ko": "카카오모빌리티 — 카카오 T 서비스 안내 (한국어)",
+      "th": "Kakao Mobility — หน้าบริการ Kakao T (ภาษาเกาหลี)"
+     }
     ]
    ]
   },
@@ -2470,18 +2499,18 @@ window.KP_GENUI = {
     "th": "ห้องฉุกเฉิน"
    },
    "desc": {
-    "en": "24-hour emergency rooms treat you first and sort payment later — bring your passport and ask for interpretation if needed.",
-    "zh": "24 小时急诊先救治后结账 — 带护照，需要时要求翻译。",
-    "vi": "Phòng cấp cứu 24 giờ cứu trước, thanh toán sau — mang hộ chiếu và hỏi phiên dịch nếu cần.",
-    "ko": "24시간 응급실은 먼저 진료하고 결제는 나중에 — 여권을 챙기고 필요하면 통역을 요청하세요.",
-    "th": "ห้องฉุกเฉิน 24 ชม. รักษาก่อนแล้วค่อยจัดการค่าใช้จ่าย — พกหนังสือเดินทางและขอล่ามถ้าจำเป็น"
+    "en": "24-hour emergency rooms treat you first and sort payment later — bring your passport and ask for interpretation if needed. The E-Gen map is in Korean only — call 1330 for a free interpreter, or 119 for an ambulance.",
+    "zh": "24 小时急诊先救治后结账 — 带护照，需要时要求翻译。E-Gen 地图只有韩语 — 免费电话翻译打 1330，叫救护车打 119。",
+    "vi": "Phòng cấp cứu 24 giờ cứu trước, thanh toán sau — mang hộ chiếu và hỏi phiên dịch nếu cần. Bản đồ E-Gen chỉ có tiếng Hàn — gọi 1330 để có phiên dịch miễn phí, hoặc 119 để gọi xe cứu thương.",
+    "ko": "24시간 응급실은 먼저 진료하고 결제는 나중에 — 여권을 챙기고 필요하면 통역을 요청하세요. E-Gen 지도는 한국어만 되니 무료 통역은 1330, 구급차는 119로 전화하세요.",
+    "th": "ห้องฉุกเฉิน 24 ชม. รักษาก่อนแล้วค่อยจัดการค่าใช้จ่าย — พกหนังสือเดินทางและขอล่ามถ้าจำเป็น แผนที่ E-Gen มีเฉพาะภาษาเกาหลี — โทร 1330 เพื่อล่ามฟรี หรือ 119 สำหรับรถพยาบาล"
    },
    "wa": {
-    "en": "Find open emergency rooms and pharmacies near you on E-Gen, or call 119 or 1330 for directions.",
-    "zh": "在 E-Gen 查附近开着的急诊室和药房，或打 119 / 1330 问路。",
-    "vi": "Tìm phòng cấp cứu và nhà thuốc đang mở gần bạn trên E-Gen, hoặc gọi 119 / 1330 để hỏi đường.",
-    "ko": "E-Gen에서 가까운 응급실·약국을 찾거나 119·1330에 길을 물어보세요.",
-    "th": "หาแผนกฉุกเฉินและร้านขายยาที่เปิดอยู่ใกล้คุณบน E-Gen หรือโทร 119 หรือ 1330 เพื่อขอเส้นทาง"
+    "en": "Open the E-Gen emergency room map (Korean) to find a nearby ER, or call 1330 for free interpretation and 119 for an ambulance.",
+    "zh": "在 E-Gen 急诊室地图（韩语）找附近的急诊室，或打 1330 免费翻译、119 叫救护车。",
+    "vi": "Mở bản đồ phòng cấp cứu E-Gen (tiếng Hàn) để tìm phòng cấp cứu gần bạn, hoặc gọi 1330 để phiên dịch miễn phí và 119 để gọi xe cứu thương.",
+    "ko": "E-Gen 응급실 지도(한국어)에서 가까운 응급실을 찾거나, 무료 통역 1330·구급차 119로 전화하세요.",
+    "th": "เปิดแผนที่ห้องฉุกเฉิน E-Gen (ภาษาเกาหลี) เพื่อหาห้องฉุกเฉินใกล้คุณ หรือโทร 1330 เพื่อล่ามฟรี และ 119 สำหรับรถพยาบาล"
    },
    "verify": {
     "en": "Whether a hospital treats foreign patients and what languages it supports differs by hospital (checked 2026-12-25).",
@@ -2510,8 +2539,34 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.e-gen.or.kr/english/main.do",
-     "E-Gen"
+     "https://www.e-gen.or.kr/egen/search_emergency_room.do",
+     {
+      "en": "E-Gen — Emergency room map (Korean) · 1330 interpreter",
+      "zh": "E-Gen 急诊室地图（韩语）· 1330 翻译",
+      "vi": "E-Gen — Bản đồ phòng cấp cứu (tiếng Hàn) · phiên dịch 1330",
+      "ko": "E-Gen 응급실 찾기 지도 (한국어) · 1330 통역",
+      "th": "E-Gen — แผนที่ห้องฉุกเฉิน (ภาษาเกาหลี) · ล่าม 1330"
+     }
+    ],
+    [
+     "tel:119",
+     {
+      "en": "119 — ambulance",
+      "zh": "119 — 救护车",
+      "vi": "119 — xe cấp cứu",
+      "ko": "119 — 구급차",
+      "th": "119 — รถพยาบาล"
+     }
+    ],
+    [
+     "tel:1330",
+     {
+      "en": "1330 — free interpretation",
+      "zh": "1330 — 免费翻译",
+      "vi": "1330 — phiên dịch miễn phí",
+      "ko": "1330 — 무료 통역",
+      "th": "1330 — ล่ามฟรี"
+     }
     ]
    ]
   },
@@ -2533,11 +2588,11 @@ window.KP_GENUI = {
     "th": "คลินิกใกล้บ้าน"
    },
    "desc": {
-    "en": "Walk in to a neighbourhood clinic with your passport; say your symptoms with the Korean show card or Papago.",
-    "zh": "带护照直接去附近诊所；用韩语卡片或 Papago 说症状。",
-    "vi": "Vào phòng khám gần nhà với hộ chiếu; nói triệu chứng bằng thẻ tiếng Hàn hoặc Papago.",
-    "ko": "여권을 들고 동네 의원에 방문해, 한국어 카드나 Papago로 증상을 말해요.",
-    "th": "เดินเข้าคลินิกในละแวกพร้อมหนังสือเดินทาง; บอกอาการด้วยการ์ดภาษาเกาหลีหรือ Papago"
+    "en": "Walk in to a neighbourhood clinic with your passport; say your symptoms with the Korean show card or Papago. For large hospitals that treat international patients, see Medical Korea (English); the E-Gen hospital map is in Korean — call 1330 for free interpretation.",
+    "zh": "带护照直接去附近诊所；用韩语卡片或 Papago 说症状。接诊外国患者的大医院请查 Medical Korea（英文）；E-Gen 医院地图只有韩语 — 免费电话翻译打 1330。",
+    "vi": "Vào phòng khám gần nhà với hộ chiếu; nói triệu chứng bằng thẻ tiếng Hàn hoặc Papago. Bệnh viện lớn tiếp nhận bệnh nhân nước ngoài xem trên Medical Korea (tiếng Anh); bản đồ bệnh viện E-Gen chỉ có tiếng Hàn — gọi 1330 để có phiên dịch miễn phí.",
+    "ko": "여권을 들고 동네 의원에 방문해, 한국어 카드나 Papago로 증상을 말해요. 외국인 환자를 받는 큰 병원은 Medical Korea(영문)에서 찾고, E-Gen 병원 지도는 한국어만 되니 무료 통역은 1330으로 전화하세요.",
+    "th": "เดินเข้าคลินิกในละแวกพร้อมหนังสือเดินทาง; บอกอาการด้วยการ์ดภาษาเกาหลีหรือ Papago โรงพยาบาลใหญ่ที่รับผู้ป่วยต่างชาติดูที่ Medical Korea (ภาษาอังกฤษ); แผนที่โรงพยาบาล E-Gen มีเฉพาะภาษาเกาหลี — โทร 1330 เพื่อล่ามฟรี"
    },
    "wa": {
     "en": "No insurance yet? You pay the full fee — keep the receipt; 1330 interprets while you see the doctor.",
@@ -2577,8 +2632,34 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.medicalkorea.or.kr/korp/institutions/registered",
-     "Medical Korea"
+     "https://www.medicalkorea.or.kr/en/index",
+     {
+      "en": "Medical Korea (English) — hospitals for international patients",
+      "zh": "Medical Korea（英文）— 外国患者接诊医院指南",
+      "vi": "Medical Korea (tiếng Anh) — bệnh viện cho bệnh nhân quốc tế",
+      "ko": "Medical Korea (영문) — 외국인 환자 유치 병원",
+      "th": "Medical Korea (ภาษาอังกฤษ) — โรงพยาบาลสำหรับผู้ป่วยต่างชาติ"
+     }
+    ],
+    [
+     "tel:1330",
+     {
+      "en": "1330 — free interpretation",
+      "zh": "1330 — 免费翻译",
+      "vi": "1330 — phiên dịch miễn phí",
+      "ko": "1330 — 무료 통역",
+      "th": "1330 — ล่ามฟรี"
+     }
+    ],
+    [
+     "https://www.e-gen.or.kr/egen/search_hospital.do",
+     {
+      "en": "E-Gen — Hospital map (Korean)",
+      "zh": "E-Gen 医院地图（韩语）",
+      "vi": "E-Gen — Bản đồ bệnh viện (tiếng Hàn)",
+      "ko": "E-Gen 병원 찾기 지도 (한국어)",
+      "th": "E-Gen — แผนที่โรงพยาบาล (ภาษาเกาหลี)"
+     }
     ]
    ]
   },
@@ -2600,18 +2681,18 @@ window.KP_GENUI = {
     "th": "ร้านขายยา"
    },
    "desc": {
-    "en": "Show your symptoms in Korean and the pharmacist picks a medicine; no appointment needed.",
-    "zh": "用韩语说明症状，药师帮你选药；不用预约。",
-    "vi": "Đưa triệu chứng bằng tiếng Hàn, dược sĩ sẽ chọn thuốc; không cần hẹn.",
-    "ko": "증상을 한국어로 보여 주면 약사가 약을 골라 줘요. 예약은 필요 없어요.",
-    "th": "โชว์อาการเป็นภาษาเกาหลีแล้วเภสัชกรจะเลือกยาให้; ไม่ต้องนัดหมาย"
+    "en": "Show your symptoms in Korean and the pharmacist picks a medicine; no appointment needed. The pharmacy maps are in Korean only — call 1330 for free interpretation.",
+    "zh": "用韩语说明症状，药师帮你选药；不用预约。药店地图只有韩语 — 免费电话翻译打 1330。",
+    "vi": "Đưa triệu chứng bằng tiếng Hàn, dược sĩ sẽ chọn thuốc; không cần hẹn. Bản đồ nhà thuốc chỉ có tiếng Hàn — gọi 1330 để có phiên dịch miễn phí.",
+    "ko": "증상을 한국어로 보여 주면 약사가 약을 골라 줘요. 예약은 필요 없어요. 약국 지도는 한국어만 되니 무료 통역은 1330으로 전화하세요.",
+    "th": "โชว์อาการเป็นภาษาเกาหลีแล้วเภสัชกรจะเลือกยาให้; ไม่ต้องนัดหมาย แผนที่ร้านขายยามีเฉพาะภาษาเกาหลี — โทร 1330 เพื่อล่ามฟรี"
    },
    "wa": {
-    "en": "Use the symptom cards (cold, fever, stomach, allergy…) or Papago — and ask the pharmacist about interactions with medicine you already take.",
-    "zh": "用症状卡（感冒、发烧、肚子痛、过敏…）或 Papago，并告诉药师你在吃的其他药。",
-    "vi": "Dùng thẻ triệu chứng (cảm, sốt, đau bụng, dị ứng…) hoặc Papago — hỏi dược sĩ về tương tác với thuốc bạn đang uống.",
-    "ko": "증상 카드(감기·열·복통·알레르기…)나 Papago를 쓰고, 먹던 약과의 상호작용을 꼭 물어보세요.",
-    "th": "ใช้การ์ดอาการ (หวัด ไข้ ปวดท้อง แพ้…) หรือ Papago — และถามเภสัชกรเรื่องยาที่คุณทานอยู่"
+    "en": "Use the symptom cards (cold, fever, stomach, allergy…) or Papago — and ask the pharmacist about interactions with medicine you already take. For a pharmacy open at night or on a holiday, use pharm114 (Korean).",
+    "zh": "用症状卡（感冒、发烧、肚子痛、过敏…）或 Papago，并告诉药师你在吃的其他药。夜间或节假日找药店可用 pharm114（韩语）。",
+    "vi": "Dùng thẻ triệu chứng (cảm, sốt, đau bụng, dị ứng…) hoặc Papago — hỏi dược sĩ về tương tác với thuốc bạn đang uống. Nhà thuốc mở ban đêm hoặc ngày lễ: dùng pharm114 (tiếng Hàn).",
+    "ko": "증상 카드(감기·열·복통·알레르기…)나 Papago를 쓰고, 먹던 약과의 상호작용을 꼭 물어보세요. 밤이나 휴일에 여는 약국은 pharm114(한국어)에서 찾으세요.",
+    "th": "ใช้การ์ดอาการ (หวัด ไข้ ปวดท้อง แพ้…) หรือ Papago — และถามเภสัชกรเรื่องยาที่คุณทานอยู่ หาร้านขายยาที่เปิดกลางคืนหรือวันหยุดได้ที่ pharm114 (ภาษาเกาหลี)"
    },
    "verify": {
     "en": "A pharmacist decides what can be sold without a prescription; pharmacies keep different hours (checked 2026-12-25).",
@@ -2642,8 +2723,34 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.e-gen.or.kr/english/main.do",
-     "E-Gen"
+     "https://www.e-gen.or.kr/egen/search_pharmacy.do",
+     {
+      "en": "E-Gen — Pharmacy map (Korean) · 1330 interpreter",
+      "zh": "E-Gen 药店地图（韩语）· 1330 翻译",
+      "vi": "E-Gen — Bản đồ nhà thuốc (tiếng Hàn) · phiên dịch 1330",
+      "ko": "E-Gen 약국 찾기 지도 (한국어) · 1330 통역",
+      "th": "E-Gen — แผนที่ร้านขายยา (ภาษาเกาหลี) · ล่าม 1330"
+     }
+    ],
+    [
+     "https://www.pharm114.or.kr/",
+     {
+      "en": "Holiday & night pharmacies — pharm114 (Korean)",
+      "zh": "节假日·深夜药店 — pharm114（韩语）",
+      "vi": "Nhà thuốc ngày lễ & ban đêm — pharm114 (tiếng Hàn)",
+      "ko": "휴일지킴이약국 — 휴일·심야 약국 (한국어)",
+      "th": "ร้านขายยาวันหยุดและดึก — pharm114 (ภาษาเกาหลี)"
+     }
+    ],
+    [
+     "tel:1330",
+     {
+      "en": "1330 — free interpretation",
+      "zh": "1330 — 免费翻译",
+      "vi": "1330 — phiên dịch miễn phí",
+      "ko": "1330 — 무료 통역",
+      "th": "1330 — ล่ามฟรี"
+     }
     ]
    ]
   },
@@ -2712,8 +2819,14 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://www.nhis.or.kr/english/wbheaa02000m01.do",
-     "NHIS"
+     "https://www.nhis.or.kr/english/wbheaa02900m01.do",
+     {
+      "en": "NHIS — Guidance for foreigners (English)",
+      "zh": "NHIS — 外国人指南（英文）",
+      "vi": "NHIS — Hướng dẫn cho người nước ngoài (tiếng Anh)",
+      "ko": "NHIS — 외국인 안내 (영문)",
+      "th": "NHIS — คู่มือสำหรับชาวต่างชาติ (ภาษาอังกฤษ)"
+     }
     ]
    ]
   },
@@ -3069,8 +3182,24 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://global.seoul.go.kr/hmpg/main/main.do?lang=en",
-     "Global Seoul Center"
+     "https://global.seoul.go.kr/hmpg/finf/hous/hsng/contPageDetail.do?conts_no=A31928864816496CAA57EE52AFB31DC1&lang=en",
+     {
+      "en": "Seoul — Find Housing (English)",
+      "zh": "首尔市 — 找房指南（英文）",
+      "vi": "Seoul — Tìm nhà ở (tiếng Anh)",
+      "ko": "서울시 — 집 구하기 (영문)",
+      "th": "โซล — ค้นหาที่พัก (ภาษาอังกฤษ)"
+     }
+    ],
+    [
+     "https://global.seoul.go.kr/hmpg/finf/hous/cont/contPageDetail.do?conts_no=E47ADDB612974551956F131D7B041A89&lang=en",
+     {
+      "en": "Seoul — Rental Contract Guide (English)",
+      "zh": "首尔市 — 租赁合同指南（英文）",
+      "vi": "Seoul — Hướng dẫn hợp đồng thuê nhà (tiếng Anh)",
+      "ko": "서울시 — 임대차 계약 안내 (영문)",
+      "th": "โซล — คู่มือสัญญาเช่า (ภาษาอังกฤษ)"
+     }
     ]
    ]
   },
@@ -3091,11 +3220,11 @@ window.KP_GENUI = {
     "th": "ตรวจความปลอดภัยเงินมัดจำ"
    },
    "desc": {
-    "en": "Before you pay: check who owns the building, compare the deposit with nearby prices, get receipts for every payment and keep the contract.",
-    "zh": "付款前：查房东是谁、对比周边押金价格、每笔都拿收据并保留合同。",
-    "vi": "Trước khi trả: kiểm tra ai là chủ nhà, so tiền cọc với giá quanh khu, lấy biên nhận mọi lần trả và giữ hợp đồng.",
-    "ko": "돈을 내기 전에: 건물주 확인, 주변 시세와 보증금 비교, 모든 결제 영수증 받기, 계약서 보관.",
-    "th": "ก่อนจ่าย: ตรวจว่าใครเป็นเจ้าของอาคาร เทียบเงินมัดจำกับราคาใกล้เคียง เก็บใบเสร็จทุกครั้ง และเก็บสัญญาไว้"
+    "en": "Before you pay: check who owns the building, compare the deposit with nearby prices, get receipts for every payment and keep the contract. The property-register (Internet Registry Office) and Gov24 pages are in Korean only — ask 1345 or the Seoul Global Center for help.",
+    "zh": "付款前：查房东是谁、对比周边押金价格、每笔都拿收据并保留合同。登记簿（互联网登记所）和政府24页面只有韩语 — 不懂就问 1345 或 Seoul Global Center。",
+    "vi": "Trước khi trả: kiểm tra ai là chủ nhà, so tiền cọc với giá quanh khu, lấy biên nhận mọi lần trả và giữ hợp đồng. Trang sổ đăng ký (Internet Registry Office) và Gov24 chỉ có tiếng Hàn — hỏi 1345 hoặc Seoul Global Center nếu chưa rõ.",
+    "ko": "돈을 내기 전에: 건물주 확인, 주변 시세와 보증금 비교, 모든 결제 영수증 받기, 계약서 보관. 등기부등본(인터넷등기소)과 정부24 페이지는 한국어만 되니, 모르겠으면 1345·Global Seoul Center에 문의하세요.",
+    "th": "ก่อนจ่าย: ตรวจว่าใครเป็นเจ้าของอาคาร เทียบเงินมัดจำกับราคาใกล้เคียง เก็บใบเสร็จทุกครั้ง และเก็บสัญญาไว้ หน้าทะเบียนทรัพย์สิน (Internet Registry Office) และ Gov24 มีเฉพาะภาษาเกาหลี — ถ้าไม่แน่ใจถาม 1345 หรือ Seoul Global Center"
    },
    "wa": {
     "en": "After moving in with an ARC, go to the 주민센터 (neighborhood community center) for the address report and date-stamp so the deposit is protected — ask 1345 or the Global Seoul Center if unsure.",
@@ -3137,8 +3266,34 @@ window.KP_GENUI = {
    ],
    "links": [
     [
-     "https://global.seoul.go.kr/hmpg/main/main.do?lang=en",
-     "Global Seoul Center"
+     "https://global.seoul.go.kr/hmpg/finf/hous/cont/contPageDetail.do?conts_no=E47ADDB612974551956F131D7B041A89&lang=en",
+     {
+      "en": "Seoul — Rental Contract Guide (English)",
+      "zh": "首尔市 — 租赁合同指南（英文）",
+      "vi": "Seoul — Hướng dẫn hợp đồng thuê nhà (tiếng Anh)",
+      "ko": "서울시 — 임대차 계약 안내 (영문)",
+      "th": "โซล — คู่มือสัญญาเช่า (ภาษาอังกฤษ)"
+     }
+    ],
+    [
+     "https://www.iros.go.kr/",
+     {
+      "en": "Internet Registry Office — property register (Korean)",
+      "zh": "互联网登记所 — 登记簿誊本（韩语）",
+      "vi": "Internet Registry Office — sổ đăng ký tài sản (tiếng Hàn)",
+      "ko": "인터넷등기소 — 등기부등본 (한국어)",
+      "th": "Internet Registry Office — ทะเบียนทรัพย์สิน (ภาษาเกาหลี)"
+     }
+    ],
+    [
+     "https://www.gov.kr",
+     {
+      "en": "Gov24 — move-in report & date stamp (Korean)",
+      "zh": "政府24 — 迁入申报·确定日期（韩语）",
+      "vi": "Gov24 — khai báo chuyển đến & đóng dấu ngày (tiếng Hàn)",
+      "ko": "정부24 — 전입신고·확정일자 (한국어)",
+      "th": "Gov24 — แจ้งย้ายเข้าและประทับวันที่ (ภาษาเกาหลี)"
+     }
     ]
    ]
   },

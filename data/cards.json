@@ -558,7 +558,7 @@
    "cat": "health",
    "icon": "stethoscope",
    "name": "NHIS — National Health Insurance",
-   "url": "https://www.nhis.or.kr/english/wbheaa02000m01.do",
+   "url": "https://www.nhis.or.kr/english/wbheaa02900m01.do",
    "phone": "033-811-2000",
    "phoneBadge": "none",
    "cardBadge": "na",
@@ -581,11 +581,11 @@
     "th": "ประกันสุขภาพสำหรับผู้พำนัก นักเรียน และคนทำงาน"
    },
    "desc": {
-    "en": "Most foreign residents join Korea's national health insurance; international students are usually enrolled automatically after ARC. English, Chinese, Vietnamese and Uzbek support: 033-811-2000.",
-    "zh": "大多数在韩外国人都要参加国民健康保险；留学生通常在办完外国人登录后自动加入。提供英语、中文、越南语、乌兹别克语咨询：033-811-2000。",
-    "vi": "Hầu hết người nước ngoài cư trú đều tham gia bảo hiểm y tế quốc gia; du học sinh thường được tự động đăng ký sau khi có ARC. Hỗ trợ tiếng Anh, Trung, Việt, Uzbekistan: 033-811-2000.",
-    "ko": "대부분의 외국인 거주자는 국민건강보험에 가입해요. 유학생은 보통 외국인등록 후 자동 가입돼요. 영어·중국어·베트남어·우즈베크어 상담 033-811-2000.",
-    "th": "ผู้พำนักต่างชาติส่วนใหญ่เข้าร่วมประกันสุขภาพแห่งชาติเกาหลี; นักเรียนต่างชาติมักสมัครอัตโนมัติหลังได้ ARC รองรับอังกฤษ จีน เวียดนาม และอุซเบก: 033-811-2000"
+    "en": "Most foreign residents join Korea's national health insurance; international students are usually enrolled automatically after ARC. This link opens NHIS's English guidance page for foreigners. English, Chinese, Vietnamese and Uzbek support: 033-811-2000.",
+    "zh": "大多数在韩外国人都要参加国民健康保险；留学生通常在办完外国人登录后自动加入。此链接打开 NHIS 面向外国人的英文指南页面。提供英语、中文、越南语、乌兹别克语咨询：033-811-2000。",
+    "vi": "Hầu hết người nước ngoài cư trú đều tham gia bảo hiểm y tế quốc gia; du học sinh thường được tự động đăng ký sau khi có ARC. Liên kết này mở trang hướng dẫn tiếng Anh dành cho người nước ngoài của NHIS. Hỗ trợ tiếng Anh, Trung, Việt, Uzbekistan: 033-811-2000.",
+    "ko": "대부분의 외국인 거주자는 국민건강보험에 가입해요. 유학생은 보통 외국인등록 후 자동 가입돼요. 이 링크는 NHIS의 외국인용 영문 안내 페이지예요. 영어·중국어·베트남어·우즈베크어 상담 033-811-2000.",
+    "th": "ผู้พำนักต่างชาติส่วนใหญ่เข้าร่วมประกันสุขภาพแห่งชาติเกาหลี; นักเรียนต่างชาติมักสมัครอัตโนมัติหลังได้ ARC ลิงก์นี้เปิดหน้าคู่มือภาษาอังกฤษสำหรับชาวต่างชาติของ NHIS รองรับอังกฤษ จีน เวียดนาม และอุซเบก: 033-811-2000"
    },
    "guideCats": [
     "first",
@@ -597,12 +597,11 @@
    "cat": "health",
    "icon": "hospital",
    "name": "Medical Korea",
-   "url": "https://www.medicalkorea.or.kr/korp/institutions/registered",
+   "url": "https://www.medicalkorea.or.kr/en/index",
    "phoneBadge": "none",
    "cardBadge": "na",
    "langs": [
-    "en",
-    "ko"
+    "en"
    ],
    "verified": "2026-12-25",
    "priority": {
@@ -611,18 +610,18 @@
    },
    "showcard": "hospital",
    "sub": {
-    "en": "Registered hospitals for international patients",
-    "zh": "面向外国患者的注册医院查询",
-    "vi": "Bệnh viện đăng ký khám cho bệnh nhân quốc tế",
-    "ko": "외국인 환자 유치 등록 병원 찾기",
-    "th": "โรงพยาบาลที่ขึ้นทะเบียนสำหรับผู้ป่วยต่างชาติ"
+    "en": "Medical Korea (English) — hospitals for international patients",
+    "zh": "Medical Korea（英文）— 外国患者接诊医院",
+    "vi": "Medical Korea (tiếng Anh) — bệnh viện cho bệnh nhân quốc tế",
+    "ko": "Medical Korea (영문) — 외국인 환자 유치 병원",
+    "th": "Medical Korea (ภาษาอังกฤษ) — โรงพยาบาลสำหรับผู้ป่วยต่างชาติ"
    },
    "desc": {
-    "en": "Search hospitals officially registered to treat international patients and check their area and specialty. Then call their international clinic to ask about language support and cost.",
-    "zh": "查询官方注册的外国患者接诊医院，了解地区和科室。再致电医院国际诊疗中心确认语言服务和费用。",
-    "vi": "Tìm bệnh viện được đăng ký chính thức để khám cho bệnh nhân quốc tế, xem khu vực và chuyên khoa. Sau đó gọi phòng khám quốc tế để hỏi về ngôn ngữ và chi phí.",
-    "ko": "외국인 환자 유치 등록을 마친 병원을 지역·진료과별로 찾아보세요. 그다음 국제진료센터에 전화해 통역 언어와 비용을 확인하세요.",
-    "th": "ค้นหาโรงพยาบาลที่ขึ้นทะเบียนอย่างเป็นทางการเพื่อรักษาผู้ป่วยต่างชาติ และดูพื้นที่และสาขา จากนั้นโทรคลินิกนานาชาติเพื่อถามเรื่องภาษาและค่าใช้จ่าย"
+    "en": "Medical Korea's English site for international patients. From the menu, open Medical Providers → Registered Hospitals to search hospitals registered for international patients by area and specialty, then call their international clinic to ask about language support and cost. For a local clinic nearby, use the E-Gen hospital map (Korean) — call 1330 for free interpretation.",
+    "zh": "面向外国患者的 Medical Korea 英文网站。在菜单 Medical Providers → Registered Hospitals 中，按地区和科室查找为外国患者注册的医院，再致电医院国际诊疗中心确认语言服务和费用。找附近的小诊所请用 E-Gen 医院地图（韩语）— 免费电话翻译打 1330。",
+    "vi": "Trang tiếng Anh của Medical Korea dành cho bệnh nhân nước ngoài. Trong menu, mở Medical Providers → Registered Hospitals để tìm bệnh viện đăng ký cho bệnh nhân quốc tế theo khu vực và chuyên khoa, rồi gọi phòng khám quốc tế để hỏi về ngôn ngữ và chi phí. Phòng khám gần đây: dùng bản đồ bệnh viện E-Gen (tiếng Hàn) — gọi 1330 để được phiên dịch miễn phí.",
+    "ko": "외국인 환자를 위한 Medical Korea 영문 사이트예요. 메뉴의 Medical Providers → Registered Hospitals에서 지역·진료과별로 외국인 환자 유치 등록 병원을 찾고, 국제진료센터에 전화해 통역 언어와 비용을 확인하세요. 동네 의원은 E-Gen 병원 지도(한국어)를 쓰고, 무료 통역은 1330으로 전화하세요.",
+    "th": "เว็บภาษาอังกฤษของ Medical Korea สำหรับผู้ป่วยต่างชาติ ในเมนู เปิด Medical Providers → Registered Hospitals เพื่อค้นหาโรงพยาบาลที่ขึ้นทะเบียนสำหรับผู้ป่วยต่างชาติตามพื้นที่และสาขา จากนั้นโทรคลินิกนานาชาติเพื่อถามเรื่องภาษาและค่าใช้จ่าย คลินิกใกล้บ้านใช้แผนที่โรงพยาบาล E-Gen (ภาษาเกาหลี) — โทร 1330 เพื่อล่ามฟรี"
    },
    "guideCats": [
     "health"
@@ -633,11 +632,10 @@
    "cat": "health",
    "icon": "ambulance",
    "name": "E-Gen",
-   "url": "https://www.e-gen.or.kr/english/main.do",
+   "url": "https://www.e-gen.or.kr/egen/search_emergency_room.do",
    "phoneBadge": "none",
    "cardBadge": "na",
    "langs": [
-    "en",
     "ko"
    ],
    "verified": "2026-12-25",
@@ -647,18 +645,18 @@
    },
    "showcard": "pharmacy",
    "sub": {
-    "en": "Emergency rooms, hospitals & pharmacies near you",
-    "zh": "查找附近的急诊室、医院和药房",
-    "vi": "Phòng cấp cứu, bệnh viện & nhà thuốc gần bạn",
-    "ko": "내 주변 응급실·병원·약국 찾기",
-    "th": "ห้องฉุกเฉิน โรงพยาบาล และร้านขายยาใกล้คุณ"
+    "en": "Emergency room map (Korean) · 1330 interpreter",
+    "zh": "急诊室地图（韩语）· 1330 翻译",
+    "vi": "Bản đồ phòng cấp cứu (tiếng Hàn) · phiên dịch 1330",
+    "ko": "응급실 찾기 지도 (한국어) · 1330 통역",
+    "th": "แผนที่ห้องฉุกเฉิน (ภาษาเกาหลี) · ล่าม 1330"
    },
    "desc": {
-    "en": "Official emergency medical portal. See which nearby emergency rooms are open right now and find pharmacies — use it together with 119 and 1330.",
-    "zh": "官方急救医疗门户。查看附近哪家急诊现在可以接诊，并查找药房。配合119和1330使用。",
-    "vi": "Cổng thông tin cấp cứu chính thức. Xem phòng cấp cứu gần đây nào đang tiếp nhận và tìm nhà thuốc — dùng cùng 119 và 1330.",
-    "ko": "응급의료 포털 E-Gen. 지금 진료 가능한 가까운 응급실과 약국을 찾아보세요. 119·1330과 함께 이용하세요.",
-    "th": "พอร์ทัลการแพทย์ฉุกเฉินทางการ ดูว่าห้องฉุกเฉินใกล้ไหนเปิดอยู่ตอนนี้และหาร้านขายยา — ใช้ร่วมกับ 119 และ 1330"
+    "en": "E-Gen is the official emergency medical portal. This link opens the emergency room map, where nearby ERs are shown on a map — the site is in Korean only, so call 1330 for free interpretation. For an ambulance or a fire, call 119. Pharmacies have their own map on the same site — see the Pharmacy action card.",
+    "zh": "E-Gen 是急救医疗官方门户。此链接打开急诊室地图，可在地图上查看附近的急诊室 — 网站只有韩语，免费电话翻译请打 1330；叫救护车或火警请打 119。药店在同一个网站有单独的地图 — 请看“药店”行动卡。",
+    "vi": "E-Gen là cổng thông tin cấp cứu chính thức. Liên kết này mở bản đồ phòng cấp cứu để xem phòng cấp cứu gần bạn — trang chỉ có tiếng Hàn, gọi 1330 để được phiên dịch miễn phí. Cần xe cứu thương hoặc báo cháy, gọi 119. Nhà thuốc có bản đồ riêng trên cùng trang — xem thẻ hành động 'Nhà thuốc'.",
+    "ko": "E-Gen은 응급의료 포털이에요. 이 링크는 응급실 찾기 지도로 연결되어 가까운 응급실을 지도에서 볼 수 있어요 — 사이트는 한국어만 지원하니 무료 통역은 1330, 구급차·화재는 119로 전화하세요. 약국은 같은 사이트에 별도 지도가 있어요 — '약국' 실행 카드를 보세요.",
+    "th": "E-Gen คือพอร์ทัลการแพทย์ฉุกเฉินทางการ ลิงก์นี้เปิดแผนที่ห้องฉุกเฉินเพื่อดูห้องฉุกเฉินใกล้คุณบนแผนที่ — เว็บมีเฉพาะภาษาเกาหลี โทร 1330 เพื่อล่ามฟรี ส่วนรถพยาบาลหรือไฟไหม้ โทร 119 ร้านขายยามีแผนที่แยกในเว็บเดียวกัน — ดูการ์ดการทำงาน 'ร้านขายยา'"
    },
    "guideCats": [
     "health"
@@ -958,7 +956,7 @@
    "cat": "money",
    "icon": "card",
    "name": "Alipay+ · WeChat Pay · UnionPay",
-   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228311",
+   "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140734",
    "phoneBadge": "none",
    "cardBadge": "ok",
    "langs": [
@@ -980,11 +978,11 @@
     "th": "จ่ายด้วยแอปที่คุณใช้อยู่ — Alipay · WeChat Pay · UnionPay"
    },
    "desc": {
-    "en": "In Korea you can often pay with the wallet or card you already use at home — no Korean phone or bank account needed. Scan the QR with Alipay (Alipay+) or WeChat Pay, or show your UnionPay card, at shops with the Alipay+ or ZeroPay sign: convenience stores (CU, GS25, 7-Eleven…), Olive Young, major department stores, duty-free shops and many Seoul taxis. UnionPay cards also work at most places that take cards, and at UnionPay-logo ATMs. Not everywhere yet: small restaurants, traditional markets, street stalls and station T-money top-up machines take cash only — keep some won. Before you pay, check in your app that overseas/Korea payments are turned on and review the exchange rate and any fees. Accepted shops and promotions change often — look for the logo at the counter.",
-    "zh": "在韩国，常用的本国钱包和银行卡很多时候可以直接用 — 不需要韩国手机号或银行账户。在贴有 Alipay+（支付宝+）或 ZeroPay 标识的店里，用支付宝或微信支付扫店家的二维码，或出示银联卡：便利店（CU、GS25、7-Eleven 等）、Olive Young、大型百货店、免税店以及不少首尔出租车都支持。银联卡还可在大多数刷卡场所和带银联标识的 ATM 使用。不过不是处处都行：小餐馆、传统市场、路边摊和地铁站的 T-money 充值机只收现金 — 身上备一点韩元。付款前先在 App 里确认已开通境外/韩国支付，并看清汇率和手续费。支持的门店和优惠经常变动 — 结账前看柜台有没有对应标识。",
-    "vi": "Ở Hàn Quốc, bạn thường có thể trả bằng ví hoặc thẻ bạn đang dùng ở nhà — không cần số điện thoại hay tài khoản ngân hàng Hàn Quốc. Quét mã QR bằng Alipay (Alipay+) hoặc WeChat Pay, hay đưa thẻ UnionPay, tại cửa hàng có biển Alipay+ hoặc ZeroPay: cửa hàng tiện lợi (CU, GS25, 7-Eleven…), Olive Young, trung tâm thương mại lớn, cửa hàng miễn thuế và nhiều taxi ở Seoul. Thẻ UnionPay cũng dùng được ở phần lớn nơi nhận thẻ và ATM có logo UnionPay. Nhưng chưa phải ở đâu cũng được: quán ăn nhỏ, chợ truyền thống, hàng rong và máy nạp T-money ở ga chỉ nhận tiền mặt — hãy mang theo ít tiền won. Trước khi trả, kiểm tra trong ứng dụng đã bật thanh toán nước ngoài/Hàn Quốc chưa, và xem tỷ giá cùng phí. Cửa hàng và khuyến mãi thay đổi thường xuyên — xem biển ở quầy trước khi thanh toán.",
-    "ko": "한국에서는 평소 쓰던 해외 간편결제 앱이나 카드로 결제할 수 있는 곳이 많아요 — 한국 휴대폰 번호나 은행 계좌는 필요 없어요. Alipay+(알리페이플러스)나 제로페이(ZeroPay) 스티커가 붙은 가게에서 알리페이(Alipay)나 위챗페이(WeChat Pay)로 가게 QR을 찍거나 은련(UnionPay) 카드를 제시하면 돼요. 편의점(CU·GS25·7-Eleven 등), 올리브영, 대형 백화점, 면세점, 서울 택시 상당수에서 쓸 수 있어요. 은련 카드는 대부분의 카드 가맹점과 은련 로고가 있는 ATM에서도 돼요. 다만 모든 곳은 아니에요: 작은 식당, 전통시장, 노점, 지하철역 T-money 충전기는 현금만 받는 경우가 많으니 원화 현금을 조금 챙기세요. 결제 전에 앱에서 해외·한국 결제가 켜져 있는지, 환율과 수수료는 어떻게 붙는지 확인하세요. 사용처와 행사는 자주 바뀌니 계산대의 로고를 먼저 보세요.",
-    "th": "ในเกาหลี คุณมักจ่ายด้วยกระเป๋าเงินหรือบัตรที่ใช้อยู่ที่บ้านได้ — ไม่ต้องมีเบอร์เกาหลีหรือบัญชีธนาคาร สแกน QR ด้วย Alipay (Alipay+) หรือ WeChat Pay หรือโชว์บัตร UnionPay ที่ร้านที่มีป้าย Alipay+ หรือ ZeroPay: ร้านสะดวกซื้อ (CU, GS25, 7-Eleven…), Olive Young, ห้างสรรพสินค้าใหญ่ ร้านปลอดภาษี และแท็กซี่ในโซลจำนวนมาก บัตร UnionPay ใช้ได้ที่ร้านที่รับบัตรส่วนใหญ่และตู้ ATM ที่มีโลโก้ UnionPay แต่ยังไม่ใช่ทุกที่: ร้านอาหารเล็ก ๆ ตลาดดั้งเดิม แผงข้างทาง และเครื่องเติม T-money ในสถานี รับเฉพาะเงินสด — พกเงินวอนไว้บ้าง ก่อนจ่าย ตรวจในแอปว่าการชำระเงินต่างประเทศ/เกาหลีเปิดอยู่ และดูอัตราแลกเปลี่ยนกับค่าธรรมเนียม ร้านที่รับและโปรโมชันเปลี่ยนบ่อย — มองหาโลโก้ที่เคาน์เตอร์"
+    "en": "In Korea you can often pay with the wallet or card you already use at home — no Korean phone or bank account needed. Scan the QR with Alipay (Alipay+) or WeChat Pay, or show your UnionPay card, at shops with the Alipay+ or ZeroPay sign: convenience stores (CU, GS25, 7-Eleven…), Olive Young, major department stores, duty-free shops and many Seoul taxis. UnionPay cards also work at most places that take cards, and at UnionPay-logo ATMs. Not everywhere yet: small restaurants, traditional markets, street stalls and station T-money top-up machines take cash only — keep some won. Before you pay, check in your app that overseas/Korea payments are turned on and review the exchange rate and any fees. Accepted shops and promotions change often — look for the logo at the counter. The link opens VisitKorea's Shopping in Korea guide — see 'Payments and tax refunds'.",
+    "zh": "在韩国，常用的本国钱包和银行卡很多时候可以直接用 — 不需要韩国手机号或银行账户。在贴有 Alipay+（支付宝+）或 ZeroPay 标识的店里，用支付宝或微信支付扫店家的二维码，或出示银联卡：便利店（CU、GS25、7-Eleven 等）、Olive Young、大型百货店、免税店以及不少首尔出租车都支持。银联卡还可在大多数刷卡场所和带银联标识的 ATM 使用。不过不是处处都行：小餐馆、传统市场、路边摊和地铁站的 T-money 充值机只收现金 — 身上备一点韩元。付款前先在 App 里确认已开通境外/韩国支付，并看清汇率和手续费。支持的门店和优惠经常变动 — 结账前看柜台有没有对应标识。 链接打开 VisitKorea《Shopping in Korea》指南的“付款与退税”部分。",
+    "vi": "Ở Hàn Quốc, bạn thường có thể trả bằng ví hoặc thẻ bạn đang dùng ở nhà — không cần số điện thoại hay tài khoản ngân hàng Hàn Quốc. Quét mã QR bằng Alipay (Alipay+) hoặc WeChat Pay, hay đưa thẻ UnionPay, tại cửa hàng có biển Alipay+ hoặc ZeroPay: cửa hàng tiện lợi (CU, GS25, 7-Eleven…), Olive Young, trung tâm thương mại lớn, cửa hàng miễn thuế và nhiều taxi ở Seoul. Thẻ UnionPay cũng dùng được ở phần lớn nơi nhận thẻ và ATM có logo UnionPay. Nhưng chưa phải ở đâu cũng được: quán ăn nhỏ, chợ truyền thống, hàng rong và máy nạp T-money ở ga chỉ nhận tiền mặt — hãy mang theo ít tiền won. Trước khi trả, kiểm tra trong ứng dụng đã bật thanh toán nước ngoài/Hàn Quốc chưa, và xem tỷ giá cùng phí. Cửa hàng và khuyến mãi thay đổi thường xuyên — xem biển ở quầy trước khi thanh toán. Liên kết mở cẩm nang Shopping in Korea của VisitKorea — xem mục 'Payments and tax refunds'.",
+    "ko": "한국에서는 평소 쓰던 해외 간편결제 앱이나 카드로 결제할 수 있는 곳이 많아요 — 한국 휴대폰 번호나 은행 계좌는 필요 없어요. Alipay+(알리페이플러스)나 제로페이(ZeroPay) 스티커가 붙은 가게에서 알리페이(Alipay)나 위챗페이(WeChat Pay)로 가게 QR을 찍거나 은련(UnionPay) 카드를 제시하면 돼요. 편의점(CU·GS25·7-Eleven 등), 올리브영, 대형 백화점, 면세점, 서울 택시 상당수에서 쓸 수 있어요. 은련 카드는 대부분의 카드 가맹점과 은련 로고가 있는 ATM에서도 돼요. 다만 모든 곳은 아니에요: 작은 식당, 전통시장, 노점, 지하철역 T-money 충전기는 현금만 받는 경우가 많으니 원화 현금을 조금 챙기세요. 결제 전에 앱에서 해외·한국 결제가 켜져 있는지, 환율과 수수료는 어떻게 붙는지 확인하세요. 사용처와 행사는 자주 바뀌니 계산대의 로고를 먼저 보세요. 링크는 VisitKorea 'Shopping in Korea' 안내의 결제·환급(Payments and tax refunds) 항목으로 이어져요.",
+    "th": "ในเกาหลี คุณมักจ่ายด้วยกระเป๋าเงินหรือบัตรที่ใช้อยู่ที่บ้านได้ — ไม่ต้องมีเบอร์เกาหลีหรือบัญชีธนาคาร สแกน QR ด้วย Alipay (Alipay+) หรือ WeChat Pay หรือโชว์บัตร UnionPay ที่ร้านที่มีป้าย Alipay+ หรือ ZeroPay: ร้านสะดวกซื้อ (CU, GS25, 7-Eleven…), Olive Young, ห้างสรรพสินค้าใหญ่ ร้านปลอดภาษี และแท็กซี่ในโซลจำนวนมาก บัตร UnionPay ใช้ได้ที่ร้านที่รับบัตรส่วนใหญ่และตู้ ATM ที่มีโลโก้ UnionPay แต่ยังไม่ใช่ทุกที่: ร้านอาหารเล็ก ๆ ตลาดดั้งเดิม แผงข้างทาง และเครื่องเติม T-money ในสถานี รับเฉพาะเงินสด — พกเงินวอนไว้บ้าง ก่อนจ่าย ตรวจในแอปว่าการชำระเงินต่างประเทศ/เกาหลีเปิดอยู่ และดูอัตราแลกเปลี่ยนกับค่าธรรมเนียม ร้านที่รับและโปรโมชันเปลี่ยนบ่อย — มองหาโลโก้ที่เคาน์เตอร์ ลิงก์เปิดคู่มือ Shopping in Korea ของ VisitKorea — ดูหัวข้อ 'Payments and tax refunds'"
    },
    "guideCats": [
     "money"
@@ -1070,7 +1068,7 @@
    "cat": "language",
    "icon": "heart",
    "name": "Seoul Global Center",
-   "url": "https://global.seoul.go.kr/hmpg/main/main.do?lang=en",
+   "url": "https://global.seoul.go.kr/hmpg/ainf/ctrs/sgce/intr/contPageDetail.do?conts_no=DDF62B5EE5C04000BB22F6B351196AC1&lang=en",
    "phoneBadge": "none",
    "cardBadge": "na",
    "langs": [

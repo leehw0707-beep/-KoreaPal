@@ -1,4 +1,4 @@
-/* KoreaPal v8.2.1 — v6 core + e-Arrival Card 3-minute pack,
+/* KoreaPal v8.2.2 — v6 core + e-Arrival Card 3-minute pack,
    Paper Decoder (4 forms, 6 blocks each) and Deadline Radar (4 local dates). No build step.
    v8.1.1: removed document.startViewTransition from genuiPaint() — on Android Chrome Custom Tab /
    foldables the View Transition snapshot lifted #homeWorks/#sgResults above #sheetRoot and made the
@@ -8,7 +8,9 @@
    solution line at the top of the Full plan sheet, and people wording in 5 languages.
    v8.2.1: phone-number + roaming-esim show HelloUSIM (KakaoTalk chat / website) buttons first and
    render each item's 5-language transparency note (it.note) under the buttons — on the card and in
-   the detail sheet. No phone number is shown anywhere. */
+   the detail sheet. No phone number is shown anywhere.
+   v8.2.2: SOS medical links → E-Gen emergency room map (Korean), Medical Korea English, NHIS Guidance for
+   foreigners; the matching action-card / guide-card links live in data/genui.js + data/cards.json. */
 (function () {
   'use strict';
 
@@ -840,9 +842,9 @@ function renderTools() {
       h += '<div class="sos-tip">' + iconSvg('bulb', 16) + '<span>' + esc(t('sos.note')) + '</span></div>';
       h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('sos.medical')) + '</h2></div>';
       h += '<div class="card link-card">'
-        + '<a class="link-row" href="https://www.e-gen.or.kr/english/main.do" target="_blank" rel="noopener">' + iconDisc('ambulance', 'rose', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.egen.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.egen.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
-        + '<a class="link-row" href="https://www.medicalkorea.or.kr" target="_blank" rel="noopener">' + iconDisc('hospital', 'teal', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.medical.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.medical.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
-        + '<a class="link-row" href="https://www.nhis.or.kr/english/wbheaa02000m01.do" target="_blank" rel="noopener">' + iconDisc('stethoscope', 'blue', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.nhis.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.nhis.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
+        + '<a class="link-row" href="https://www.e-gen.or.kr/egen/search_emergency_room.do" target="_blank" rel="noopener">' + iconDisc('ambulance', 'rose', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.egen.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.egen.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
+        + '<a class="link-row" href="https://www.medicalkorea.or.kr/en/index" target="_blank" rel="noopener">' + iconDisc('hospital', 'teal', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.medical.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.medical.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
+        + '<a class="link-row" href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">' + iconDisc('stethoscope', 'blue', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.nhis.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.nhis.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
         + '</div>';
     } else {
       h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('sos.embList')) + '</h2></div>';
