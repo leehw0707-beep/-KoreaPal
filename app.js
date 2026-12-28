@@ -393,6 +393,7 @@ function subwaySvg() {
     el('langCode').textContent = LANGCODE[S.lang];
     var mb = document.querySelectorAll('#langMenu [data-lang]');
     for (var j = 0; j < mb.length; j++) mb[j].classList.toggle('is-on', mb[j].getAttribute('data-lang') === S.lang);
+    paintSide();
   }
   function toggleLangMenu() {
     var m = el('langMenu'); m.hidden = !m.hidden;
@@ -421,6 +422,7 @@ function subwaySvg() {
       }
     });
     renderTab(tab);
+    paintSide();
     try { history.replaceState(null, '', location.pathname + location.search + '#' + tab); } catch (e) {}
     window.scrollTo(0, 0);
   }
@@ -484,6 +486,12 @@ function statusChipsInner() {
   }
   h += '</span>';
   return h;
+}
+/* v8.3.0 — desktop sidebar (≥960px, CSS-only) shows the same My Status summary at its bottom; hidden on phone */
+function paintSide() {
+  var b = el('sideStatusBtn'); if (!b) return;
+  b.innerHTML = statusChipsInner();
+  b.setAttribute('aria-label', t('v6.status.title') + ' — ' + t('v6.status.tap'));
 }
 function homeWorksHtml() {
   var e = genuiAllEntries('');
@@ -2504,6 +2512,7 @@ function renderTools() {
   function genuiPaint(vt) {
     function update() {
       if (el('v6StatusBar')) el('v6StatusBar').innerHTML = statusChipsInner();
+      paintSide();
       var ws = el('homeWorks'); if (ws) ws.innerHTML = homeWorksHtml();
       var qn = el('homeQaNews'); if (qn) qn.innerHTML = homeQaNewsHtml();
       var hr = el('v7HomeRadar'); if (hr) hr.innerHTML = radarHomeHtml();

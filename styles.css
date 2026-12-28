@@ -1503,3 +1503,168 @@ html[lang="th"] .lang-menu button { line-height: 1.35; }
 html[lang="th"] .qa-qtext, html[lang="th"] .qa-atext, html[lang="th"] .sheet-body, html[lang="th"] .sheet-sub,
 html[lang="th"] .card-tr, html[lang="th"] .card-tip, html[lang="th"] .genui-desc, html[lang="th"] .item-desc { line-height: 1.65; }
 html[lang="th"] .big-lb, html[lang="th"] .btn, html[lang="th"] .chip, html[lang="th"] .pchip { line-height: 1.4; }
+
+/* ==========================================================================
+   KoreaPal v8.3.0 — Desktop wide layout (min-width: 960px ONLY)
+   Phone (≤959px) stays exactly as before: .side is display:contents (invisible
+   wrapper), .side-bottom (sidebar My Status) is hidden, bottom tab bar unchanged.
+   ≥960px: soft mint/slate canvas · centered 1120px frame · 252px sticky sidebar
+   (brand · language select · vertical tab nav · My Status) · main 2-col boards.
+   ========================================================================== */
+.side { display: contents; }
+.side-bottom { display: none; }
+
+@media (min-width: 960px) {
+  html { background: #E9F0F0; }
+  body {
+    background:
+      radial-gradient(880px 520px at 6% -10%, #D8ECE7 0%, rgba(216, 236, 231, 0) 64%),
+      radial-gradient(760px 500px at 100% -6%, #E1ECF3 0%, rgba(225, 236, 243, 0) 62%),
+      linear-gradient(180deg, #EEF4F3 0%, #E9F0F1 46%, #E5EBEE 100%);
+    background-attachment: fixed;
+  }
+
+  /* ---------- centered frame ---------- */
+  .app-shell {
+    max-width: 1120px;
+    margin: 24px auto 30px;
+    padding: 0 20px;
+    min-height: calc(100vh - 54px);
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* ---------- sidebar ---------- */
+  .side {
+    display: flex; flex-direction: column;
+    position: sticky; top: 24px; align-self: start;
+    height: calc(100vh - 48px);
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, .05);
+    border-radius: 26px;
+    box-shadow: 0 20px 46px rgba(15, 40, 38, .09), 0 1px 2px rgba(15, 23, 42, .04);
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  .side .appbar { position: static; height: auto; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; z-index: auto; }
+  body[data-tab="sos"] .side .appbar { background: transparent; border-bottom-color: transparent; }
+  .side .appbar-in { height: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 16px; padding: 22px 20px 4px; }
+  .side .brand { gap: 10px; }
+  .side .brand-mark { width: 38px; height: 38px; }
+  .side .brand-mark svg { width: 36px; height: 36px; }
+  .side .brand-name { font-size: 21px; letter-spacing: -.03em; }
+  .side .brand-sub { font-size: 11.5px; max-width: 200px; margin-top: 3px; }
+  .side .lang-wrap { width: 100%; }
+  .side .lang-btn { width: 100%; height: 42px; justify-content: flex-start; gap: 8px; padding: 0 12px; border-radius: 14px; font-size: 13px; }
+  .side .lang-btn svg:last-child { margin-left: auto; }
+  .side .lang-menu { top: 48px; left: 0; right: auto; width: 100%; border-radius: 16px; }
+  .side .lang-menu button { height: 40px; }
+
+  .side .tabbar {
+    position: static; left: auto; right: auto; bottom: auto; transform: none;
+    width: auto; height: auto; z-index: auto;
+    display: flex; flex-direction: column; gap: 4px;
+    margin: 0; padding: 16px 12px 10px;
+    background: transparent; border-top: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .side .tab-btn {
+    flex-direction: row; justify-content: flex-start; gap: 12px;
+    height: 46px; padding: 0 12px; border-radius: 14px;
+    font-size: 14px; font-weight: 600; color: #465A60;
+  }
+  .side .tab-btn:hover { background: #F3F7F8; color: var(--ink); }
+  .side .tab-ic { width: 30px; height: 30px; background: transparent; }
+  .side .tab-ic svg { width: 20px; height: 20px; }
+  .side .tab-btn.is-active { background: var(--brand-50); color: var(--brand-700); font-weight: 800; }
+  .side .tab-btn.is-active .tab-ic { background: transparent; }
+  .side .tab-sos { color: #D45B60; }
+  .side .tab-sos:hover { background: var(--sos-50); color: var(--sos-700); }
+  .side .tab-sos.is-active { background: var(--sos-50); color: var(--sos-700); }
+  .side .tab-sos.is-active .tab-ic { background: transparent; }
+
+  .side-bottom { margin-top: auto; padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .side .side-status { gap: 7px; padding: 11px 12px; border-radius: 18px; background: #F4F9F8; border: 1px solid rgba(11, 122, 112, .13); box-shadow: none; }
+  .side .side-status:hover { background: #ECF6F4; }
+  .side .side-status:active { transform: none; }
+  .side .side-status .v6-st-top { flex-wrap: wrap; row-gap: 6px; }
+  .side .side-status .v6-st-lbl { flex: 1 0 100%; border-right: 0; padding-right: 0; height: auto; }
+  .side .side-status .v6-st-chips { flex-wrap: wrap; white-space: normal; overflow: visible; row-gap: 4px; }
+  .side .side-status .v6-st-have { gap: 4px; }
+  .side .side-status .v6-st-ic { padding: 0 4px; gap: 3px; font-size: 10px; }
+  .side .side-status .v6-st-ic .kp-ic { width: 11px; height: 11px; }
+  .side-ver { display: block; font-size: 10.5px; font-weight: 600; color: #7C8D92; text-align: center; letter-spacing: .02em; }
+
+  /* ---------- main panel ---------- */
+  .app-main {
+    min-height: calc(100vh - 54px);
+    padding: 28px 30px 42px;
+    background: var(--bg);
+    border: 1px solid rgba(15, 23, 42, .05);
+    border-radius: 26px;
+    box-shadow: 0 20px 46px rgba(15, 40, 38, .07), 0 1px 2px rgba(15, 23, 42, .03);
+  }
+  .tab { display: block; }
+  #tab-home[hidden], #tab-tools[hidden], #tab-guides[hidden], #tab-pocket[hidden], #tab-sos[hidden] { display: none; }
+  .app-main .sec-head { margin: 22px 2px 10px; }
+  .app-main .sec-head.first { margin-top: 0; }
+  .app-main .sec-title { font-size: 16px; }
+
+  /* ---------- dialogs / sheets / search / show-card: centered desktop dialog ---------- */
+  .sheet-panel { width: min(92vw, 640px); max-height: 88vh; }
+  .v6-search-panel { width: min(92vw, 640px); height: min(780px, 88vh); }
+  .toast { bottom: 34px; }
+  #cardRoot:not(.billboard) { background: rgba(7, 18, 17, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 4vh 16px; }
+  #cardRoot:not(.billboard) .card-top { flex: none; max-width: 620px; background: #fff; border-radius: 24px 24px 0 0; padding: 14px 16px 6px; }
+  #cardRoot:not(.billboard) .card-body { flex: 0 1 auto; max-width: 620px; max-height: 72vh; background: #fff; padding: 12px 28px 10px; }
+  #cardRoot:not(.billboard) .card-hint { flex: none; max-width: 620px; background: #fff; border-radius: 0 0 24px 24px; padding: 12px 16px 18px; }
+  #cardRoot.billboard { align-items: stretch; justify-content: flex-start; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- wide boards: 2-column boards only when the main column is wide enough (≥1180px) ---------- */
+/* Below 1180px (960–1179) the sidebar shell stays, boards remain one comfortable column. */
+@media (min-width: 1180px) {
+  /* ---------- HOME: left = status + works · right = pocket + Q&A + radar ---------- */
+  /* 2-column document flow (keeps each block whole; no row coupling between columns) */
+  #tab-home { column-count: 2; column-gap: 22px; }
+  #tab-home > * { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  #tab-home > .v6-b2 { margin-top: 0; }
+  #tab-home > .v6-b2 > .sec-head:first-child { margin-top: 2px; }
+
+  /* ---------- TOOLS: left = everyday tools + subway · right = Korean cards ---------- */
+  #tab-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  #tab-tools > .chipbar { grid-column: 1 / -1; grid-row: 1; flex-wrap: wrap; overflow: visible; margin: 0 0 2px; padding: 0; }
+  #tab-tools > .sec-head:nth-child(2) { grid-column: 1; grid-row: 2; margin-top: 4px; }
+  #tab-tools > .tool-grid { grid-column: 1; grid-row: 3 / span 2; }
+  #tab-tools > .subway-card { grid-column: 1; grid-row: 5; margin-top: 2px; }
+  #tab-tools > .sec-head:nth-child(5) { grid-column: 2; grid-row: 2; margin-top: 4px; }
+  #tab-tools > .searchbar { grid-column: 2; grid-row: 3; align-self: start; }
+  #tab-tools > .kcard-grid { grid-column: 2; grid-row: 4; align-self: start; }
+  #tab-tools > .tools-banner { grid-column: 2; grid-row: 5; }
+
+  /* ---------- GUIDES: 2-col guide cards + 2-col tool tiles ---------- */
+  #tab-guides > .chipbar { flex-wrap: wrap; overflow: visible; padding: 0; margin: 0 0 10px; }
+  #tab-guides > .gsearch { max-width: 460px; margin-top: 0; }
+  #guideResults { margin-top: 6px; }
+  #guideResults .gcard-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  #guideResults .gcard { height: 100%; }
+  #tab-guides .v7-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  #tab-guides .v7-tile { height: 100%; }
+  #tab-guides .qa-banner { max-width: 100%; }
+
+  /* ---------- POCKET: 2-column card flow (headings stay with their cards) ---------- */
+  #tab-pocket { column-count: 2; column-gap: 22px; }
+  #tab-pocket > * { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  #tab-pocket > .sec-head { break-after: avoid; -webkit-column-break-after: avoid; }
+  #tab-pocket > .foot-note { column-span: all; }
+
+  /* ---------- SOS: left = 112/119/1330/1345 tiles · right = tip + hospitals (2-col flow) ---------- */
+  #tab-sos { column-count: 2; column-gap: 22px; }
+  #tab-sos > * { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  #tab-sos > .sec-head { break-after: avoid; -webkit-column-break-after: avoid; }
+  #tab-sos > .sec-head.first, #tab-sos > .seg, #tab-sos > .seg + .sec-head, #tab-sos > .foot-note { column-span: all; }
+  #tab-sos > .seg { max-width: 380px; margin-top: 4px; }
+}
