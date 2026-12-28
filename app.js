@@ -452,21 +452,30 @@ var homeWorksAll = false;
 function renderHome() {
   var s = el('tab-home');
   var h = '';
-  /* ---- v8.1 order: My Status → Works right now → e-Arrival (when relevant) → Search → Pocket → Q&A/News → Deadline Radar last ---- */
+  /* ---- v8.1 order: My Status → Works right now → e-Arrival (when relevant) → Search → Pocket → Q&A/News → Deadline Radar last ----
+     v8.3.1 — PC (≥960px) hero: title + My Status 1-line + big search. On phone the .home-hero/.home-left wrappers are
+     display:contents and the CSS `order` rules in styles.css reproduce the exact v8.1 sequence (phone pixels unchanged). ---- */
   h += '<section class="v6-block v6-b1">';
+  h += '<div class="home-hero">';
+  h += '<div class="home-hero-hd"><h1 class="home-h1">' + esc(t('home.heroTitle')) + '</h1><p class="home-sub">' + esc(t('home.heroSub')) + '</p></div>';
   h += '<button type="button" class="v6-statusbar" id="v6StatusBar" data-act="open-status" aria-label="' + esc(t('v6.status.title') + ' — ' + t('v6.status.tap')) + '">' + statusChipsInner() + '</button>';
-  h += '<div id="homeWorks" class="v6-works">' + homeWorksHtml() + '</div>';
-  h += '<div id="v7HomeEa">' + earrivalHomeHtml() + '</div>';
   h += '<button type="button" class="v6-searchbar" id="v6HomeSearch" data-act="search-open" aria-label="' + esc(t('v6.search.bar')) + '">' + iconSvg('search', 18)
     + '<span class="' + (G.q ? 'v6-searchbar-q' : 'v6-searchbar-ph') + '">' + esc(G.q || t('v6.search.bar')) + '</span>'
+    + (G.q ? '' : '<span class="v6-searchbar-ph-pc" aria-hidden="true">' + esc(t('home.searchPhPc')) + '</span>')
     + (G.q ? '<span class="v6-searchbar-go">' + iconSvg('x', 14) + '</span>' : '') + '</button>';
+  h += '</div>';
+  h += '<div class="home-left">';
+  h += '<div id="homeWorks" class="v6-works">' + homeWorksHtml() + '</div>';
+  h += '<div id="v7HomeEa">' + earrivalHomeHtml() + '</div>';
+  h += '</div>';
   h += '</section>';
-  /* ---- BLOCK 2: My Pocket wallet ---- */
+  /* ---- BLOCK 2 + 3: My Pocket wallet + Q&A/News (v8.3.1: wrapped in .home-right for the PC right column; display:contents on phone) ---- */
+  h += '<div class="home-right">';
   h += '<section class="v6-block v6-b2">' + walletHtml() + '</section>';
-  /* ---- BLOCK 3: Q&A + News compact card ---- */
   h += '<section class="v6-block v6-b3" id="homeQaNews">' + homeQaNewsHtml() + '</section>';
-  /* ---- BLOCK 4: Deadline Radar — advanced setup, kept at the very bottom ---- */
+  /* ---- BLOCK 4: Deadline Radar — advanced setup, kept at the very bottom (inside .home-right so the PC right column reads Pocket · News · Radar) ---- */
   h += '<section class="v6-block v6-b4"><div id="v7HomeRadar" class="v7-hr">' + radarHomeHtml() + '</div></section>';
+  h += '</div>';
   s.innerHTML = h;
 }
 
@@ -601,6 +610,7 @@ function renderTools() {
   if (nh) h += '<button type="button" class="chip-tag" data-act="open-holidays" style="font-family:inherit">' + iconSvg('holiday', 14) + esc(t('tool.holiday')) + '&nbsp;<b>' + esc(dday(nh.date)) + '</b></button>';
   h += '</div>';
 
+  h += '<div class="tools-colL">';
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('tools.life')) + '</h2></div>';
   h += '<div class="tool-grid">'
     + toolTile('exchange', t('tool.fx'), 'open-fx', 'teal')
@@ -616,7 +626,9 @@ function renderTools() {
     + '<span class="subway-top"><span style="min-width:0"><span class="subway-title" style="display:block">' + esc(t('tools.subwayTitle')) + '</span><span class="subway-sub" style="display:block">' + esc(t('tools.subwaySub')) + '</span></span><span class="sec-link">' + esc(t('common.more')) + chev + '</span></span>'
     + '<span class="city-row">' + D.cities.map(function (c) { return '<span class="city-chip">' + esc(t('city.' + c.id)) + '</span>'; }).join('') + '</span>'
     + '</button>';
+  h += '</div>';
 
+  h += '<div class="tools-colR">';
   h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('tools.kcards')) + '</h2></div>';
   h += '<button type="button" class="searchbar" data-act="open-kcards">' + searchSvg + '<span>' + esc(t('tools.kcardsPh')) + '</span></button>';
   h += '<div class="kcard-grid">'
@@ -628,6 +640,7 @@ function renderTools() {
 
   /* banner (My Status shortcut) moved to the bottom */
   h += '<div class="tools-banner">' + genuiToolCardHtml() + '</div>';
+  h += '</div>';
 
   s.innerHTML = h;
 }
@@ -843,10 +856,13 @@ function renderTools() {
         '1330': { icon: 'headset', tone: 'sky', tag: t('sos.free24') },
         '1345': { icon: 'passport', tone: 'violet', tag: t('sos.1345.tag') }
       };
+      h += '<div class="sos-colL">';
       h += '<div class="sos-tiles">' + keys.map(function (k) {
         var m = meta[k];
         return '<button type="button" class="sos-tile" data-act="call-ask" data-key="' + k + '"><span class="st-top"><span class="st-ic">' + iconSvg(m.icon, 21) + '</span><span class="st-tag">' + esc(m.tag) + '</span></span><span class="st-num">' + k + '</span><span class="st-lb">' + esc(t('sos.' + k + '.name')) + '</span><span class="st-short">' + esc(t('sos.' + k + '.short')) + '</span></button>';
       }).join('') + '</div>';
+      h += '</div>';
+      h += '<div class="sos-colR">';
       h += '<div class="sos-tip">' + iconSvg('bulb', 16) + '<span>' + esc(t('sos.note')) + '</span></div>';
       h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('sos.medical')) + '</h2></div>';
       h += '<div class="card link-card">'
@@ -854,6 +870,7 @@ function renderTools() {
         + '<a class="link-row" href="https://www.medicalkorea.or.kr/en/index" target="_blank" rel="noopener">' + iconDisc('hospital', 'teal', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.medical.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.medical.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
         + '<a class="link-row" href="https://www.nhis.or.kr/english/wbheaa02900m01.do" target="_blank" rel="noopener">' + iconDisc('stethoscope', 'blue', 40, 'lr-ic') + '<span class="lr-main"><span class="lr-t" style="display:block">' + esc(t('sos.link.nhis.t')) + '</span><span class="lr-d" style="display:block">' + esc(t('sos.link.nhis.d')) + '</span></span><span class="chev">' + chev + '</span></a>'
         + '</div>';
+      h += '</div>';
     } else {
       h += '<div class="sec-head"><h2 class="sec-title">' + esc(t('sos.embList')) + '</h2></div>';
       h += D.embassies.map(embCard).join('');

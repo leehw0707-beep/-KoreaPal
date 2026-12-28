@@ -6,7 +6,7 @@
   <meta name="google-site-verification" content="DeJWRx2lU-KcfSn7Wek-RWPlHYSOkKoIqjcBaaKwg4k" />
   <meta name="naver-site-verification" content="4713ef28cce494a675841fbdd0519759e0e381fe" />
   <title>KoreaPal — Korea life, in your pocket</title>
-  <!-- KoreaPal v8.3.0 — v6 core + e-Arrival Card 3-minute pack, Paper Decoder (4 forms), Deadline Radar · 5 languages (EN/ZH/VI/KO/TH) · desktop wide layout (≥960px only; phone untouched) -->
+  <!-- KoreaPal v8.3.1 — v6 core + e-Arrival Card 3-minute pack, Paper Decoder (4 forms), Deadline Radar · 5 languages (EN/ZH/VI/KO/TH) · desktop layout (≥960px only: nav rail + hero + floating cards; phone untouched) -->
   <meta name="description" content="KoreaPal is a free pocket app for living, studying, working and visiting Korea: D-day pocket, everyday tools, official links, Korean show cards and emergency contacts in English, 中文, Tiếng Việt, 한국어 and ภาษาไทย (5 languages).">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=8.3.0">
+  <link rel="stylesheet" href="./styles.css?v=8.3.1">
 </head>
 <body data-tab="home">
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -95,10 +95,11 @@
       </button>
     </nav>
 
-    <!-- desktop sidebar bottom: My Status summary (filled by app.js paintSide(); hidden on phone) -->
+    <!-- desktop sidebar footer: version + language tagline only (v8.3.1: the duplicate My Status box here is hidden on PC — My Status lives once, at the top of Home) -->
     <div class="side-bottom">
       <button type="button" class="v6-statusbar side-status" id="sideStatusBtn" data-act="open-status"></button>
-      <span class="side-ver">KoreaPal v8.3.0</span>
+      <span class="side-ver">KoreaPal v8.3.1</span>
+      <span class="side-langs">EN · 中文 · Tiếng Việt · 한국어 · ไทย</span>
     </div>
     </aside>
 
@@ -123,6 +124,6 @@
   <script src="./data/qa-seed.js"></script>
   <script src="./data/genui.js"></script>
   <script src="./data/v7.js"></script>
-  <script src="./app.js?v=8.3.0"></script>
+  <script src="./app.js?v=8.3.1"></script>
 </body>
 </html>

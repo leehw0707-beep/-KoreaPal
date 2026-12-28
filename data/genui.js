@@ -1,4 +1,4 @@
-/* KoreaPal v8.3.0 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
+/* KoreaPal v8.3.1 — Generative UI situation matrix (45 items, en / zh / vi / ko / th, verified 2026-12-25).
    Loaded before app.js. UI strings + 72h plan templates live here so the v4 i18n stays untouched.
    v8.2: people wording (apps you can use now / apps you can't use yet / what to use instead) + sol.* solution cards.
    v8.2.1: phone-number + roaming-esim carry HelloUSIM (KakaoTalk chat / website) links first, with a 5-language transparency note.
@@ -7,11 +7,11 @@
    k.ride + Kakao T download / service links.
    v8.2.3: Google Search Console ownership meta tag added in index.html (no UI or data change).
    v8.2.4: Naver Search Advisor ownership meta tag added in index.html (no UI or data change).
-   v8.3.0: desktop-only wide layout (≥960px) in styles.css + index.html sidebar wrapper + app.js paintSide(); phone layout/data untouched. */
+   v8.3.1: desktop-only wide layout (nav rail · hero · floating cards · larger type) (≥960px) in styles.css + index.html sidebar wrapper + app.js paintSide(); phone layout/data untouched. */
 window.KP_GENUI = {
  "meta": {
   "app": "KoreaPal",
-  "version": "8.3.0",
+  "version": "8.3.1",
   "verified": "2026-12-25",
   "languages": [
    "en",
