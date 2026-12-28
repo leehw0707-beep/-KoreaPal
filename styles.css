@@ -1581,7 +1581,7 @@ html[lang="th"] .big-lb, html[lang="th"] .btn, html[lang="th"] .chip, html[lang=
   .side .tab-ic svg { width: 20px; height: 20px; }
   .side .tab-btn.is-active { background: var(--brand-50); color: var(--brand-700); font-weight: 800; }
   .side .tab-btn.is-active .tab-ic { background: transparent; }
-  .side .tab-sos { color: #D45B60; }
+  .side .tab-sos { color: #C22730; }
   .side .tab-sos:hover { background: var(--sos-50); color: var(--sos-700); }
   .side .tab-sos.is-active { background: var(--sos-50); color: var(--sos-700); }
   .side .tab-sos.is-active .tab-ic { background: transparent; }
@@ -1596,7 +1596,7 @@ html[lang="th"] .big-lb, html[lang="th"] .btn, html[lang="th"] .chip, html[lang=
   .side .side-status .v6-st-have { gap: 4px; }
   .side .side-status .v6-st-ic { padding: 0 4px; gap: 3px; font-size: 10px; }
   .side .side-status .v6-st-ic .kp-ic { width: 11px; height: 11px; }
-  .side-ver { display: block; font-size: 10.5px; font-weight: 600; color: #7C8D92; text-align: center; letter-spacing: .02em; }
+  .side-ver { display: block; font-size: 10.5px; font-weight: 700; color: #5E7076; text-align: center; letter-spacing: .02em; }
 
   /* ---------- main panel ---------- */
   .app-main {
